@@ -756,7 +756,7 @@ body.bwStudioFullscreen #studio>.studioDock[data-active-tab="script"]>section.st
 
 /* v0.50.0 zombie game HUD and animated fire */
 #bwZombieGameHud .bwZHealth{top:12px;right:12px;width:150px;padding:7px 9px;font-size:10px;gap:4px}#bwZombieGameHud .bwZHealth i{height:7px}#bwZombieGameHud .bwZAmmo{top:57px;right:12px;padding:6px 9px;font-size:10px;gap:1px}#bwZombieGameHud .bwZAmmo strong{font-size:15px}#bwZombieGameHud .bwZInventory{bottom:7px;gap:2px;font-size:8px}#bwZombieGameHud .bwZInventory b{width:42px;height:39px;font-size:19px}#bwZombieGameHud .bwZCrosshair{font-size:20px;opacity:.8}#bwZFireTap,#bwZReloadTap{position:absolute;pointer-events:auto;z-index:12;right:17px;bottom:90px;width:68px;height:68px;border-radius:50%;display:grid;place-content:center;gap:1px;color:white;font-weight:900;background:linear-gradient(145deg,#f05a38,#8d171c);border:2px solid #ffb08c;box-shadow:0 4px 18px #0009;font-size:26px;touch-action:manipulation}#bwZFireTap small,#bwZReloadTap small{font-size:8px;letter-spacing:.4px}#bwZReloadTap{right:94px;bottom:98px;width:48px;height:48px;font-size:21px;background:linear-gradient(145deg,#557b9d,#233e5b);border-color:#9bc7e9}#bwZombieFire,#bwZombieReloadBtn{display:none!important}#questHint{max-width:230px!important;font-size:10px!important;line-height:1.25!important;padding:6px 8px!important;top:52px!important;left:10px!important;right:auto!important;border-radius:8px!important;opacity:.85}#gameHint{max-width:210px;font-size:10px;padding:6px 8px;top:10px;left:10px}@media(max-width:700px){#bwZombieGameHud .bwZHealth{top:9px;right:8px;width:126px}#bwZombieGameHud .bwZAmmo{top:52px;right:8px}#bwZombieGameHud .bwZInventory b{width:38px;height:36px}#bwZFireTap{right:13px;bottom:84px;width:62px;height:62px}#bwZReloadTap{right:82px;bottom:91px;width:44px;height:44px}#questHint{top:8px!important;left:8px!important;max-width:145px!important;font-size:9px!important}.gameHint{display:none!important}}
- .bwOnlineCount{align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#123d36;border:1px solid #3d9c80;color:#9af0d2;font-size:11px;font-weight:850;white-space:nowrap} @media(max-width:560px){.bwOnlineCount{font-size:9px;padding:6px 7px}} /* v0.54.0: keep combat controls above movement controls; minimal health bar */
+ .bwOnlineCount{align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#123d36;border:1px solid #3d9c80;color:#9af0d2;font-size:11px;font-weight:850;white-space:nowrap} @media(max-width:560px){.bwOnlineCount{font-size:9px;padding:6px 7px}} /* v0.55.0: keep combat controls above movement controls; minimal health bar */
 #bwZombieGameHud{z-index:20!important}
 #bwZombieGameHud .bwZHealth{top:13px!important;right:12px!important;width:92px!important;padding:0!important;margin:0!important;display:block!important;gap:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #bwZombieGameHud .bwZHealth b{display:none!important}
@@ -775,7 +775,7 @@ body.bwStudioFullscreen #studio>.studioDock[data-active-tab="script"]>section.st
 #gameScreen:has(#bwZombieGameHud[style*="display: block"]) #gameCanvas{cursor:crosshair}
 #bwZombieGameHud .bwZCrosshair{font-size:19px;font-weight:300;text-shadow:0 0 5px #000,0 0 9px #fff8}
 #questHint{z-index:22;text-align:center;letter-spacing:.04em;text-shadow:0 2px 7px #000}
-/* v0.54.0 · Studio properties: transparency, reflectance, anchored, collision and shadows */
+/* v0.55.0 · Studio properties: transparency, reflectance, anchored, collision and shadows */
 .studioProps .bwPropCheck{display:flex;align-items:center;gap:8px;grid-column:1/-1;padding:7px 9px;border:1px solid #334963;border-radius:8px;background:#17263a;font-size:11px;color:#d2dfef}
 .studioProps .bwPropCheck input{width:17px;height:17px;accent-color:#52c9bb}
 .studioProps input[type=range]{padding:0;accent-color:#52c9bb}
@@ -1635,7 +1635,7 @@ async function bwAiSendChat(){
  const localPropertyReply=bwAiTryPropertyCommand(raw);if(localPropertyReply){bwChatAppend('assistant',localPropertyReply);document.querySelector('#bwAiStatus').textContent='🤖 BlockWorld AI · Properties tools · локальное действие выполнено';return}const localZombieReply=bwAiTryZombieCommand(raw);if(localZombieReply){bwChatAppend('assistant',localZombieReply);document.querySelector('#bwAiStatus').textContent='🤖 BlockWorld AI · Zombie Survival tools · локальное действие выполнено';return}const localNpcReply=bwAiTryNpcCommand(raw);if(localNpcReply){bwChatAppend('assistant',localNpcReply);document.querySelector('#bwAiStatus').textContent='🤖 BlockWorld AI · NPC tools · локальное действие выполнено';return}
  const status=document.querySelector('#bwAiStatus'),previous=status.textContent;button.disabled=true;button.textContent='Думаю…';status.textContent='☁️ ИИ анализирует сцену и готовит действия…';
  const selected=builderObjects[studioSelected],world=document.querySelector('#builderName')?.value||'Мир без названия';
- const scene={world,objectCount:builderObjects.length,selectedIndex:studioSelected,selected:selected?{name:selected.userData.name,type:selected.userData.type,position:selected.position.toArray(),scale:selected.scale.toArray(),script:selected.userData.script||''}:null,objects:builderObjects.slice(0,80).map((o,i)=>({index:i,name:o.userData.name,type:o.userData.type,x:Number(o.position.x.toFixed(2)),y:Number(o.position.y.toFixed(2)),z:Number(o.position.z.toFixed(2)),color:o.userData.color,script:o.userData.type==='npc'?(o.userData.script||'').slice(0,1200):undefined,scriptChildren:(o.userData.scripts||[]).map(sc=>({className:sc.className,name:sc.name,source:(sc.source||'').slice(0,1200)}))})),editorCapabilities:['add block/platform/sphere/cylinder/wall/tree/lamp/spawn/terrain/npc; create a complete Zombie Survival arena with 8 Lua-driven zombies, cover, survival waves, health, ammo, reload and shooting controls','select and transform objects','duplicate and delete selected object','Properties editor: set transparency 0-1, reflectance 0-1, Anchored, CanCollide and CastShadow; CanCollide controls playtest collision; unanchored Studio playtest parts fall with gravity, collide horizontally and vertically, and can be pushed by the player','AI can directly change selected object properties from commands like make transparent, disable collisions, anchor/unanchor, disable shadows','set_script: write Lua into selected object; create_script: create child Script, LocalScript or ModuleScript with name and code','open_script: select an object and open its script in the Script editor; show_script: insert Lua into the selected object and open it','teleport_player: during Play mode teleport the player to the top of the requested object index','Use the editor tabs Explorer, Properties, Animation, GUI and Script; open_script selects the Script tab. Short requests should be handled directly; ask for a plan only for genuinely complex requests.','Lua 5.3 runtime with Roblox-like game:GetService, Players, Workspace, Instance.new, Vector3, Color3, BrickColor, task.wait/task.spawn','Humanoid.Health, MaxHealth, WalkSpeed, TakeDamage, MoveTo for NPCs and player; player health HUD, fall damage, death and respawn, BasePart.Touched:Connect callbacks, RunService.Heartbeat:Connect, CFrame.new and Vector3 arithmetic; unanchored Lua-created parts have gravity, ground and static-part collision','death breaks character into physics-driven body parts; NPCs can also be killed with Humanoid:TakeDamage','BasePart Position, Size, Color, Transparency, Anchored, CanCollide, Material, Parent, FindFirstChild, WaitForChild, GetChildren, Destroy','Explorer script hierarchy: create nested Script, LocalScript and ModuleScript under selected object; click to edit; source persists with the project','Script and LocalScript execute in BlockWorld test runtime; ModuleScript is stored for editing but require() is not implemented yet','NPC chase runtime: Players:GetPlayers() + Humanoid:MoveTo() in test mode; test mode always spawns the local player avatar','NPC speed via Humanoid.WalkSpeed; actions npc_chase/set_npc_speed','start/stop play test']};
+ const scene={world,objectCount:builderObjects.length,selectedIndex:studioSelected,selected:selected?{name:selected.userData.name,type:selected.userData.type,position:selected.position.toArray(),scale:selected.scale.toArray(),script:selected.userData.script||''}:null,objects:builderObjects.slice(0,80).map((o,i)=>({index:i,name:o.userData.name,type:o.userData.type,x:Number(o.position.x.toFixed(2)),y:Number(o.position.y.toFixed(2)),z:Number(o.position.z.toFixed(2)),color:o.userData.color,script:o.userData.type==='npc'?(o.userData.script||'').slice(0,1200):undefined,scriptChildren:(o.userData.scripts||[]).map(sc=>({className:sc.className,name:sc.name,source:(sc.source||'').slice(0,1200)}))})),editorCapabilities:['add block/platform/sphere/cylinder/wall/tree/lamp/spawn/terrain/npc; create a complete Zombie Survival arena with 8 Lua-driven zombies, cover, survival waves, health, ammo, reload and shooting controls','select and transform objects','duplicate and delete selected object','Properties editor: set transparency 0-1, reflectance 0-1, Anchored, CanCollide and CastShadow; CanCollide controls playtest collision; unanchored Studio playtest parts fall with gravity, collide horizontally and vertically, can be pushed by the player, and gain limited angular spin from pushes and impacts; moving parts collide with other moving parts','AI can directly change selected object properties from commands like make transparent, disable collisions, anchor/unanchor, disable shadows','set_script: write Lua into selected object; create_script: create child Script, LocalScript or ModuleScript with name and code','open_script: select an object and open its script in the Script editor; show_script: insert Lua into the selected object and open it','teleport_player: during Play mode teleport the player to the top of the requested object index','Use the editor tabs Explorer, Properties, Animation, GUI and Script; open_script selects the Script tab. Short requests should be handled directly; ask for a plan only for genuinely complex requests.','Lua 5.3 runtime with Roblox-like game:GetService, Players, Workspace, Instance.new, Vector3, Color3, BrickColor, task.wait/task.spawn','Humanoid.Health, MaxHealth, WalkSpeed, TakeDamage, MoveTo for NPCs and player; player health HUD, fall damage, death and respawn, BasePart.Touched:Connect callbacks, RunService.Heartbeat:Connect, CFrame.new and Vector3 arithmetic; unanchored Lua-created parts have gravity, ground and static-part collision','death breaks character into physics-driven body parts; NPCs can also be killed with Humanoid:TakeDamage','BasePart Position, Size, Color, Transparency, Anchored, CanCollide, Material, Parent, FindFirstChild, WaitForChild, GetChildren, Destroy','Explorer script hierarchy: create nested Script, LocalScript and ModuleScript under selected object; click to edit; source persists with the project','Script and LocalScript execute in BlockWorld test runtime; ModuleScript is stored for editing but require() is not implemented yet','NPC chase runtime: Players:GetPlayers() + Humanoid:MoveTo() in test mode; test mode always spawns the local player avatar','NPC speed via Humanoid.WalkSpeed; actions npc_chase/set_npc_speed','start/stop play test']};
  bwChatHistory.push({role:'user',content:raw});bwChatHistory=bwChatHistory.slice(-12);
  try{
   const response=await fetch(BW_AI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:bwChatHistory,scene})});
@@ -1817,7 +1817,7 @@ function buildStudioPlayWorld(){
  const sun=new THREE.DirectionalLight(0xfff0d7,2.1);sun.position.set(12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
  const addCollider=mesh=>{mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(mesh);if(!Number.isFinite(b.min.x)||!Number.isFinite(b.max.x))return null;const size=b.getSize(new THREE.Vector3());if(size.x<.025||size.y<.025||size.z<.025)return null;const proxy=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.04,size.x),Math.max(.04,size.y),Math.max(.04,size.z)),new THREE.MeshBasicMaterial({visible:false}));proxy.position.copy(b.getCenter(new THREE.Vector3()));proxy.visible=false;scene.add(proxy);colliders.push(proxy);return proxy};
  if(builderGround){const ground=builderGround.clone(true);ground.position.copy(builderGround.position);ground.rotation.copy(builderGround.rotation);ground.scale.copy(builderGround.scale);scene.add(ground);addCollider(ground)}
- for(const source of builderObjects){const copy=source.clone(true);copy.position.copy(source.position);copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);scene.add(copy);copy.updateMatrixWorld(true);const dynamic=source.userData?.anchored===false,parts=[];copy.traverse(child=>{if(child.isMesh){child.castShadow=copy.userData.castShadow!==false;child.receiveShadow=true;if(copy.userData.canCollide!==false){const proxy=addCollider(child);if(proxy)parts.push({mesh:child,proxy})}}});if(dynamic)bwRuntimeBodies.push({root:copy,parts,vy:0,vx:0,vz:0,grounded:false})}
+ for(const source of builderObjects){const copy=source.clone(true);copy.position.copy(source.position);copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);scene.add(copy);copy.updateMatrixWorld(true);const dynamic=source.userData?.anchored===false,parts=[];copy.traverse(child=>{if(child.isMesh){child.castShadow=copy.userData.castShadow!==false;child.receiveShadow=true;if(copy.userData.canCollide!==false){const proxy=addCollider(child);if(proxy)parts.push({mesh:child,proxy})}}});if(dynamic)bwRuntimeBodies.push({root:copy,parts,vy:0,vx:0,vz:0,wx:0,wz:0,grounded:false})}
  const spawn=builderObjects.find(o=>o.userData?.type==='spawn');let spawnY=0;if(spawn){const b=new THREE.Box3().setFromObject(spawn);spawnY=Math.max(0,b.max.y)}
  makePlayer();avatar.position.set(spawn?.position.x||0,spawnY,spawn?.position.z||0);
  cameraYaw=0;cameraPitch=.32;cameraDistance=Number(settings.zoom)||10;moveVX=0;moveVZ=0;vertical=0;jumping=false;grounded=true;ragdollTimer=0;ragdollPower=0;storyNPCs=[];enemyNPC=null;
@@ -1868,9 +1868,9 @@ function bwRuntimePhysicsStep(dt){
    if(own.includes(proxy))continue;
    const g=proxy.geometry?.parameters,p=proxy.position;if(!g)continue;
    const other=new THREE.Box3().setFromCenterAndSize(p,new THREE.Vector3(g.width*proxy.scale.x,g.height*proxy.scale.y,g.depth*proxy.scale.z));
-   if(box.intersectsBox(other))return true;
+   if(box.intersectsBox(other))return proxy;
   }
-  return false;
+  return null;
  };
  for(const body of bwRuntimeBodies){
   if(!body.root?.parent)continue;
@@ -1880,15 +1880,17 @@ function bwRuntimePhysicsStep(dt){
    const dx=avatar.position.x-(initial.min.x+initial.max.x)/2,dz=avatar.position.z-(initial.min.z+initial.max.z)/2;
    if(Math.abs(dx)<(initial.max.x-initial.min.x)/2+.52&&Math.abs(dz)<(initial.max.z-initial.min.z)/2+.52&&Math.hypot(moveVX||0,moveVZ||0)>.5){
     body.vx+=(moveVX||0)*Math.min(5*dt,1);body.vz+=(moveVZ||0)*Math.min(5*dt,1);
+    body.wx+=dz*.8*(moveVX||0)*dt;body.wz-=dx*.8*(moveVZ||0)*dt;
    }
   }
-  const drag=Math.pow(.08,dt);body.vx*=drag;body.vz*=drag;
+  const drag=Math.pow(.12,dt);body.vx*=drag;body.vz*=drag;
+  body.wx*=Math.pow(.42,dt);body.wz*=Math.pow(.42,dt);
   const oldX=root.position.x,oldZ=root.position.z;
   root.position.x+=body.vx*dt;root.updateMatrixWorld(true);
-  if(blocked(body,new THREE.Box3().setFromObject(root))){root.position.x=oldX;body.vx=0}
+  if(blocked(body,new THREE.Box3().setFromObject(root))){root.position.x=oldX;body.vx=-body.vx*.18}
   root.position.z+=body.vz*dt;root.updateMatrixWorld(true);
-  if(blocked(body,new THREE.Box3().setFromObject(root))){root.position.z=oldZ;body.vz=0}
-  body.vy=Math.max(-45,body.vy-gravity*dt);
+  if(blocked(body,new THREE.Box3().setFromObject(root))){root.position.z=oldZ;body.vz=-body.vz*.18}
+  const beforeFall=body.vy;body.vy=Math.max(-45,body.vy-gravity*dt);
   root.position.y+=body.vy*dt;root.updateMatrixWorld(true);
   const moved=new THREE.Box3().setFromObject(root);let landing=null;const own=ownProxy(body);
   if(body.vy<=0){
@@ -1898,9 +1900,17 @@ function bwRuntimePhysicsStep(dt){
     const top=p.y+g.height*proxy.scale.y/2;
     if(top>initial.min.y+.08||top<moved.min.y-.12)continue;
     const hw=g.width*proxy.scale.x/2,hd=g.depth*proxy.scale.z/2;
-    if(moved.max.x>p.x-hw+.025&&moved.min.x<p.x+hw-.025&&moved.max.z>p.z-hd+.025&&moved.min.z<p.z+hd-.025&&(!landing||top>landing.top))landing={top};
+    if(moved.max.x>p.x-hw+.025&&moved.min.x<p.x+hw-.025&&moved.max.z>p.z-hd+.025&&moved.min.z<p.z+hd-.025&&(!landing||top>landing.top))landing={top,x:p.x,z:p.z};
    }
-   if(landing){root.position.y+=landing.top-moved.min.y;body.vy=0;body.grounded=true}else body.grounded=false;
+   if(landing){
+    root.position.y+=landing.top-moved.min.y;
+    if(Math.abs(beforeFall)>2){const impact=Math.min(1.8,Math.abs(beforeFall)*.055);body.wx+=(root.position.z-landing.z)*impact;body.wz-=(root.position.x-landing.x)*impact;body.vx*=.82;body.vz*=.82}
+    body.vy=0;body.grounded=true;
+   }else body.grounded=false;
+  }
+  if(body.grounded||Math.abs(body.wx)+Math.abs(body.wz)>.015){
+   root.rotation.x+=body.wx*dt;root.rotation.z+=body.wz*dt;
+   const limit=.48;root.rotation.x=Math.max(-limit,Math.min(limit,root.rotation.x));root.rotation.z=Math.max(-limit,Math.min(limit,root.rotation.z));
   }
   syncParts(body);
  }
