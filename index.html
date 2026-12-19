@@ -622,7 +622,7 @@ document.querySelectorAll('[data-build-color]').forEach(b=>b.addEventListener('c
 document.querySelector('#builderColor').addEventListener('input',builderSaveDraft);
 document.querySelector('#builderName').addEventListener('input',()=>{document.querySelector('#builderWorldTitle').textContent=document.querySelector('#builderName').value||'Мой мир';builderSaveDraft()});
 document.querySelector('#builderSave').addEventListener('click',()=>{const name=document.querySelector('#builderName').value.trim()||'Мой мир';let a=[];try{a=JSON.parse(localStorage.getItem('bw_builder_worlds')||'[]')}catch{};a.unshift({name,objects:builderSerialize(),updated:Date.now()});a=a.slice(0,12);localStorage.setItem('bw_builder_worlds',JSON.stringify(a));bwUnlock('creator');if(builderObjects.length>=10)bwUnlock('architect');builderRenderSaved();toast('Мир сохранён на этом устройстве')});
-document.querySelector('#builderUndo').addEventListener('click',()=>{const o=builderObjects.pop();if(o)builderScene.remove(o);builderUpdateCount();builderSaveDraft()});
+document.querySelector('#builderUndo').addEventListener('click',()=>{const i=builderObjects.length-1,o=builderObjects.pop();if(o)builderScene.remove(o);if(studioSelected>=builderObjects.length)studioSelected=-1;builderUpdateCount();studioRenderExplorer();studioSelect(studioSelected);builderSaveDraft()});
 document.querySelector('#builderClear').addEventListener('click',()=>{builderClear();toast('Карта очищена')});
 builderRenderSaved();
 
