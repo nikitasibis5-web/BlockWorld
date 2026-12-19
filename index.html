@@ -1341,7 +1341,7 @@ function bwApplyAiActions(actions){
 }
 function bwNpcChaseScript(speed=3.2){
  const v=Math.max(.5,Math.min(16,Number(speed)||3.2));
- return "-- BlockWorld NPC runtime: follow the local test player\\nlocal Players = game:GetService('Players')\\nlocal npc = script.Parent\\nlocal humanoid = npc:WaitForChild('Humanoid')\\nhumanoid.WalkSpeed = "+v+"\\nwhile true do\\n    for _, player in ipairs(Players:GetPlayers()) do\\n        local character = player.Character\\n        if character and character:FindFirstChild('HumanoidRootPart') then\\n            humanoid:MoveTo(character.HumanoidRootPart.Position)\\n        end\\n    end\\n    task.wait(0.1)\\nend";
+ return "-- BlockWorld NPC runtime: follow the local test player\nlocal Players = game:GetService('Players')\nlocal npc = script.Parent\nlocal humanoid = npc:WaitForChild('Humanoid')\nhumanoid.WalkSpeed = "+v+"\nwhile true do\n    for _, player in ipairs(Players:GetPlayers()) do\n        local character = player.Character\n        if character and character:FindFirstChild('HumanoidRootPart') then\n            humanoid:MoveTo(character.HumanoidRootPart.Position)\n        end\n    end\n    task.wait(0.1)\nend";
 }
 function bwAiTryNpcCommand(raw){
  const q=raw.toLowerCase();
