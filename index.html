@@ -1541,7 +1541,8 @@ function bwAnimPresetFromPrompt(raw){
  return {duration,keys};
 }
 function bwAiTryAnimationCommand(raw){const data=bwAnimPresetFromPrompt(raw);if(!data)return null;if(!bwAnimSetFromAI(data))return null;return 'Создал анимацию по запросу и добавил ключевые кадры в Animation Editor. Нажми «Воспроизвести», чтобы посмотреть.'}
-let bwAnimLastTarget=null;\nlet bwAnimClipboard=null;
+let bwAnimLastTarget=null;
+let bwAnimClipboard=null;
 function bwAnimCopyKey(){if(bwAnimSelected<0||!bwAnimKeys[bwAnimSelected])return toast('Выбери ключевой кадр на шкале');bwAnimClipboard={...bwAnimKeys[bwAnimSelected]};const status=document.querySelector('#bwAnimStatus');if(status)status.textContent='Кадр скопирован: '+bwAnimClipboard.track+', '+bwAnimClipboard.angle+'°.';return true}
 function bwAnimPasteKey(){if(!bwAnimClipboard)return toast('Сначала скопируй ключевой кадр');const track=document.querySelector('#bwAnimTrack').value,time=Number(document.querySelector('#bwAnimTime').value),key={track,time,angle:bwAnimClipboard.angle},old=bwAnimKeys.findIndex(k=>k.track===track&&Math.abs(k.time-time)<.001);if(old>=0)bwAnimKeys[old]=key;else bwAnimKeys.push(key);bwAnimKeys.sort((a,b)=>a.time-b.time||a.track.localeCompare(b.track));bwAnimSelected=bwAnimKeys.findIndex(k=>k.track===track&&Math.abs(k.time-time)<.001);bwAnimSave();bwAnimRender();const status=document.querySelector('#bwAnimStatus');if(status)status.textContent='Кадр вставлен в '+track+' на '+time.toFixed(1)+' с.';builderSaveDraft();return true}
 function bwAnimReverse(){if(!bwAnimKeys.length)return toast('Сначала создай анимацию');bwAnimStop();bwAnimKeys=bwAnimKeys.map(k=>({...k,time:Math.max(0,Number((bwAnimDuration-k.time).toFixed(3)))})).sort((a,b)=>a.time-b.time||a.track.localeCompare(b.track));bwAnimSelected=-1;bwAnimSave();bwAnimRender();const status=document.querySelector('#bwAnimStatus');if(status)status.textContent='Время анимации обращено: конец стал началом.';builderSaveDraft();return true}
