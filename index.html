@@ -920,7 +920,12 @@ local js=require("js");local env=js.global.__BW_LUA_ENV;local active={}
 local function make(source,parent)
  local pre=[[local js=require("js");local env=js.global.__BW_LUA_ENV
  local game={};function game:GetService(n)return env.service(n)end
- local workspace=env.workspace;local Players=game:GetService("Players");local script={Parent=parent}
+ local workspace=env.workspace
+ local rawPlayers=game:GetService("Players")
+ local Players={}
+ function Players:GetPlayers() local out={} for p in js.of(rawPlayers.GetPlayers()) do out[#out+1]=p end return out end
+ Players.LocalPlayer=rawPlayers.LocalPlayer
+ local script={Parent=parent}
  local Instance={new=function(n)return env.newInstance(n)end}
  local Vector3={new=function(x,y,z)return {X=x or 0,Y=y or 0,Z=z or 0}end,zero={X=0,Y=0,Z=0}}
  local Color3={new=function(r,g,b)return {R=r,G=g,B=b}end,fromRGB=function(r,g,b)return {R=r/255,G=g/255,B=b/255}end}
