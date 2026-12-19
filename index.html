@@ -1872,7 +1872,7 @@ function bwRuntimePhysicsStep(dt){
    if(landing){root.position.y+=landing.top-moved.min.y;body.vy=0;body.grounded=true}else body.grounded=false;
   }
   root.updateMatrixWorld(true);
-  for(const part of body.parts){part.mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(part.mesh),size=b.getSize(new THREE.Vector3());part.proxy.position.copy(b.getCenter(new THREE.Vector3()));part.proxy.scale.set(1,1,1);part.proxy.geometry.dispose();part.proxy.geometry=new THREE.BoxGeometry(Math.max(.04,size.x),Math.max(.04,size.y),Math.max(.04,size.z))}
+  for(const part of body.parts){part.mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(part.mesh),size=b.getSize(new THREE.Vector3());part.proxy.position.copy(b.getCenter(new THREE.Vector3()));const gp=part.proxy.geometry.parameters;part.proxy.scale.set(Math.max(.04,size.x)/Math.max(.001,gp.width),Math.max(.04,size.y)/Math.max(.001,gp.height),Math.max(.04,size.z)/Math.max(.001,gp.depth))}
  }
 }
 function canOccupy(x,z,feetY){const radius=.36,bodyHeight=1.78;for(const o of colliders){const p=o.position,g=o.geometry.parameters,hx=g.width/2,hz=g.depth/2,hy=g.height/2,top=p.y+hy,bottom=p.y-hy;if(top<=feetY+.08||bottom>=feetY+bodyHeight)continue;if(Math.abs(x-p.x)<hx+radius&&Math.abs(z-p.z)<hz+radius)return false;}return true}
