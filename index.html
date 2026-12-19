@@ -558,6 +558,12 @@ body.bwStudioFullscreen.bwWorldTesting #builderCanvas{height:auto!important;min-
  body.bwStudioFullscreen #builderCanvas{height:auto!important;min-height:0!important;flex:1 1 0!important}
  body.bwStudioFullscreen.bwWorldTesting #studio>.builderLayout .builderStage{grid-column:1!important;grid-row:2!important}
 }
+
+.bwAiPanelControls{display:flex;gap:4px;position:absolute;right:0;top:0;z-index:3}
+.bwAiPanelControls button{padding:3px 7px!important;min-width:25px;min-height:24px!important;border-radius:7px!important;font-size:12px!important;background:#30415b!important}
+body.bwStudioFullscreen .bwAiPanelControls{position:absolute!important;right:0!important;top:0!important}
+body.bwStudioFullscreen #studio.bwAiCollapsed>.bwAiPanel .bwAiPanelControls{display:flex!important;flex-direction:column!important}
+@media(max-width:760px){body.bwStudioFullscreen .bwAiPanelControls{right:2px!important;top:2px!important}.bwAiPanelControls button{min-width:22px;padding:2px 5px!important}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -774,7 +780,7 @@ async function bwEnterStudioFullscreen(){document.body.classList.add('bwStudioFu
 async function bwExitStudioFullscreen(){document.body.classList.remove('bwStudioFullscreen','bwToolsOpen');document.querySelector('#studio').classList.remove('bwAiOpen');document.querySelector('#studioFullscreen').style.display='inline-flex';document.querySelector('#studioExitFullscreen').style.display='none';try{screen.orientation?.unlock?.()}catch{}try{if(document.fullscreenElement)await document.exitFullscreen()}catch{}setTimeout(builderResize,120);setTimeout(builderResize,450)}
 document.querySelector('#studioFullscreen').onclick=bwEnterStudioFullscreen;document.querySelector('#studioExitFullscreen').onclick=bwExitStudioFullscreen;
 document.querySelector('#studioToolToggle').onclick=()=>{document.querySelector('#studio').classList.toggle('bwToolsOpen');document.querySelector('#studio').classList.remove('bwAiOpen')};
-document.querySelector('#studioAiToggle').onclick=()=>{const st=document.querySelector('#studio');st.classList.toggle('bwAiOpen');st.classList.remove('bwToolsOpen')};
+document.querySelector('#studioAiToggle').onclick=()=>{const st=document.querySelector('#studio');st.classList.toggle('bwAiOpen');st.classList.remove('bwToolsOpen','bwAiCollapsed')};
 document.querySelector('#studioPanelsToggle').onclick=()=>document.querySelector('#studio').classList.toggle('bwPanelsHidden');
 let bwAiPanelWidth=220;
 document.querySelector('#bwAiNarrow').onclick=()=>{bwAiPanelWidth=Math.max(150,bwAiPanelWidth-25);document.querySelector('#studio').style.setProperty('--bw-ai-width',bwAiPanelWidth+'px')};
