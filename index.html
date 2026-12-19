@@ -322,7 +322,80 @@ button.primary:hover{box-shadow:0 10px 25px #315cf044;transform:translateY(-2px)
 /* GLOBAL UPDATE — player progression, daily rewards and achievement shelf */
 .progressHub{position:relative;overflow:hidden;margin:18px 0 25px;padding:22px 24px;border:1px solid #dfe6f2;border-radius:22px;background:radial-gradient(ellipse at 92% 0%,#dce8ff 0,transparent 42%),linear-gradient(125deg,#fff,#f3f6ff);box-shadow:0 12px 35px #263b6510}
 .progressTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.progressEyebrow{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#5273c9}.progressTop h2{margin:5px 0;font-size:25px;letter-spacing:-.7px}.progressTop p{margin:0;color:#6b7482;font-size:13px}.xpOrb{width:64px;height:64px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#4778ff,#714ce8);color:white;box-shadow:0 8px 22px #536de955;font-size:12px}.xpOrb b{font-size:19px;line-height:20px}.xpOrb small{font-size:9px;opacity:.8}.xpTrack{height:9px;border-radius:20px;background:#e1e7f2;overflow:hidden;margin:18px 0 9px}.xpTrack span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#3977ff,#28c4c2);transition:width .5s ease}.progressBottom{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#778196;font-size:11px}.dailyClaim{background:#fff!important;color:#335bd5!important;border:1px solid #d8e2ff!important;padding:9px 13px!important;font-size:12px!important}.dailyClaim:disabled{opacity:.55;cursor:default}.achievementStrip{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:2px}.achievementChip{flex:none;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #e3e8f1;border-radius:12px;background:#ffffffb8;font-size:11px;color:#566174}.achievementChip.locked{opacity:.42;filter:grayscale(1)}.achievementChip b{font-size:17px}
-@media(max-width:600px){.progressHub{padding:17px;border-radius:18px}.progressTop h2{font-size:22px}.progressBottom{align-items:flex-start;flex-direction:column}.dailyClaim{width:100%}.achievementChip{font-size:10px}}</style></head>
+@media(max-width:600px){.progressHub{padding:17px;border-radius:18px}.progressTop h2{font-size:22px}.progressBottom{align-items:flex-start;flex-direction:column}.dailyClaim{width:100%}.achievementChip{font-size:10px}}
+/* BlockWorld interface polish: consistent icon geometry, spacing and motion */
+:root{--ease-ui:cubic-bezier(.2,.75,.25,1)}
+button,.gameCard,.panel,.builderStage,.builderTools,.studioBox,.progressHub,.gamePill{transition:background-color .22s var(--ease-ui),border-color .22s var(--ease-ui),box-shadow .22s var(--ease-ui),transform .22s var(--ease-ui),opacity .22s var(--ease-ui)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;line-height:1.15;white-space:normal}
+button svg,.navIcon svg,.avatarIcon svg,.controlSvg,.cover svg{display:block;flex:none;width:1.25em;height:1.25em;overflow:visible}
+.navIcon{display:inline-flex!important;align-items:center;justify-content:center;width:30px!important;height:28px;vertical-align:middle}
+.navIcon svg{width:21px;height:21px}
+.cover{display:flex;align-items:center;justify-content:center}
+.cover svg{width:76px;height:76px;position:relative;z-index:1}
+header{gap:16px}
+header>button{flex:none}
+.profile{min-width:0;gap:10px}
+.profileText{display:flex;flex-direction:column;gap:2px;min-width:0}
+main{padding:clamp(16px,2.4vw,30px)}
+.welcome{align-items:center}
+.sectionHead{gap:12px}
+.games{gap:16px}
+.gameCard{min-width:0;display:flex;flex-direction:column}
+.cardBody{display:flex;flex:1;flex-direction:column;gap:8px}
+.cardBody .meta{line-height:1.45;min-height:34px;margin:0}
+.cardFoot{margin-top:auto;padding-top:8px}
+.cardFoot .play{min-width:104px}
+.rateBtns{display:flex;align-items:center;gap:3px}
+.rateBtns button{width:28px;height:28px;min-height:28px;padding:0;border-radius:8px}
+aside button{display:flex;align-items:center;gap:10px;min-height:46px}
+aside button .navIcon{flex:0 0 30px}
+#settingsOpen svg{width:19px;height:19px}
+#gameTop{gap:10px;flex-wrap:wrap}
+#gameTop>*{min-width:0}
+button:focus-visible,[role=button]:focus-visible{outline:2px solid #65d8d0;outline-offset:3px}
+button:hover{filter:brightness(1.08)}
+.gameCard:hover{box-shadow:0 12px 30px #0003}
+.panel.active{animation:panelIn .28s var(--ease-ui) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+ header{height:auto;min-height:60px;padding:10px 14px;gap:10px;flex-wrap:wrap}
+ header .brand{font-size:20px}
+ header .search{order:3;flex:1 0 100%;max-width:none;padding:10px 12px}
+ header #settingsOpen{width:42px;min-width:42px;padding:0;font-size:0}
+ header #settingsOpen svg{width:21px;height:21px}
+ .profile{margin-left:auto}
+ .layout{min-height:calc(100dvh - 60px)}
+ aside{width:72px;padding:12px 7px}
+ aside button{justify-content:center;gap:0;min-height:48px}
+ aside button .navIcon{flex:0 0 28px}
+ main{padding:16px}
+ .games{gap:12px}
+ .cover{height:125px}
+ .cardBody{padding:11px}
+ .cardFoot{align-items:stretch}
+ .cardFoot .play{min-width:88px;padding:9px 10px}
+}
+@media(max-width:520px){
+ .welcome{align-items:flex-start;flex-direction:column}
+ .welcome>.primary{align-self:stretch}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cover{height:105px}
+ .cover svg{width:58px;height:58px}
+ .cardBody h3{font-size:14px;line-height:1.25}
+ .cardBody .meta{font-size:11px;min-height:44px}
+ .ratingLine{gap:5px;flex-wrap:wrap}
+ .ratingLine small{font-size:10px}
+ .rateBtns button{width:24px;height:24px;min-height:24px}
+ .cardFoot{flex-direction:column;align-items:stretch}
+ .cardFoot .play{width:100%}
+ .sectionHead{align-items:flex-start;flex-wrap:wrap}
+ .progressTop{gap:10px}
+ .builderActions button{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
@@ -415,7 +488,7 @@ const games=[
 {id:'rescue',name:'Спасательная операция',category:'Приключения',desc:'Найди пропавших жителей и выведи их из леса',icon:'forest',art:'rescue'}
 ];
 function ratingData(id){try{return JSON.parse(localStorage.getItem('bw_ratings_'+id)||'[]')}catch{return []}}
-function rateGame(id,value){const votes=ratingData(id);if(localStorage.getItem('bw_voted_'+id)){toast('Ты уже оценил эту игру на этом устройстве');return}votes.push(value);localStorage.setItem('bw_ratings_'+id,JSON.stringify(votes));localStorage.setItem('bw_voted_'+id,'1');renderGames();document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');
+function rateGame(id,value){const votes=ratingData(id);if(localStorage.getItem('bw_voted_'+id)){toast('Ты уже оценил эту игру на этом устройстве');return}votes.push(value);localStorage.setItem('bw_ratings_'+id,JSON.stringify(votes));localStorage.setItem('bw_voted_'+id,'1');renderGames();document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');toast('Оценка сохранена')}
 /* Player progression is stored locally on this device. */
 const bwAchievements=[{id:'first',icon:'🚀',name:'Первый запуск',desc:'Открой первую игру'},{id:'explorer',icon:'🧭',name:'Исследователь',desc:'Открой 5 разных игр'},{id:'creator',icon:'🛠️',name:'Создатель',desc:'Сохрани свой мир'},{id:'architect',icon:'🏗️',name:'Архитектор',desc:'Поставь 10 объектов'}];
 function bwProgressRead(){try{return {...{xp:0,played:[],unlocked:[],dailyDay:'',dailyStreak:0},...JSON.parse(localStorage.getItem('bw_progress')||'{}')}}catch{return {xp:0,played:[],unlocked:[],dailyDay:'',dailyStreak:0}}}
@@ -425,7 +498,7 @@ function bwUnlock(id){const p=bwProgressRead();if(!p.unlocked.includes(id)){p.un
 document.getElementById('dailyClaim').addEventListener('click',()=>{const p=bwProgressRead(),today=new Date().toLocaleDateString('en-CA');if(p.dailyDay===today)return;p.dailyStreak=(p.dailyStreak||0)+1;p.dailyDay=today;p.xp+=30;bwProgressWrite(p);toast('🎁 Ежедневная награда: +30 XP')});
 bwProgressRender();
 function renderRecent(){const ids=JSON.parse(localStorage.getItem('bw_recent_games')||'[]');const recent=ids.map(id=>games.find(g=>g.id===id)).filter(Boolean).slice(0,3);const wrap=document.querySelector('#recentWrap');wrap.hidden=!recent.length;document.querySelector('#recentGames').innerHTML=recent.map(card).join('')}
-renderRecent();toast('Оценка сохранена')}
+renderRecent();
 const card=g=>{const votes=ratingData(g.id),avg=votes.length?(votes.reduce((a,b)=>a+b,0)/votes.length).toFixed(1):'—';return `<article class="gameCard"><div class="cover ${g.art}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.icon}"/></svg></div><div class="cardBody"><h3>${g.name}</h3><div class="meta">${g.category} · ${g.desc}</div><div class="ratingLine"><span>★ ${avg} <small>${votes.length} оценок на этом устройстве</small></span><div class="rateBtns">${[1,2,3,4,5].map(n=>`<button onclick="rateGame('${g.id}',${n})" aria-label="Оценить на ${n}">★</button>`).join('')}</div></div><div class="cardFoot"><span class="rating">Оцени игру</span><button class="play" onclick="playGame('${g.id}')">Играть</button></div></div></article>`};
 document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');
 function renderGames(){const q=document.querySelector('#search').value.toLowerCase();const f=document.querySelector('#filters .active')?.dataset.filter||'Все';const list=games.filter(g=>(f==='Все'||g.category===f)&&(g.name+' '+g.desc+' '+g.category).toLowerCase().includes(q));document.querySelector('#allGames').innerHTML=list.map(card).join('');document.querySelector('#empty').style.display=list.length?'none':'block'}
