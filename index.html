@@ -744,7 +744,7 @@ body.bwWorldTesting #studio .bwTestHud{position:fixed!important;z-index:20000!im
 <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 8V3m0 0h5M4 3l4 4a8 8 0 1 1-2 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="app">
-<header><div class="brand">BLOCK<span>WORLD</span></div><button type="button" id="bwVersionBadge" class="bwVersionBadge" title="Что нового в этой версии">v0.38.0</button><input id="search" class="search" placeholder="Поиск игр и миров"><button id="searchToggle" class="headerIcon" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button id="notificationsButton" class="headerIcon notificationIcon" type="button" aria-label="Уведомления" title="Уведомления"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
+<header><div class="brand">BLOCK<span>WORLD</span></div><button type="button" id="bwVersionBadge" class="bwVersionBadge" title="Что нового в этой версии">v0.39.0</button><input id="search" class="search" placeholder="Поиск игр и миров"><button id="searchToggle" class="headerIcon" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button id="notificationsButton" class="headerIcon notificationIcon" type="button" aria-label="Уведомления" title="Уведомления"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
 <div class="layout"><aside><button class="active" data-page="home"><span class="navIcon"><svg><use href="#i-home"/></svg></span>Главная</button><button data-page="discover"><span class="navIcon"><svg><use href="#i-game"/></svg></span>Игры</button><button data-page="studio"><span class="navIcon"><svg><use href="#i-tools"/></svg></span>Мастерская</button><button data-page="avatar"><span class="navIcon"><svg><use href="#i-user"/></svg></span>Аватар</button></aside>
 <main>
 <section class="panel active" id="home">
@@ -1306,7 +1306,7 @@ function bwSetTool(tool){window.bwStudioTool=tool;document.querySelectorAll('[da
 document.querySelectorAll('[data-transform]').forEach(b=>b.onclick=()=>bwSetTool(b.dataset.transform));
 function bwChatAppend(role,msg){const list=document.querySelector('#bwAiMessages');const el=document.createElement('div');el.className='bwChatMsg '+(role==='user'?'user':'assistant');const b=document.createElement('b');b.textContent=role==='user'?'Ты':'Помощник';const p=document.createElement('p');p.textContent=msg;el.append(b,p);list.append(el);list.scrollTop=list.scrollHeight}
 function bwChatReply(raw){const q=raw.toLowerCase(),selected=builderObjects[studioSelected];if(/^(привет|здравствуй|хай)/.test(q))return 'Привет! Я могу помочь с созданием карты, объектами, трансформациями и Lua-шаблонами. Что строим?';
- if(/помощ|что уме|команд/.test(q))return 'Я понимаю команды: «создай лес/город/obby/хоррор/арену», «добавь блок/платформу/дерево/сферу/фонарь», «удали объект», «дублируй объект», «подними объект», «поверни объект», «увеличь/уменьши объект», «перемести объект», «сделай цвет красный/синий/зелёный», «сгенерируй Lua для касания/урона/движения». Выбери объект и инструмент на панели, чтобы редактировать его пальцем.';
+ if(/помощ|что уме|команд/.test(q))return 'Я понимаю команды: «создай лес/город/obby/хоррор/арену», «добавь блок/платформу/дерево/сферу/фонарь», «удали объект», «дублируй объект», «подними объект», «поверни объект», «увеличь/уменьши объект», «перемести объект», «сделай цвет красный/синий/зелёный», «сгенерируй Lua для касания/урона/движения», «добавь NPC», «пусть NPC преследует игрока», «скорость NPC 5», «запусти тест». NPC умеет преследовать тестового игрока в режиме теста. Выбери объект и инструмент на панели, чтобы редактировать его пальцем.';
  if(/сгенерируй мир|сделай карту|создай.*(мир|карт|лес|город|obby|хорр|арен)|построй.*(мир|карт|лес|город|obby|хорр|арен)/.test(q)){bwAiBuild(raw);return document.querySelector('#bwAiStatus').textContent}
  if(/добавь|поставь|создай объект|создай (блок|платформ|дерево|сфер|фонар)/.test(q)){const types=[['платформ','platform'],['дерев','tree'],['сфер','sphere'],['свет|фонар|ламп','lamp'],['спавн|точк','spawn'],['блок','block']];let t='block';for(const [re,type] of types)if(new RegExp(re).test(q)){t=type;break}const o=bwAiAdd(t,Math.round((Math.random()*8)-4),Math.round((Math.random()*8)-4),document.querySelector('#builderColor').value);builderSaveDraft();studioSelect(builderObjects.length-1);return 'Добавил объект «'+(o.userData.name||t)+'». Он появился в Explorer. Выбери его и используй инструменты перемещения, вращения или масштаба.'}
  if(/удал|убери/.test(q)){if(studioSelected<0)return 'Сначала выбери объект в Explorer или на сцене.';studioDelete();return 'Удалил выбранный объект.'}
@@ -1332,18 +1332,51 @@ function bwApplyAiActions(actions){
   else if(a.type==='delete'&&studioSelected>=0){studioDelete();changed++}
   else if(a.type==='duplicate'&&studioSelected>=0){studioDuplicate();changed++}
   else if(a.type==='set_script'&&studioSelected>=0){const o=builderObjects[studioSelected];o.userData.script=String(a.code||'').slice(0,12000);document.querySelector('#studioLua').value=o.userData.script;document.querySelector('#studioLuaStatus').textContent='✓ ИИ вставил Lua-код в выбранный объект. Нажми «Проверить» и «Сохранить Lua».';scriptInserted=true;changed++}
+  else if((a.type==='npc_chase'||a.type==='set_npc_speed')&&builderObjects.some(o=>o.userData?.type==='npc')){const npc=builderObjects[studioSelected]?.userData?.type==='npc'?builderObjects[studioSelected]:builderObjects.find(o=>o.userData?.type==='npc');const speed=Math.max(.5,Math.min(16,Number(a.speed)||3.2));npc.userData.script=bwNpcChaseScript(speed);studioSelect(builderObjects.indexOf(npc));document.querySelector('#studioLua').value=npc.userData.script;changed++;scriptInserted=true}
   else if(a.type==='set_name'){document.querySelector('#builderName').value=a.name;document.querySelector('#builderWorldTitle').textContent=a.name;changed++}
   else if(a.type==='clear'){builderClear();changed++}
  }
  if(changed){builderUpdateCount();studioRenderExplorer();if(studioSelected>=0)studioSelect(studioSelected);builderSaveDraft();builderRenderSaved()}
  return {changed,scriptInserted};
 }
+function bwNpcChaseScript(speed=3.2){
+ const v=Math.max(.5,Math.min(16,Number(speed)||3.2));
+ return "-- BlockWorld NPC runtime: follow the local test player\\nlocal Players = game:GetService('Players')\\nlocal npc = script.Parent\\nlocal humanoid = npc:WaitForChild('Humanoid')\\nhumanoid.WalkSpeed = "+v+"\\nwhile true do\\n    for _, player in ipairs(Players:GetPlayers()) do\\n        local character = player.Character\\n        if character and character:FindFirstChild('HumanoidRootPart') then\\n            humanoid:MoveTo(character.HumanoidRootPart.Position)\\n        end\\n    end\\n    task.wait(0.1)\\nend";
+}
+function bwAiTryNpcCommand(raw){
+ const q=raw.toLowerCase();
+ if(!/(npc|нпс|персонаж|преслед|догон|след(уй|овать)|скорост|погон|тестов(ый|ом) режим|запусти тест|останови тест)/i.test(q))return null;
+ if(/помощ|что уме|команд/.test(q)&&/(npc|нпс)/.test(q))return 'С NPC я умею: добавить персонажа, назначить погоню за игроком, менять скорость, сохранять скрипт и запускать тест. Примеры: «добавь NPC», «пусть NPC преследует игрока», «скорость NPC 5», «запусти тест».';
+ if(/останови тест|выйти из теста|верни в редактор/.test(q)){if(builderTestMode){bwToggleTest(false);return 'Тест остановлен. Вернулся в редактор.'}return 'Тест сейчас не запущен.'}
+ if(/запусти тест|начни тест|играть/.test(q)){try{if(!builderTestMode)bwToggleTest(true);return 'Тест запущен. NPC будет преследовать тестового игрока, если у него сохранён скрипт погони.'}catch(e){return 'Не удалось запустить тест: '+(e.message||'открой Мастерскую и повтори запрос.')}}
+ const wantsAdd=/добав|создай|постав|нов(ого|ый) npc|добавь персонаж/.test(q);
+ const wantsChase=/преслед|догон|след(уй|овать)|погон|охот/.test(q);
+ const speedMatch=q.match(/скорост\w*\s*(?:npc|нпс)?\s*(?:=|на|до)?\s*(\d+(?:[.,]\d+)?)/)||q.match(/(\d+(?:[.,]\d+)?)\s*(?:скорост|stud)/);
+ let npc=builderObjects[studioSelected]?.userData?.type==='npc'?builderObjects[studioSelected]:builderObjects.find(o=>o.userData?.type==='npc');
+ if(wantsAdd||(!npc&&wantsChase)){
+  const x=bwTestPlayer?bwTestPlayer.position.x+3:0,z=bwTestPlayer?bwTestPlayer.position.z+3:0;
+  builderAdd('npc',x,z,document.querySelector('#builderColor')?.value||'#d94d5c');
+  npc=builderObjects[builderObjects.length-1];
+ }
+ if(!npc&&speedMatch)return 'Сначала попроси «добавь NPC», затем задай ему скорость.';
+ if(npc&&(wantsChase||speedMatch||wantsAdd)){
+  const speed=speedMatch?Number(speedMatch[1].replace(',','.')):Number(String(npc.userData.script||'').match(/WalkSpeed\s*=\s*(\d+(?:\.\d+)?)/)?.[1])||3.2;
+  npc.userData.script=bwNpcChaseScript(speed);
+  const index=builderObjects.indexOf(npc);studioSelect(index);
+  const editor=document.querySelector('#studioLua');if(editor)editor.value=npc.userData.script;
+  const status=document.querySelector('#studioLuaStatus');if(status)status.textContent='✓ ИИ настроил NPC: погоня за тестовым игроком, скорость '+speed+'. Сохранено в объекте.';
+  builderSaveDraft();studioRenderExplorer();builderUpdateCount();
+  return (wantsAdd?'✓ Создал NPC. ':'✓ Настроил NPC. ')+'Теперь он преследует игрока в тестовом режиме со скоростью '+speed+'. Скрипт сохранён в объекте.';
+ }
+ return null;
+}
 async function bwAiSendChat(){
  const input=document.querySelector('#bwAiChatInput'),button=document.querySelector('#bwAiChatSend'),raw=input.value.trim();if(!raw||button.disabled)return;
  input.value='';bwChatAppend('user',raw);
+ const localNpcReply=bwAiTryNpcCommand(raw);if(localNpcReply){bwChatAppend('assistant',localNpcReply);document.querySelector('#bwAiStatus').textContent='🤖 BlockWorld AI · NPC tools · локальное действие выполнено';return}
  const status=document.querySelector('#bwAiStatus'),previous=status.textContent;button.disabled=true;button.textContent='Думаю…';status.textContent='☁️ ИИ анализирует сцену и готовит действия…';
  const selected=builderObjects[studioSelected],world=document.querySelector('#builderName')?.value||'Мир без названия';
- const scene={world,objectCount:builderObjects.length,selectedIndex:studioSelected,selected:selected?{name:selected.userData.name,type:selected.userData.type,position:selected.position.toArray(),scale:selected.scale.toArray(),script:selected.userData.script||''}:null,objects:builderObjects.slice(0,80).map((o,i)=>({index:i,name:o.userData.name,type:o.userData.type,x:Number(o.position.x.toFixed(2)),y:Number(o.position.y.toFixed(2)),z:Number(o.position.z.toFixed(2)),color:o.userData.color}))};
+ const scene={world,objectCount:builderObjects.length,selectedIndex:studioSelected,selected:selected?{name:selected.userData.name,type:selected.userData.type,position:selected.position.toArray(),scale:selected.scale.toArray(),script:selected.userData.script||''}:null,objects:builderObjects.slice(0,80).map((o,i)=>({index:i,name:o.userData.name,type:o.userData.type,x:Number(o.position.x.toFixed(2)),y:Number(o.position.y.toFixed(2)),z:Number(o.position.z.toFixed(2)),color:o.userData.color,script:o.userData.type==='npc'?(o.userData.script||'').slice(0,1200):undefined})),editorCapabilities:['add block/platform/sphere/cylinder/wall/tree/lamp/spawn/terrain/npc','select and transform objects','duplicate and delete selected object','set_script on selected object','NPC chase runtime: Players:GetPlayers() + Humanoid:MoveTo() in test mode','NPC speed via Humanoid.WalkSpeed; client action: npc_chase or set_npc_speed','start/stop play test']};
  bwChatHistory.push({role:'user',content:raw});bwChatHistory=bwChatHistory.slice(-12);
  try{
   const response=await fetch(BW_AI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:bwChatHistory,scene})});
@@ -1596,7 +1629,7 @@ if(settings.reduced)document.body.classList.add('reduced-effects');
 bwRenderHomeFriends();
 
 /* Version marker and Studio keyboard workflow */
-document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.38.0 · Библиотека материалов, групповые материалы и библиотека объектов.'));
+document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.39.0 · Библиотека материалов, групповые материалы и библиотека объектов.'));
 document.querySelector('#bwSnapToggle')?.addEventListener('click',e=>{bwGridSnap=bwGridSnap===1?.25:bwGridSnap===.25?0:1;const b=e.currentTarget;b.textContent=bwGridSnap===1?'Привязка: 1':bwGridSnap===.25?'Привязка: 0.25':'Привязка: выкл';b.setAttribute('aria-pressed',String(bwGridSnap>0));});
 document.addEventListener('keydown',e=>{
  const studio=document.querySelector('#studio');if(!studio?.classList.contains('active')||builderTestMode)return;
