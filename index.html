@@ -904,7 +904,33 @@ function bwToggleTest(force){
   if(hud)hud.hidden=true;document.body.classList.remove('bwWorldTesting');if(btn)btn.textContent='▶ Играть';const mode=document.querySelector('#studioModeLabel');if(mode)mode.textContent='РЕДАКТИРОВАНИЕ';if(tools)tools.style.opacity='1';if(transform)transform.style.pointerEvents='';bwTestLast=0;builderCameraUpdate();builderResize();bwAiSay('Тест остановлен. Ты вернулся в режим редактирования.');
  }
 }
-document.querySelector('#studioPlay').onclick=(event)=>{event?.preventDefault?.();const button=document.querySelector('#studioPlay');try{if(!builderRenderer||!builderScene)builderInit();if(!builderRenderer||!builderScene){toast('3D-сцена не готова. Открой редактор ещё раз.');return}builderResize();bwToggleTest();if(builderTestMode){button.textContent='■ Стоп';document.body.classList.add('bwWorldTesting');if(!builderLoopRunning)builderRenderLoop();requestAnimationFrame(()=>{builderResize();try{builderRenderer.render(builderScene,builderCamera)}catch(err){console.error(err)}})}}catch(err){console.error('Play test failed',err);builderTestMode=false;document.body.classList.remove('bwWorldTesting');toast('Ошибка теста: '+(err?.message||String(err)));}};
+window.bwStartPlayTest=()=>{
+ const button=document.querySelector('#studioPlay');
+ try{
+  if(!builderRenderer||!builderScene)builderInit();
+  if(!builderRenderer||!builderScene)throw new Error('3D-модуль не создал сцену');
+  builderResize();
+  bwToggleTest();
+  if(builderTestMode){
+   button.textContent='■ Стоп тест';
+   button.setAttribute('aria-pressed','true');
+   document.body.classList.add('bwWorldTesting');
+   if(!builderLoopRunning)builderRenderLoop();
+   requestAnimationFrame(()=>{builderResize();builderRenderer.render(builderScene,builderCamera)});
+  }else{
+   button.textContent='▶ Играть';
+   button.setAttribute('aria-pressed','false');
+  }
+ }catch(err){
+  console.error('BlockWorld play test:',err);
+  builderTestMode=false;
+  document.body.classList.remove('bwWorldTesting');
+  button.textContent='Ошибка теста';
+  button.title=err?.message||String(err);
+  alert('Не удалось запустить тест: '+(err?.message||String(err)));
+ }
+};
+
 async function bwEnterStudioFullscreen(){const st=document.querySelector('#studio');document.body.classList.add('bwStudioFullscreen');st?.classList.add('bwFullscreenActive');document.querySelector('#studioFullscreen').style.display='none';document.querySelector('#studioExitFullscreen').style.display='inline-flex';try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){console.warn('Fullscreen API unavailable; using expanded layout',e)}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch{}if(!builderRenderer)builderInit();[80,220,500].forEach(ms=>setTimeout(()=>{builderResize();if(builderRenderer)builderRenderLoop()},ms))}
 async function bwExitStudioFullscreen(){document.body.classList.remove('bwStudioFullscreen','bwToolsOpen');document.querySelector('#studio').classList.remove('bwAiOpen','bwFullscreenActive');document.querySelector('#studioFullscreen').style.display='inline-flex';document.querySelector('#studioExitFullscreen').style.display='none';try{if(screen.orientation?.unlock)screen.orientation.unlock()}catch{}try{if(document.fullscreenElement&&document.exitFullscreen)await document.exitFullscreen()}catch{}[80,220,500].forEach(ms=>setTimeout(builderResize,ms))}
 document.body.classList.add('bwStudioCompact');
@@ -1386,4 +1412,29 @@ document.addEventListener('keydown',e=>{
   o.userData.x=o.position.x;o.userData.z=o.position.z;builderSaveDraft();studioSelect(studioSelected);
  }
 });
+</script><script>
+/* Reliable play-test click bridge: installed outside the ES module. */
+(()=>{
+ const bind=()=>{
+  const button=document.getElementById('studioPlay');
+  if(!button||button.dataset.playBridge==='1')return;
+  button.dataset.playBridge='1';
+  button.addEventListener('click',(event)=>{
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   button.textContent='Запуск…';
+   button.removeAttribute('title');
+   requestAnimationFrame(()=>{
+    if(typeof window.bwStartPlayTest==='function')window.bwStartPlayTest();
+    else{
+     button.textContent='Модуль не загружен';
+     button.title='Перезагрузи страницу. Если повторится — сообщи об этом.';
+     alert('Редактор не загрузил 3D-модуль. Обнови страницу и попробуй ещё раз.');
+    }
+   });
+  },true);
+ };
+ bind();
+ document.addEventListener('DOMContentLoaded',bind,{once:true});
+})();
 </script></body></html>
