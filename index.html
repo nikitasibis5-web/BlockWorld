@@ -503,7 +503,8 @@ const games=[
 {id:'rescue',name:'Спасательная операция',category:'Приключения',desc:'Найди пропавших жителей и выведи их из леса',icon:'forest',art:'rescue'}
 ];
 function ratingData(id){try{return JSON.parse(localStorage.getItem('bw_ratings_'+id)||'[]')}catch{return []}}
-function rateGame(id,value){const votes=ratingData(id);if(localStorage.getItem('bw_voted_'+id)){toast('Ты уже оценил эту игру на этом устройстве');return}votes.push(value);localStorage.setItem('bw_ratings_'+id,JSON.stringify(votes));localStorage.setItem('bw_voted_'+id,'1');renderGames();document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');toast('Оценка сохранена')}
+function rateGame(id,value){const votes=ratingData(id);if(localStorage.getItem('bw_voted_'+id)){toast('Ты уже оценил эту игру на этом устройстве');return}votes.push(value);localStorage.setItem('bw_ratings_'+id,JSON.stringify(votes));localStorage.setItem('bw_voted_'+id,'1');renderGames();renderRecent();
+document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');toast('Оценка сохранена')}
 window.rateGame=rateGame;
 /* Player progression is stored locally on this device. */
 const bwAchievements=[{id:'first',icon:'🚀',name:'Первый запуск',desc:'Открой первую игру'},{id:'explorer',icon:'🧭',name:'Исследователь',desc:'Открой 5 разных игр'},{id:'creator',icon:'🛠️',name:'Создатель',desc:'Сохрани свой мир'},{id:'architect',icon:'🏗️',name:'Архитектор',desc:'Поставь 10 объектов'}];
@@ -514,7 +515,6 @@ function bwUnlock(id){const p=bwProgressRead();if(!p.unlocked.includes(id)){p.un
 document.getElementById('dailyClaim').addEventListener('click',()=>{const p=bwProgressRead(),today=new Date().toLocaleDateString('en-CA');if(p.dailyDay===today)return;p.dailyStreak=(p.dailyStreak||0)+1;p.dailyDay=today;p.xp+=30;bwProgressWrite(p);toast('🎁 Ежедневная награда: +30 XP')});
 bwProgressRender();
 function renderRecent(){const ids=JSON.parse(localStorage.getItem('bw_recent_games')||'[]');const recent=ids.map(id=>games.find(g=>g.id===id)).filter(Boolean).slice(0,3);const wrap=document.querySelector('#recentWrap');wrap.hidden=!recent.length;document.querySelector('#recentGames').innerHTML=recent.map(card).join('')}
-renderRecent();
 const card=g=>{const votes=ratingData(g.id),avg=votes.length?(votes.reduce((a,b)=>a+b,0)/votes.length).toFixed(1):'—';return `<article class="gameCard"><div class="cover ${g.art}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.icon}"/></svg></div><div class="cardBody"><h3>${g.name}</h3><div class="meta">${g.category} · ${g.desc}</div><div class="ratingLine"><span>★ ${avg} <small>${votes.length} оценок на этом устройстве</small></span><div class="rateBtns">${[1,2,3,4,5].map(n=>`<button onclick="rateGame('${g.id}',${n})" aria-label="Оценить на ${n}">★</button>`).join('')}</div></div><div class="cardFoot"><span class="rating">Оцени игру</span><button class="play" onclick="playGame('${g.id}')">Играть</button></div></div></article>`};
 document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');
 function renderGames(){const q=document.querySelector('#search').value.toLowerCase();const f=document.querySelector('#filters .active')?.dataset.filter||'Все';const list=games.filter(g=>(f==='Все'||g.category===f)&&(g.name+' '+g.desc+' '+g.category).toLowerCase().includes(q));document.querySelector('#allGames').innerHTML=list.map(card).join('');document.querySelector('#empty').style.display=list.length?'none':'block'}
