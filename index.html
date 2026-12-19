@@ -1093,11 +1093,11 @@ local function make(source,parent)
   return t>=1 and b or a
  end
  function TweenService:Create(instance,info,goals)
-  info=info or TweenInfo.new(1);goals=goals or {};local tween={PlaybackState=Enum.PlaybackState.Begin,Completed={_listeners={}}};local cancelled=false;local paused=false;local running=false
+  info=info or TweenInfo.new(1);goals=goals or {};local tween={PlaybackState=Enum.PlaybackState.Begin,Completed={_listeners={}}};local cancelled=false;local paused=false;local running=false;local finished=false
   function tween.Completed:Connect(fn)if type(fn)~='function'then return {Disconnect=function()end}end;table.insert(self._listeners,fn);local live=true;return {Disconnect=function()if not live then return end;live=false;for i,v in ipairs(self._listeners)do if v==fn then table.remove(self._listeners,i);break end end end}end
-  local function fire(state)for _,fn in ipairs(tween.Completed._listeners)do pcall(fn,state)end end
+  local function fire(state)if finished then return end;finished=true;for _,fn in ipairs(tween.Completed._listeners)do pcall(fn,state)end end
   function tween:Play()
-   if running then return end;cancelled=false;paused=false;running=true;self.PlaybackState=Enum.PlaybackState.Playing
+   if running then return end;cancelled=false;paused=false;running=true;finished=false;self.PlaybackState=Enum.PlaybackState.Playing
    task.spawn(function()
     if (tonumber(info.DelayTime)or 0)>0 then task.wait(info.DelayTime)end
     local start={};for property,target in pairs(goals)do local ok,value=pcall(function()return instance[property]end);if ok then start[property]=value end end
