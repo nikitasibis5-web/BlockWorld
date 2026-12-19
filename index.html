@@ -1521,7 +1521,7 @@ function bwAnimSetFromAI(payload){
  builderSaveDraft();return true;
 }
 function bwAnimPresetFromPrompt(raw){
- const q=String(raw||'').toLowerCase();if(!/(анимац|animation|движени[ея]|ходьб|бег|прыж|машет|мах|атак|удар|idle|walk|run|jump|wave)/i.test(q))return null;
+ const q=String(raw||'').toLowerCase();if(!/(анимац|animation|движени[ея]|ходьб|бег|прыж|машет|мах|атак|удар|перезаряд|прицел|целит|пистолет|оружи|присед|крад|сидит|сесть|смерт|умира|танц|idle|walk|run|jump|wave|reload|aim|crouch|sneak|death|dance|sit)/i.test(q))return null;
  const duration=/перезаряд|reload/i.test(q)?1.7:/прицел|целит|aim|пистолет|оружи/i.test(q)?1.2:/присед|крад|crouch|sneak/i.test(q)?1.1:/сидит|сесть|sit/i.test(q)?1.5:/смерт|умира|death/i.test(q)?1.8:/танц|dance/i.test(q)?2.4:/бег|run/i.test(q)?1.1:/прыж|jump/i.test(q)?1.2:/машет|мах|wave/i.test(q)?1.5:/атак|удар/i.test(q)?0.8:/ходьб|walk/i.test(q)?1.4:2;
  const keys=[];const add=(track,time,angle)=>keys.push({track,time,angle});
  if(/перезаряд|reload/i.test(q)){[[0,0],[.25,-55],[.65,-85],[1.1,-35],[1.7,0]].forEach(([t,a])=>{add('RightArm',t,a);add('LeftArm',t,-a*.65)});[[0,0],[.65,8],[1.1,-5],[1.7,0]].forEach(([t,a])=>add('Torso',t,a))}
