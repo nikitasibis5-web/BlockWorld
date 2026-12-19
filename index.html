@@ -439,6 +439,11 @@ button{transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .2s,backgroun
 /* Studio entry points and quick transform controls */
 .homeCreateWorld{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:14px 16px;margin:6px 0 22px;background:linear-gradient(105deg,#174b70,#273a69 65%,#34305f);border:1px solid #4e8cc5;border-radius:16px;box-shadow:0 10px 28px #06132666}.homeCreateIcon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffffff20;font-size:26px}.homeCreateWorld>span:nth-child(2){display:grid;gap:4px;flex:1}.homeCreateWorld b{font-size:14px}.homeCreateWorld small{font-size:11px;color:#c5d8f1}.homeCreateArrow{font-size:26px;color:#c8e3ff}.studioToolbar button{flex:1 1 auto}.studioToolbar button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:560px){footer button{min-width:0;padding:5px 6px;font-size:9px}footer button svg{width:21px;height:21px;display:block;margin:auto}}
+
+/* BlockWorld AI Studio + visual refresh */
+.bwAiPanel{position:relative;overflow:hidden;margin:0 0 18px;padding:20px;border:1px solid #6b8ee044;border-radius:22px;background:radial-gradient(ellipse at 92% 0%,#6656c744,transparent 42%),linear-gradient(120deg,#172e4b,#1d2341 65%,#282044);box-shadow:0 16px 38px #07132655}
+.bwAiHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.bwAiEyebrow{font-size:10px;font-weight:900;letter-spacing:1.6px;color:#a8b8ff}.bwAiHead h2{margin:7px 0 5px;font-size:clamp(20px,3vw,27px);letter-spacing:-.7px}.bwAiHead p{margin:0;color:#c0cbe0;font-size:13px;line-height:1.5}.bwAiOrb{width:54px;height:54px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:28px;color:#fff;background:linear-gradient(145deg,#8b78ff,#347fe8);box-shadow:0 0 35px #7770ff66}.bwAiInputRow{display:flex;gap:9px;margin-top:16px}.bwAiInputRow textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:130px;padding:13px 14px;border:1px solid #7487bd66;border-radius:13px;background:#0c1629;color:#fff;font:inherit;font-size:13px;outline:none}.bwAiInputRow textarea:focus{border-color:#9c9bff;box-shadow:0 0 0 3px #8b78ff22}.bwAiInputRow button{white-space:nowrap;background:linear-gradient(110deg,#725ff0,#347fe8);border-radius:13px}.bwAiQuick{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.bwAiQuick button{padding:8px 11px;font-size:11px;background:#ffffff12;border:1px solid #ffffff24;border-radius:99px}.bwAiStatus{font-size:11px;color:#b8c5df;line-height:1.5;margin-top:10px}.builderStage,.builderTools{box-shadow:0 12px 30px #07132635}.builderStage{border-radius:20px}.builderTools{border-radius:20px}.studioDock section{border-radius:16px;box-shadow:0 8px 22px #0002}.studioToolbar button{border-radius:11px}.studioScript{font-size:13px;min-height:220px}.builderType{border-radius:12px;min-height:44px}.builderActions button{border-radius:12px;min-height:42px}
+@media(max-width:560px){.bwAiPanel{padding:15px;border-radius:18px}.bwAiHead h2{font-size:20px}.bwAiOrb{width:43px;height:43px;border-radius:14px}.bwAiInputRow{flex-direction:column}.bwAiInputRow button{width:100%;min-height:46px}.bwAiQuick{gap:6px}.bwAiQuick button{padding:8px 10px}.builderStageTop{padding:12px}.studioProps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -474,6 +479,12 @@ button{transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .2s,backgroun
 <section class="panel" id="discover"><div class="welcome"><div><h1>Каталог игр</h1><p>Открывай новые миры и исследуй их.</p></div></div><div class="chips" id="filters"><button class="active" data-filter="Все">Все</button><button data-filter="Приключения">Приключения</button><button data-filter="Обби">Обби</button><button data-filter="Ролевые">Ролевые</button><button data-filter="Хоррор">Хоррор</button><button data-filter="Гонки">Гонки</button></div><div class="games" id="allGames"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос.</div></section>
 <section class="panel" id="studio">
 <div class="welcome"><div><h1>Мастерская миров</h1><p>Строй собственные 3D-карты прямо на телефоне или компьютере.</p></div><span class="builderTag">WORLD BUILDER</span></div>
+<section class="bwAiPanel" aria-label="AI помощник мастерской">
+ <div class="bwAiHead"><div><span class="bwAiEyebrow">BLOCKWORLD AI · STUDIO COPILOT</span><h2>✨ ИИ-помощник создателя</h2><p>Опиши мир обычными словами — помощник соберёт стартовую сцену и подскажет Lua-код.</p></div><span class="bwAiOrb">✦</span></div>
+ <div class="bwAiInputRow"><textarea id="bwAiPrompt" rows="2" maxlength="500" placeholder="Например: создай лесной obby с башней, платформами и точкой спавна"></textarea><button class="primary" id="bwAiGenerate">✨ Создать с ИИ</button></div>
+ <div class="bwAiQuick"><button data-ai-preset="obby">🏁 Obby</button><button data-ai-preset="forest">🌲 Лес</button><button data-ai-preset="city">🌆 Город</button><button data-ai-preset="horror">👻 Хоррор</button><button data-ai-preset="arena">⚔️ Арена</button></div>
+ <div id="bwAiStatus" class="bwAiStatus">Готов помочь. Генератор работает прямо в браузере без ключа API; это локальный помощник, не облачная языковая модель.</div>
+</section>
 <div class="builderLayout">
  <div class="builderStage"><div class="builderStageTop"><b id="builderWorldTitle">Мой первый мир</b><span id="builderCount">0 объектов</span></div><div id="builderCanvas" aria-label="3D редактор мира"></div><div class="builderTip">Нажми на площадку, чтобы поставить блок. Перетаскивай пальцем, чтобы вращать камеру.</div></div>
  <div class="builderTools">
@@ -642,6 +653,43 @@ function studioDelete(){if(studioSelected<0)return toast('Сначала выб�
 function studioLuaCheck(){const code=document.querySelector('#studioLua').value,status=document.querySelector('#studioLuaStatus');const quotes=(code.match(/["']/g)||[]).length;if(quotes%2){status.textContent='⚠ Проверь кавычки: возможно, строка не закрыта.';status.style.color='#ffbd78'}else{status.textContent='✓ Базовая проверка кавычек пройдена. Это не полноценный Lua-компилятор.';status.style.color='#7fe4c0'}}
 function studioSaveLua(){if(studioSelected<0)return toast('Сначала выбери объект в Explorer');builderObjects[studioSelected].userData.script=document.querySelector('#studioLua').value;builderSaveDraft();document.querySelector('#studioLuaStatus').textContent='✓ Скрипт сохранён в выбранном объекте и черновике мира. Выполнение пока отключено.';document.querySelector('#studioLuaStatus').style.color='#7fe4c0';toast('Скрипт сохранён')}
 function studioTransform(action){const o=builderObjects[studioSelected];if(!o)return toast('Сначала выбери объект');if(action==='up')o.position.y+=.5;if(action==='down')o.position.y=Math.max(0,o.position.y-.5);if(action==='rotate')o.rotation.y+=Math.PI/12;builderSaveDraft();studioSelect(studioSelected);toast('Положение объекта обновлено')}
+
+/* Local AI scene copilot: deterministic prompt-to-world builder, no external API/key. */
+const bwAiSay=(msg)=>{const e=document.querySelector('#bwAiStatus');if(e)e.textContent=msg};
+function bwAiAdd(type,x,z,color,name){builderAdd(type,x,z,color);const o=builderObjects[builderObjects.length-1];if(o){o.userData.name=name||({block:'Блок',platform:'Платформа',tree:'Дерево',lamp:'Светильник',sphere:'Сфера',spawn:'Точка появления'}[type]||type);o.userData.x=x;o.userData.z=z;}return o}
+function bwAiBuild(raw){
+ if(!builderRenderer){builderInit()}if(!builderScene)return bwAiSay('3D-сцена ещё загружается. Попробуй нажать ещё раз.');
+ const q=String(raw||'').trim().toLowerCase();if(!q)return bwAiSay('Напиши, какой мир нужно создать.');
+ const kind=/хорр|ужас|монстр|horror|scary/.test(q)?'horror':/город|city|небоскр|улиц/.test(q)?'city':/лес|forest|дерев|природ/.test(q)?'forest':/арен|битв|меч|бой|arena/.test(q)?'arena':'obby';
+ builderClear();const palette={horror:'#8e526d',city:'#6389bd',forest:'#39885a',arena:'#d08a42',obby:'#478fe0'},c=palette[kind];
+ bwAiAdd('spawn',0,7,'#35d9a5','Старт игрока');
+ if(kind==='forest'){
+  for(let x=-8;x<=8;x+=4)for(let z=-7;z<=7;z+=4)bwAiAdd('tree',x,z,x%8===0?'#3b9b61':'#26784f','Дерево');
+  for(let i=0;i<8;i++)bwAiAdd('platform',-7+i*2,2-Math.sin(i*.7)*2,'#9b7955','Лесная тропа');
+  bwAiAdd('lamp',0,-7,'#ffe19a','Фонарь');
+ }else if(kind==='city'){
+  for(let x=-8;x<=8;x+=4)for(let z=-6;z<=6;z+=6){const h=2+(Math.abs(x+z)%4);const o=bwAiAdd('block',x,z,['#526c91','#687d9c','#4d5e7d'][Math.abs(x+z)%3],'Здание');o.scale.set(2,h,2);o.position.y=h/2;o.userData.y=o.position.y}
+  bwAiAdd('platform',0,0,'#444f61','Центральная площадь');bwAiAdd('lamp',-3,3,'#ffe19a','Уличный фонарь');bwAiAdd('lamp',3,-3,'#ffe19a','Уличный фонарь');
+ }else if(kind==='horror'){
+  for(let i=0;i<9;i++){const x=(i%3-1)*5,z=Math.floor(i/3)*-5-2;bwAiAdd('tree',x,z,'#293c38','Мрачное дерево')}
+  for(let i=0;i<7;i++)bwAiAdd('platform',-6+i*2,-1-i*.5,'#62516a','Тропа в тумане');
+  bwAiAdd('lamp',0,-8,'#d94c68','Красный фонарь');bwAiAdd('sphere',0,-11,'#8e263d','Таинственный объект');
+ }else if(kind==='arena'){
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;const o=bwAiAdd('block',Math.cos(a)*7,Math.sin(a)*7,c,'Стена арены');o.scale.set(1.3,2,1.3);o.position.y=1}
+  bwAiAdd('platform',0,0,'#8a6b55','Пол арены');for(let i=0;i<4;i++)bwAiAdd('lamp',Math.cos(i*Math.PI/2)*4,Math.sin(i*Math.PI/2)*4,'#ffd36a','Освещение арены');
+ }else{
+  for(let i=0;i<10;i++){const x=-7+i*1.55,z=2-Math.sin(i*.8)*3;const o=bwAiAdd('platform',x,z,i%2?'#3ac9b6':c,'Платформа obby');o.scale.set(.85,1,.85);o.position.y=.6+(i%3)*.65;o.userData.y=o.position.y}
+  bwAiAdd('platform',8,-2,'#e7b64f','Финиш');bwAiAdd('block',0,-5,'#e76b78','Препятствие');bwAiAdd('sphere',4,4,'#a78bfa','Бонус');
+ }
+ document.querySelector('#builderName').value=({horror:'Заброшенный лес',city:'Мой мегаполис',forest:'Лесное приключение',arena:'Боевая арена',obby:'Паркур испытание'})[kind];
+ builderUpdateCount();builderSaveDraft();studioRenderExplorer();studioSelect(builderObjects.length-1);builderRenderSaved();
+ const extra=/платформ|прыж|obby|паркур/.test(q)?' Добавил маршрут из платформ.':'';
+ bwAiSay('✓ Сцена создана: '+({horror:'хоррор-локация',city:'город',forest:'лесная карта',arena:'арена',obby:'obby-маршрут'})[kind]+'. '+builderObjects.length+' объектов. Можно выбрать любой объект в Explorer и изменить его свойства.'+extra);
+}
+document.querySelector('#bwAiGenerate').onclick=()=>bwAiBuild(document.querySelector('#bwAiPrompt').value);
+document.querySelectorAll('[data-ai-preset]').forEach(b=>b.onclick=()=>{const p={obby:'Создай сложный obby с прыжками и финишем',forest:'Создай большой зелёный лес с тропой и фонарями',city:'Создай современный город с высокими зданиями',horror:'Создай страшный тёмный лес с красным светом',arena:'Создай боевую арену с ограждениями и освещением'}[b.dataset.aiPreset];document.querySelector('#bwAiPrompt').value=p;bwAiBuild(p)});
+document.querySelector('#bwAiPrompt').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')bwAiBuild(e.currentTarget.value)});
+
 document.querySelector('#studioRaise').onclick=()=>studioTransform('up');document.querySelector('#studioLower').onclick=()=>studioTransform('down');document.querySelector('#studioRotate').onclick=()=>studioTransform('rotate');
 document.querySelector('#studioDuplicate').onclick=studioDuplicate;document.querySelector('#studioDelete').onclick=studioDelete;document.querySelector('#studioSaveScript').onclick=studioSaveLua;document.querySelector('#studioLuaSave').onclick=studioSaveLua;document.querySelector('#studioLuaCheck').onclick=studioLuaCheck;document.querySelector('#studioLuaExample').onclick=()=>{document.querySelector('#studioLua').value="-- Пример скрипта BlockWorld\\n-- Пока это сохранённый исходный код, он не исполняется.\\n\\nlocal part = script.Parent\\n\\nfunction onTouched(otherPart)\\n    print('Объект коснулся: ' .. otherPart.Name)\\nend\\n\\n-- В будущем: part.Touched:Connect(onTouched)";studioLuaCheck()};
 studioRenderExplorer();
