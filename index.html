@@ -576,7 +576,7 @@ body.bwStudioFullscreen #studio.bwAiCollapsed>.bwAiPanel .bwAiPanelControls{disp
 /* Compact layout is the default outside fullscreen too */
 body.bwStudioCompact #studio>.studioRibbon,body.bwStudioCompact #studio>.builderLayout .builderTools,body.bwStudioCompact #studio>.studioDock,body.bwStudioCompact #studio>.bwAiPanel{display:none!important}body.bwStudioCompact #studio>.builderLayout{display:block!important}body.bwStudioCompact #studio>.builderLayout .builderStage{width:100%!important;min-height:300px!important}body.bwStudioCompact #studioQuickMenu{position:fixed}body.bwStudioCompact #studio.bwShowRibbon>.studioRibbon{display:flex!important;flex-wrap:wrap!important}body.bwStudioCompact #studio.bwShowTools>.builderLayout .builderTools{display:flex!important;position:fixed!important;z-index:1300!important;left:8px!important;top:58px!important;bottom:8px!important;width:min(250px,78vw)!important;overflow:auto!important;box-shadow:0 12px 35px #0009}body.bwStudioCompact #studio.bwShowExplorer>.studioDock{display:grid!important;position:fixed!important;z-index:1300!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:45vh!important;overflow:auto!important;grid-template-columns:1fr 1fr!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowExplorer>.studioDock>section{display:block!important}body.bwStudioCompact #studio.bwShowScript>.studioDock{display:grid!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:55vh!important;overflow:auto!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowScript>.studioDock>section{display:none!important}body.bwStudioCompact #studio.bwShowScript>.studioDock>section:nth-child(3){display:block!important}body.bwStudioCompact #studio.bwShowAi>.bwAiPanel{display:flex!important;position:fixed!important;z-index:1302!important;top:58px!important;right:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;overflow:auto!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel,body.bwStudioCompact #studio.bwShowGui .studioGuiSection,body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:58vh!important;overflow:auto!important;background:#101d30!important;padding:12px!important;border:1px solid #486486!important;border-radius:12px!important;box-shadow:0 15px 40px #000b!important}body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important}body.bwStudioCompact #studio.bwShowGui .studioGuiSection{display:block!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel{display:block!important}body.bwStudioCompact.bwWorldTesting #studio>.builderLayout .builderStage{min-height:0!important;height:calc(100dvh - 105px)!important}
 
-/* v0.17.0 — repair compact Studio stacking and touch targets */
+/* v0.18.0 — repair compact Studio stacking and touch targets */
 body.bwStudioCompact #studio.active{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:42px minmax(0,1fr)!important;gap:5px!important;padding:5px!important;isolation:isolate}
 body.bwStudioCompact #studio>.studioTopbar{grid-column:1!important;grid-row:1!important;position:relative!important;z-index:1401!important;margin:0!important;pointer-events:auto!important}
 body.bwStudioCompact #studio>.welcome{display:none!important}
@@ -589,7 +589,7 @@ body.bwStudioCompact #studio.bwShowRibbon>.studioRibbon{grid-column:1!important;
 body.bwStudioCompact #studio.bwShowRibbon>.builderLayout{grid-row:3!important}
 
 
-/* v0.17.0 — repair AI panel controls and fullscreen viewport */
+/* v0.18.0 — repair AI panel controls and fullscreen viewport */
 body.bwStudioCompact #studio.bwShowAi>.bwAiPanel,
 body.bwStudioFullscreen #studio.bwShowAi>.bwAiPanel{
  display:flex!important;position:fixed!important;z-index:1600!important;
@@ -633,6 +633,36 @@ body.bwStudioFullscreen #studio.bwShowRibbon>.builderLayout{grid-row:3!important
   top:48px!important;bottom:8px!important
  }
 }
+
+/* v0.18.0 — real fullscreen canvas, compact floating tool panels, clean playtest */
+body.bwStudioFullscreen{overflow:hidden!important}
+body.bwStudioFullscreen #studio.active{position:fixed!important;inset:0!important;z-index:10000!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:44px minmax(0,1fr)!important;gap:0!important;padding:5px!important;margin:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;background:#0b1422!important}
+body.bwStudioFullscreen #studio>.studioTopbar{grid-column:1!important;grid-row:1!important;height:40px!important;min-height:40px!important;margin:0 0 4px!important;padding:0 8px!important;z-index:20!important}
+body.bwStudioFullscreen #studio>.studioTopbar .studioBrand b{font-size:12px!important}
+body.bwStudioFullscreen #studio>.builderLayout{display:block!important;grid-column:1!important;grid-row:2!important;width:100%!important;height:calc(100dvh - 54px)!important;min-height:0!important;margin:0!important;overflow:hidden!important}
+body.bwStudioFullscreen #studio>.builderLayout .builderStage{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+body.bwStudioFullscreen #studio .builderStageTop{flex:0 0 34px!important;min-height:34px!important;padding:5px 9px!important}
+body.bwStudioFullscreen #studio .bwTransformTools{flex:0 0 auto!important;min-height:34px!important;gap:4px!important;padding:3px!important;overflow-x:auto!important}
+body.bwStudioFullscreen #builderCanvas{display:block!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;touch-action:none!important}
+body.bwStudioFullscreen #studio .builderTip{display:none!important}
+body.bwStudioFullscreen #studio>.studioRibbon,body.bwStudioFullscreen #studio>.builderLayout .builderTools,body.bwStudioFullscreen #studio>.studioDock,body.bwStudioFullscreen #studio>.bwAiPanel{display:none!important}
+body.bwStudioFullscreen #studioQuickMenu{position:fixed!important;z-index:12000!important;top:48px!important;right:8px!important;width:min(260px,calc(100vw - 16px))!important;max-height:70dvh!important;overflow:auto!important}
+body.bwStudioFullscreen #studio.bwShowRibbon>.studioRibbon,body.bwStudioFullscreen #studio.bwShowTools>.builderLayout .builderTools,body.bwStudioFullscreen #studio.bwShowExplorer>.studioDock,body.bwStudioFullscreen #studio.bwShowScript>.studioDock,body.bwStudioFullscreen #studio.bwShowAi>.bwAiPanel,body.bwStudioFullscreen #studio.bwShowTerrain .bwTerrainPanel,body.bwStudioFullscreen #studio.bwShowGui .studioGuiSection,body.bwStudioFullscreen #studio.bwShowAnimation .bwAnimSection{display:block!important;position:fixed!important;z-index:11000!important;left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;max-width:560px!important;max-height:min(48dvh,360px)!important;overflow:auto!important;padding:10px!important;border:1px solid #49698d!important;border-radius:13px!important;background:#101d30f5!important;box-shadow:0 15px 45px #000b!important}
+body.bwStudioFullscreen #studio.bwShowRibbon>.studioRibbon{display:flex!important;max-width:calc(100vw - 16px)!important;flex-wrap:wrap!important}
+body.bwStudioFullscreen #studio.bwShowTools>.builderLayout .builderTools{left:8px!important;right:auto!important;width:min(245px,82vw)!important}
+body.bwStudioFullscreen #studio.bwShowAi>.bwAiPanel{left:auto!important;right:8px!important;width:min(330px,calc(100vw - 16px))!important}
+body.bwStudioFullscreen #studio.bwShowExplorer>.studioDock,body.bwStudioFullscreen #studio.bwShowScript>.studioDock{display:grid!important;grid-template-columns:1fr!important}
+body.bwStudioFullscreen #studio.bwShowScript>.studioDock>section{display:none!important}
+body.bwStudioFullscreen #studio.bwShowScript>.studioDock>section:nth-child(3){display:block!important}
+.studioQuickGrid button{min-height:32px!important;padding:6px 7px!important;font-size:10px!important}
+.studioQuickMenuHead button{width:27px!important;height:27px!important;min-height:27px!important;padding:0!important}
+.bwTestPad{display:none;grid-template-columns:repeat(3,42px)!important;grid-template-rows:repeat(2,42px)!important;gap:4px!important}
+body.bwWorldTesting .bwTestPad{display:grid!important}
+body.bwWorldTesting .bwTestHud{z-index:11500!important;bottom:12px!important;left:10px!important;padding:8px!important}
+body.bwWorldTesting .bwTestPad button{min-width:0!important;min-height:0!important;padding:0!important;font-size:17px!important}
+body.bwWorldTesting #studioPlay{background:#a83c4d!important}
+@media(max-width:600px){body.bwStudioFullscreen #studio .studioBrandMark{width:25px!important;height:25px!important}body.bwStudioFullscreen #studio .studioTopActions{gap:3px!important}body.bwStudioFullscreen #studio .studioTopBtn,body.bwStudioFullscreen #studio .studioPlayBtn{padding:5px 7px!important;font-size:10px!important}body.bwStudioFullscreen #studio .bwTransform{padding:5px 7px!important;font-size:9px!important}.bwTestPad{grid-template-columns:repeat(3,38px)!important;grid-template-rows:repeat(2,38px)!important}}
+
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -654,7 +684,7 @@ body.bwStudioFullscreen #studio.bwShowRibbon>.builderLayout{grid-row:3!important
 <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 8V3m0 0h5M4 3l4 4a8 8 0 1 1-2 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="app">
-<header><div class="brand">BLOCK<span>WORLD</span></div><button type="button" id="bwVersionBadge" class="bwVersionBadge" title="Что нового в этой версии">v0.17.0</button><input id="search" class="search" placeholder="Поиск игр и миров"><button id="searchToggle" class="headerIcon" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button id="notificationsButton" class="headerIcon notificationIcon" type="button" aria-label="Уведомления" title="Уведомления"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
+<header><div class="brand">BLOCK<span>WORLD</span></div><button type="button" id="bwVersionBadge" class="bwVersionBadge" title="Что нового в этой версии">v0.18.0</button><input id="search" class="search" placeholder="Поиск игр и миров"><button id="searchToggle" class="headerIcon" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button id="notificationsButton" class="headerIcon notificationIcon" type="button" aria-label="Уведомления" title="Уведомления"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
 <div class="layout"><aside><button class="active" data-page="home"><span class="navIcon"><svg><use href="#i-home"/></svg></span>Главная</button><button data-page="discover"><span class="navIcon"><svg><use href="#i-game"/></svg></span>Игры</button><button data-page="studio"><span class="navIcon"><svg><use href="#i-tools"/></svg></span>Мастерская</button><button data-page="avatar"><span class="navIcon"><svg><use href="#i-user"/></svg></span>Аватар</button></aside>
 <main>
 <section class="panel active" id="home">
@@ -667,7 +697,7 @@ body.bwStudioFullscreen #studio.bwShowRibbon>.builderLayout{grid-row:3!important
 </section>
 <section class="panel" id="discover"><div class="welcome"><div><h1>Каталог игр</h1><p>Открывай новые миры и исследуй их.</p></div></div><div class="chips" id="filters"><button class="active" data-filter="Все">Все</button><button data-filter="Приключения">Приключения</button><button data-filter="Обби">Обби</button><button data-filter="Ролевые">Ролевые</button><button data-filter="Хоррор">Хоррор</button><button data-filter="Гонки">Гонки</button></div><div class="games" id="allGames"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос.</div></section>
 <section class="panel" id="studio">
-<div class="studioTopbar" id="studioTopbar"><div class="studioBrand"><span class="studioBrandMark">B</span><b>BlockWorld Studio</b><small>v0.17.0</small></div><div class="studioTopActions"><button id="studioMenuToggle" class="studioTopBtn">☰ Меню</button><button id="studioPlay" class="studioPlayBtn">▶ Тест</button><button id="studioFullscreen" class="studioTopBtn">⛶</button><button id="studioExitFullscreen" class="studioTopBtn" style="display:none">↙</button></div></div>
+<div class="studioTopbar" id="studioTopbar"><div class="studioBrand"><span class="studioBrandMark">B</span><b>BlockWorld Studio</b><small>v0.18.0</small></div><div class="studioTopActions"><button id="studioMenuToggle" class="studioTopBtn">☰ Меню</button><button id="studioPlay" class="studioPlayBtn">▶ Тест</button><button id="studioFullscreen" class="studioTopBtn">⛶</button><button id="studioExitFullscreen" class="studioTopBtn" style="display:none">↙</button></div></div>
 <div id="studioQuickMenu" class="studioQuickMenu" hidden><div class="studioQuickMenuHead"><b>Инструменты</b><button id="studioMenuClose" aria-label="Закрыть меню">×</button></div><div class="studioQuickGrid"><button data-menu-action="ribbon">▦ Создание объектов</button><button data-menu-action="tools">🧰 Инструменты</button><button data-menu-action="explorer">☷ Explorer и свойства</button><button data-menu-action="script">⌘ Lua редактор</button><button data-menu-action="ai">✦ ИИ-помощник</button><button data-menu-action="terrain">⛰ Terrain Editor</button><button data-menu-action="gui">▣ GUI Editor</button><button data-menu-action="animation">▶ Animation Editor</button><button data-menu-action="fullscreen">⛶ Полный экран</button><button data-menu-action="close">Скрыть панели</button></div><p>Панели открываются по запросу. Игровое поле остаётся на экране.</p></div>
 <div class="studioRibbon" id="studioRibbon"><div class="studioRibbonGroup"><b>СЦЕНА</b><button data-build-type="block">▣ Блок</button><button data-build-type="platform">▤ Платформа</button><button data-build-type="cylinder">◉ Цилиндр</button><button data-build-type="wall">▥ Стена</button><button data-build-type="sphere">● Сфера</button><button data-build-type="spawn">⌖ Спавн</button></div><div class="studioRibbonGroup"><b>МОДЕЛЬ</b><button id="studioRibbonDuplicate">Дублировать</button><button id="studioRibbonDelete">Удалить</button><button id="studioCameraHome">Камера</button><button id="studioExportWorld">Экспорт JSON</button><button id="studioExportRoblox" class="primary" title="Скачать проект для Roblox Studio">⬇ Скачать для Roblox Studio</button></div><div class="studioRibbonGroup"><b>РЕЖИМ</b><span id="studioModeLabel">РЕДАКТИРОВАНИЕ</span></div></div>
 <div class="welcome"><div><h1>Мастерская миров</h1><p>Строй собственные 3D-карты прямо на телефоне или компьютере.</p></div><span class="builderTag">WORLD BUILDER</span></div>
@@ -814,7 +844,7 @@ function bwTestTick(){
  const oldY=bwTestPlayer.position.y;bwTestVelocity-=18*dt;bwTestPlayer.position.y+=bwTestVelocity*dt;let floor=0;
  for(const o of builderObjects){if(!['platform','block','spawn','wall','cylinder'].includes(o.userData.type))continue;const half=o.userData.type==='platform'||o.userData.type==='wall'?1.5:o.userData.type==='cylinder'?.55:.5,top=o.position.y+(o.userData.type==='platform'?.175:o.userData.type==='spawn'?.18:o.userData.type==='wall'?1:o.userData.type==='cylinder'?.5:.5)*o.scale.y;if(Math.abs(bwTestPlayer.position.x-o.position.x)<=half*o.scale.x+.28&&Math.abs(bwTestPlayer.position.z-o.position.z)<=half*o.scale.z+.28&&oldY>=top-.15&&bwTestPlayer.position.y<=top+.12)floor=Math.max(floor,top)}
  if(bwTestPlayer.position.y<=floor){bwTestPlayer.position.y=floor;bwTestVelocity=0;bwTestGrounded=true}else bwTestGrounded=false;
- bwTestPlayer.rotation.y=Math.atan2(side,forward||.001);
+ bwTestPlayer.rotation.y=Math.atan2(side,forward||.001);const stride=Math.sin(now*.012)*Math.min(1,Math.hypot(forward,side));bwTestPlayer.userData.legs?.forEach((m,i)=>m.rotation.x=stride*(i?1:-1));bwTestPlayer.userData.arms?.forEach((m,i)=>m.rotation.x=-stride*(i?1:-1));
  builderCamera.position.set(bwTestPlayer.position.x+0.5,bwTestPlayer.position.y+5.5,bwTestPlayer.position.z+8);builderCamera.lookAt(bwTestPlayer.position.x,bwTestPlayer.position.y+1,bwTestPlayer.position.z);
 }
 function bwToggleTest(force){
@@ -825,13 +855,21 @@ function bwToggleTest(force){
   try{
    if(!builderRenderer||!builderScene)builderInit();
    if(!builderScene||!builderRenderer){toast('Не удалось создать 3D-сцену');return}
-   if(!builderObjects.length){builderBatchLoad=true;builderAdd('platform',0,0,'#4d789b');builderAdd('spawn',0,0,'#35d9a5');builderAdd('block',-3,1,'#e2a94b');builderAdd('block',3,-1,'#4f9c76');builderBatchLoad=false;builderSaveDraft()}
    const spawn=builderObjects.find(o=>o.userData.type==='spawn');
    bwTestPlayer=new THREE.Group();
-   const body=new THREE.Mesh(new THREE.BoxGeometry(.65,1,.4),new THREE.MeshStandardMaterial({color:'#3b82f6',roughness:.7}));body.position.y=.9;bwTestPlayer.add(body);
-   const head=new THREE.Mesh(new THREE.SphereGeometry(.28,14,12),new THREE.MeshStandardMaterial({color:'#f0c49b'}));head.position.y=1.55;bwTestPlayer.add(head);
-   const legs=new THREE.Mesh(new THREE.BoxGeometry(.55,.55,.35),new THREE.MeshStandardMaterial({color:'#263d60'}));legs.position.y=.28;bwTestPlayer.add(legs);
-   bwTestPlayer.position.set(spawn?spawn.position.x:0,spawn?Math.max(.25,spawn.position.y+.2):.25,spawn?spawn.position.z:0);
+   const mat=(color,roughness=.68,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+   const shirt=mat('#2878df'),pants=mat('#263b59'),skin=mat('#e9b995'),dark=mat('#17263b'),shoe=mat('#17212f'),accent=mat('#50dfcf',.35,.15);
+   const addPart=(geo,material,x,y,z)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;bwTestPlayer.add(m);return m};
+   addPart(new THREE.CapsuleGeometry(.34,.48,5,10),shirt,0,1.18,0);
+   addPart(new THREE.SphereGeometry(.29,24,18),skin,0,1.88,0);
+   addPart(new THREE.SphereGeometry(.305,24,18),dark,0,2.08,0);
+   addPart(new THREE.BoxGeometry(.42,.09,.34),accent,0,1.58,-.02);
+   for(const x of [-.115,.115])addPart(new THREE.SphereGeometry(.035,10,8),dark,x,1.9,-.255);
+   const arms=[],legs=[];
+   for(const x of [-.43,.43]){const arm=addPart(new THREE.CapsuleGeometry(.105,.48,4,8),shirt,x,1.18,0);arm.rotation.z=x<0?-.12:.12;arms.push(arm)}
+   for(const x of [-.17,.17]){const leg=addPart(new THREE.CapsuleGeometry(.13,.48,4,8),pants,x,.48,0);legs.push(leg);addPart(new THREE.BoxGeometry(.25,.13,.38),shoe,x,.12,-.055)}
+   bwTestPlayer.userData={arms,legs};
+   bwTestPlayer.position.set(spawn?spawn.position.x:0,spawn?Math.max(.25,spawn.position.y+.2):0,spawn?spawn.position.z:0);
    builderScene.add(bwTestPlayer);builderTestMode=true;bwTestVelocity=0;bwTestGrounded=true;bwTestLast=performance.now();
    if(hud)hud.hidden=false;document.body.classList.add('bwWorldTesting');document.querySelector('#studio')?.classList.remove('bwAiOpen','bwToolsOpen','bwPanelsHidden');
    if(btn)btn.textContent='■ Стоп тест';const mode=document.querySelector('#studioModeLabel');if(mode)mode.textContent='ЗАПУЩЕН ТЕСТ';
@@ -842,6 +880,7 @@ function bwToggleTest(force){
  }else{
   builderTestMode=false;
   if(bwTestPlayer&&builderScene){builderScene.remove(bwTestPlayer);bwTestPlayer.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material)n.material.dispose()});bwTestPlayer=null}
+  Object.keys(bwTestKeys).forEach(k=>bwTestKeys[k]=false);
   if(hud)hud.hidden=true;document.body.classList.remove('bwWorldTesting');if(btn)btn.textContent='▶ Запустить';const mode=document.querySelector('#studioModeLabel');if(mode)mode.textContent='РЕДАКТИРОВАНИЕ';if(tools)tools.style.opacity='1';if(transform)transform.style.pointerEvents='';bwTestLast=0;builderCameraUpdate();builderResize();bwAiSay('Тест остановлен. Ты вернулся в режим редактирования.');
  }
 }
@@ -1308,7 +1347,7 @@ if(settings.reduced)document.body.classList.add('reduced-effects');
 bwRenderHomeFriends();
 
 /* Version marker and Studio keyboard workflow */
-document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.17.0 · Animation Editor: ключевые кадры, временная шкала, предпросмотр рига и экспорт Lua-заготовки.'));
+document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.18.0 · Animation Editor: ключевые кадры, временная шкала, предпросмотр рига и экспорт Lua-заготовки.'));
 document.querySelector('#bwSnapToggle')?.addEventListener('click',e=>{bwGridSnap=bwGridSnap===1?.25:bwGridSnap===.25?0:1;const b=e.currentTarget;b.textContent=bwGridSnap===1?'Привязка: 1':bwGridSnap===.25?'Привязка: 0.25':'Привязка: выкл';b.setAttribute('aria-pressed',String(bwGridSnap>0));});
 document.addEventListener('keydown',e=>{
  const studio=document.querySelector('#studio');if(!studio?.classList.contains('active')||builderTestMode)return;
