@@ -1712,7 +1712,7 @@ if(settings.reduced)document.body.classList.add('reduced-effects');
 bwRenderHomeFriends();
 
 /* Version marker and Studio keyboard workflow */
-document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.41.1 · настоящий Lua VM и API BlockWorld.'));
+document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.42.0 · здоровье, смерть, распад персонажа и расширенный Lua API.'));
 document.querySelector('#bwSnapToggle')?.addEventListener('click',e=>{bwGridSnap=bwGridSnap===1?.25:bwGridSnap===.25?0:1;const b=e.currentTarget;b.textContent=bwGridSnap===1?'Привязка: 1':bwGridSnap===.25?'Привязка: 0.25':'Привязка: выкл';b.setAttribute('aria-pressed',String(bwGridSnap>0));});
 document.addEventListener('keydown',e=>{
  const studio=document.querySelector('#studio');if(!studio?.classList.contains('active')||builderTestMode)return;
