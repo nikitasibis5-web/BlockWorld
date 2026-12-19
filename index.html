@@ -756,7 +756,7 @@ body.bwStudioFullscreen #studio>.studioDock[data-active-tab="script"]>section.st
 
 /* v0.50.0 zombie game HUD and animated fire */
 #bwZombieGameHud .bwZHealth{top:12px;right:12px;width:150px;padding:7px 9px;font-size:10px;gap:4px}#bwZombieGameHud .bwZHealth i{height:7px}#bwZombieGameHud .bwZAmmo{top:57px;right:12px;padding:6px 9px;font-size:10px;gap:1px}#bwZombieGameHud .bwZAmmo strong{font-size:15px}#bwZombieGameHud .bwZInventory{bottom:7px;gap:2px;font-size:8px}#bwZombieGameHud .bwZInventory b{width:42px;height:39px;font-size:19px}#bwZombieGameHud .bwZCrosshair{font-size:20px;opacity:.8}#bwZFireTap,#bwZReloadTap{position:absolute;pointer-events:auto;z-index:12;right:17px;bottom:90px;width:68px;height:68px;border-radius:50%;display:grid;place-content:center;gap:1px;color:white;font-weight:900;background:linear-gradient(145deg,#f05a38,#8d171c);border:2px solid #ffb08c;box-shadow:0 4px 18px #0009;font-size:26px;touch-action:manipulation}#bwZFireTap small,#bwZReloadTap small{font-size:8px;letter-spacing:.4px}#bwZReloadTap{right:94px;bottom:98px;width:48px;height:48px;font-size:21px;background:linear-gradient(145deg,#557b9d,#233e5b);border-color:#9bc7e9}#bwZombieFire,#bwZombieReloadBtn{display:none!important}#questHint{max-width:230px!important;font-size:10px!important;line-height:1.25!important;padding:6px 8px!important;top:52px!important;left:10px!important;right:auto!important;border-radius:8px!important;opacity:.85}#gameHint{max-width:210px;font-size:10px;padding:6px 8px;top:10px;left:10px}@media(max-width:700px){#bwZombieGameHud .bwZHealth{top:9px;right:8px;width:126px}#bwZombieGameHud .bwZAmmo{top:52px;right:8px}#bwZombieGameHud .bwZInventory b{width:38px;height:36px}#bwZFireTap{right:13px;bottom:84px;width:62px;height:62px}#bwZReloadTap{right:82px;bottom:91px;width:44px;height:44px}#questHint{top:8px!important;left:8px!important;max-width:145px!important;font-size:9px!important}.gameHint{display:none!important}}
- .bwOnlineCount{align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#123d36;border:1px solid #3d9c80;color:#9af0d2;font-size:11px;font-weight:850;white-space:nowrap} @media(max-width:560px){.bwOnlineCount{font-size:9px;padding:6px 7px}} /* v0.53.0: keep combat controls above movement controls; minimal health bar */
+ .bwOnlineCount{align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#123d36;border:1px solid #3d9c80;color:#9af0d2;font-size:11px;font-weight:850;white-space:nowrap} @media(max-width:560px){.bwOnlineCount{font-size:9px;padding:6px 7px}} /* v0.54.0: keep combat controls above movement controls; minimal health bar */
 #bwZombieGameHud{z-index:20!important}
 #bwZombieGameHud .bwZHealth{top:13px!important;right:12px!important;width:92px!important;padding:0!important;margin:0!important;display:block!important;gap:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #bwZombieGameHud .bwZHealth b{display:none!important}
@@ -775,7 +775,7 @@ body.bwStudioFullscreen #studio>.studioDock[data-active-tab="script"]>section.st
 #gameScreen:has(#bwZombieGameHud[style*="display: block"]) #gameCanvas{cursor:crosshair}
 #bwZombieGameHud .bwZCrosshair{font-size:19px;font-weight:300;text-shadow:0 0 5px #000,0 0 9px #fff8}
 #questHint{z-index:22;text-align:center;letter-spacing:.04em;text-shadow:0 2px 7px #000}
-/* v0.53.0 · Studio properties: transparency, reflectance, anchored, collision and shadows */
+/* v0.54.0 · Studio properties: transparency, reflectance, anchored, collision and shadows */
 .studioProps .bwPropCheck{display:flex;align-items:center;gap:8px;grid-column:1/-1;padding:7px 9px;border:1px solid #334963;border-radius:8px;background:#17263a;font-size:11px;color:#d2dfef}
 .studioProps .bwPropCheck input{width:17px;height:17px;accent-color:#52c9bb}
 .studioProps input[type=range]{padding:0;accent-color:#52c9bb}
@@ -1817,7 +1817,7 @@ function buildStudioPlayWorld(){
  const sun=new THREE.DirectionalLight(0xfff0d7,2.1);sun.position.set(12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
  const addCollider=mesh=>{mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(mesh);if(!Number.isFinite(b.min.x)||!Number.isFinite(b.max.x))return null;const size=b.getSize(new THREE.Vector3());if(size.x<.025||size.y<.025||size.z<.025)return null;const proxy=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.04,size.x),Math.max(.04,size.y),Math.max(.04,size.z)),new THREE.MeshBasicMaterial({visible:false}));proxy.position.copy(b.getCenter(new THREE.Vector3()));proxy.visible=false;scene.add(proxy);colliders.push(proxy);return proxy};
  if(builderGround){const ground=builderGround.clone(true);ground.position.copy(builderGround.position);ground.rotation.copy(builderGround.rotation);ground.scale.copy(builderGround.scale);scene.add(ground);addCollider(ground)}
- for(const source of builderObjects){const copy=source.clone(true);copy.position.copy(source.position);copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);scene.add(copy);copy.updateMatrixWorld(true);const dynamic=source.userData?.anchored===false,parts=[];copy.traverse(child=>{if(child.isMesh){child.castShadow=copy.userData.castShadow!==false;child.receiveShadow=true;if(copy.userData.canCollide!==false){const proxy=addCollider(child);if(proxy)parts.push({mesh:child,proxy})}}});if(dynamic)bwRuntimeBodies.push({root:copy,parts,vy:0,grounded:false})}
+ for(const source of builderObjects){const copy=source.clone(true);copy.position.copy(source.position);copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);scene.add(copy);copy.updateMatrixWorld(true);const dynamic=source.userData?.anchored===false,parts=[];copy.traverse(child=>{if(child.isMesh){child.castShadow=copy.userData.castShadow!==false;child.receiveShadow=true;if(copy.userData.canCollide!==false){const proxy=addCollider(child);if(proxy)parts.push({mesh:child,proxy})}}});if(dynamic)bwRuntimeBodies.push({root:copy,parts,vy:0,vx:0,vz:0,grounded:false})}
  const spawn=builderObjects.find(o=>o.userData?.type==='spawn');let spawnY=0;if(spawn){const b=new THREE.Box3().setFromObject(spawn);spawnY=Math.max(0,b.max.y)}
  makePlayer();avatar.position.set(spawn?.position.x||0,spawnY,spawn?.position.z||0);
  cameraYaw=0;cameraPitch=.32;cameraDistance=Number(settings.zoom)||10;moveVX=0;moveVZ=0;vertical=0;jumping=false;grounded=true;ragdollTimer=0;ragdollPower=0;storyNPCs=[];enemyNPC=null;
@@ -1851,28 +1851,58 @@ document.querySelectorAll('[data-move]').forEach(b=>{const d=b.dataset.move;b.ad
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='KeyE'&&gameActive&&currentGame?.id==='zombie-survival')storyInteract();if(e.code==='Space'&&gameActive){e.preventDefault();doJump()}if(e.key==='Escape'&&gameActive)leaveGame()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function bwRuntimePhysicsStep(dt){
  if(!bwRuntimeBodies?.length||!colliders?.length)return;
- const gravity=24;
+ const gravity=24,ownProxy=body=>body.parts.map(p=>p.proxy);
+ const syncParts=body=>{
+  body.root.updateMatrixWorld(true);
+  for(const part of body.parts){
+   part.mesh.updateWorldMatrix(true,false);
+   const b=new THREE.Box3().setFromObject(part.mesh),size=b.getSize(new THREE.Vector3());
+   part.proxy.position.copy(b.getCenter(new THREE.Vector3()));
+   const gp=part.proxy.geometry.parameters;
+   part.proxy.scale.set(Math.max(.04,size.x)/Math.max(.001,gp.width),Math.max(.04,size.y)/Math.max(.001,gp.height),Math.max(.04,size.z)/Math.max(.001,gp.depth));
+  }
+ };
+ const blocked=(body,box)=>{
+  const own=ownProxy(body);
+  for(const proxy of colliders){
+   if(own.includes(proxy))continue;
+   const g=proxy.geometry?.parameters,p=proxy.position;if(!g)continue;
+   const other=new THREE.Box3().setFromCenterAndSize(p,new THREE.Vector3(g.width*proxy.scale.x,g.height*proxy.scale.y,g.depth*proxy.scale.z));
+   if(box.intersectsBox(other))return true;
+  }
+  return false;
+ };
  for(const body of bwRuntimeBodies){
   if(!body.root?.parent)continue;
-  const root=body.root,box=new THREE.Box3().setFromObject(root);
-  if(!Number.isFinite(box.min.y))continue;
+  const root=body.root,initial=new THREE.Box3().setFromObject(root);
+  if(!Number.isFinite(initial.min.y))continue;
+  if(avatar&&Math.abs(avatar.position.y-initial.min.y)<1.9&&avatar.position.y<initial.max.y+.15){
+   const dx=avatar.position.x-(initial.min.x+initial.max.x)/2,dz=avatar.position.z-(initial.min.z+initial.max.z)/2;
+   if(Math.abs(dx)<(initial.max.x-initial.min.x)/2+.52&&Math.abs(dz)<(initial.max.z-initial.min.z)/2+.52&&Math.hypot(moveVX||0,moveVZ||0)>.5){
+    body.vx+=(moveVX||0)*Math.min(5*dt,1);body.vz+=(moveVZ||0)*Math.min(5*dt,1);
+   }
+  }
+  const drag=Math.pow(.08,dt);body.vx*=drag;body.vz*=drag;
+  const oldX=root.position.x,oldZ=root.position.z;
+  root.position.x+=body.vx*dt;root.updateMatrixWorld(true);
+  if(blocked(body,new THREE.Box3().setFromObject(root))){root.position.x=oldX;body.vx=0}
+  root.position.z+=body.vz*dt;root.updateMatrixWorld(true);
+  if(blocked(body,new THREE.Box3().setFromObject(root))){root.position.z=oldZ;body.vz=0}
   body.vy=Math.max(-45,body.vy-gravity*dt);
-  const oldY=root.position.y,nextY=oldY+body.vy*dt;
-  root.position.y=nextY;root.updateMatrixWorld(true);
-  const moved=new THREE.Box3().setFromObject(root);
-  let landing=null;
+  root.position.y+=body.vy*dt;root.updateMatrixWorld(true);
+  const moved=new THREE.Box3().setFromObject(root);let landing=null;const own=ownProxy(body);
   if(body.vy<=0){
    for(const proxy of colliders){
-    if(body.parts.some(p=>p.proxy===proxy))continue;
+    if(own.includes(proxy))continue;
     const g=proxy.geometry?.parameters,p=proxy.position;if(!g)continue;
-    const top=p.y+g.height/2;
-    if(top>box.min.y+.08||top<moved.min.y-.12)continue;
-    if(moved.max.x>p.x-g.width/2+.025&&moved.min.x<p.x+g.width/2-.025&&moved.max.z>p.z-g.depth/2+.025&&moved.min.z<p.z+g.depth/2-.025&&(!landing||top>landing.top))landing={top};
+    const top=p.y+g.height*proxy.scale.y/2;
+    if(top>initial.min.y+.08||top<moved.min.y-.12)continue;
+    const hw=g.width*proxy.scale.x/2,hd=g.depth*proxy.scale.z/2;
+    if(moved.max.x>p.x-hw+.025&&moved.min.x<p.x+hw-.025&&moved.max.z>p.z-hd+.025&&moved.min.z<p.z+hd-.025&&(!landing||top>landing.top))landing={top};
    }
    if(landing){root.position.y+=landing.top-moved.min.y;body.vy=0;body.grounded=true}else body.grounded=false;
   }
-  root.updateMatrixWorld(true);
-  for(const part of body.parts){part.mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(part.mesh),size=b.getSize(new THREE.Vector3());part.proxy.position.copy(b.getCenter(new THREE.Vector3()));const gp=part.proxy.geometry.parameters;part.proxy.scale.set(Math.max(.04,size.x)/Math.max(.001,gp.width),Math.max(.04,size.y)/Math.max(.001,gp.height),Math.max(.04,size.z)/Math.max(.001,gp.depth))}
+  syncParts(body);
  }
 }
 function canOccupy(x,z,feetY){const radius=.36,bodyHeight=1.78;for(const o of colliders){const p=o.position,g=o.geometry.parameters,hx=g.width/2,hz=g.depth/2,hy=g.height/2,top=p.y+hy,bottom=p.y-hy;if(top<=feetY+.08||bottom>=feetY+bodyHeight)continue;if(Math.abs(x-p.x)<hx+radius&&Math.abs(z-p.z)<hz+radius)return false;}return true}
