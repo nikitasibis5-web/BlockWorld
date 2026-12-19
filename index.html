@@ -1159,19 +1159,19 @@ function builderPointerMove(e){
  const dx=e.clientX-builderDrag.x,dy=e.clientY-builderDrag.y;
  if(Math.abs(e.clientX-builderDrag.startX)+Math.abs(e.clientY-builderDrag.startY)>3)builderDrag.moved=true;
  const drag=builderDrag,o=builderObjects[drag.index];
- if(drag.mode==='gizmo-move'&&drag.items.length){
+ if(drag.mode==='gizmo-move'&&drag.moved&&drag.items.length){
   const px=(e.clientX-drag.startX)*drag.screen.x+(e.clientY-drag.startY)*drag.screen.y;
   let amount=px/Math.max(3,drag.pixelsPerWorld);if(bwGridSnap>0)amount=bwSnap(amount);
   drag.items.forEach(v=>{v.obj.position.copy(v.position).addScaledVector(drag.dir,amount);v.obj.userData.x=v.obj.position.x;v.obj.userData.z=v.obj.position.z});
   drag.x=e.clientX;drag.y=e.clientY;return
  }
- if(drag.mode==='gizmo-rotate'&&drag.items.length){
-  const angle=Math.atan2(e.clientY-drag.centerScreen.y,e.clientX-drag.centerScreen.x)-drag.startAngle;
+ if(drag.mode==='gizmo-rotate'&&drag.moved&&drag.items.length){
+  const rawAngle=Math.atan2(e.clientY-drag.centerScreen.y,e.clientX-drag.centerScreen.x)-drag.startAngle;const angle=Math.atan2(Math.sin(rawAngle),Math.cos(rawAngle));
   const q=new THREE.Quaternion().setFromAxisAngle(drag.dir,angle);
   drag.items.forEach(v=>{const offset=v.position.clone().sub(drag.center).applyQuaternion(q);v.obj.position.copy(drag.center).add(offset);v.obj.quaternion.copy(q).multiply(v.quaternion);v.obj.userData.x=v.obj.position.x;v.obj.userData.z=v.obj.position.z});
   drag.x=e.clientX;drag.y=e.clientY;return
  }
- if(drag.mode==='gizmo-scale'&&drag.items.length){
+ if(drag.mode==='gizmo-scale'&&drag.moved&&drag.items.length){
   const px=(e.clientX-drag.startX)*drag.screen.x+(e.clientY-drag.startY)*drag.screen.y;
   const factor=Math.max(.1,Math.min(4,1+px/Math.max(35,drag.pixelsPerWorld*1.4)));
   drag.items.forEach(v=>{
