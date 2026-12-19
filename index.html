@@ -757,7 +757,7 @@ body.bwWorldTesting #studio .bwTestHud{position:fixed!important;z-index:20000!im
 </section>
 <section class="panel" id="discover"><div class="welcome"><div><h1>Каталог игр</h1><p>Открывай новые миры и исследуй их.</p></div></div><div class="chips" id="filters"><button class="active" data-filter="Все">Все</button><button data-filter="Приключения">Приключения</button><button data-filter="Обби">Обби</button><button data-filter="Ролевые">Ролевые</button><button data-filter="Хоррор">Хоррор</button><button data-filter="Гонки">Гонки</button></div><div class="games" id="allGames"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос.</div></section>
 <section class="panel" id="studio">
-<div class="studioTopbar" id="studioTopbar"><div class="studioBrand"><span class="studioBrandMark">B</span><b>BlockWorld Studio</b><small>v0.31.0</small></div><div class="studioTopActions"><button id="studioMenuToggle" class="studioTopBtn">☰ Меню</button><button id="studioPlay" class="studioPlayBtn">▶ Играть</button><button id="studioFullscreen" class="studioTopBtn">⛶</button><button id="studioExitFullscreen" class="studioTopBtn" style="display:none">↙</button></div></div>
+<div class="studioTopbar" id="studioTopbar"><div class="studioBrand"><span class="studioBrandMark">B</span><b>BlockWorld Studio</b><small>v0.32.0</small></div><div class="studioTopActions"><button id="studioMenuToggle" class="studioTopBtn">☰ Меню</button><button id="studioPlay" class="studioPlayBtn">▶ Играть</button><button id="studioFullscreen" class="studioTopBtn">⛶</button><button id="studioExitFullscreen" class="studioTopBtn" style="display:none">↙</button></div></div>
 <div id="studioQuickMenu" class="studioQuickMenu" hidden><div class="studioQuickMenuHead"><b>Инструменты</b><button id="studioMenuClose" aria-label="Закрыть меню">×</button></div><div class="studioQuickGrid"><button data-menu-action="ribbon">▦ Создание объектов</button><button data-menu-action="tools">🧰 Инструменты</button><button data-menu-action="explorer">☷ Explorer и свойства</button><button data-menu-action="script">⌘ Lua редактор</button><button data-menu-action="ai">✦ ИИ-помощник</button><button data-menu-action="terrain">⛰ Terrain Editor</button><button data-menu-action="gui">▣ GUI Editor</button><button data-menu-action="animation">▶ Animation Editor</button><button data-menu-action="fullscreen">⛶ Полный экран</button><button data-menu-action="close">Скрыть панели</button></div><p>Панели открываются по запросу. Игровое поле остаётся на экране.</p></div>
 <div class="studioRibbon" id="studioRibbon"><div class="studioRibbonGroup"><b>СЦЕНА</b><button data-build-type="block">▣ Блок</button><button data-build-type="platform">▤ Платформа</button><button data-build-type="cylinder">◉ Цилиндр</button><button data-build-type="wall">▥ Стена</button><button data-build-type="sphere">● Сфера</button><button data-build-type="spawn">⌖ Спавн</button></div><div class="studioRibbonGroup"><b>МОДЕЛЬ</b><button id="studioRibbonDuplicate">Дублировать</button><button id="studioRibbonDelete">Удалить</button><button id="studioCameraHome">Камера</button><button id="studioExportWorld">Экспорт JSON</button><button id="studioExportRoblox" class="primary" title="Скачать проект для Roblox Studio">⬇ Скачать для Roblox Studio</button></div><div class="studioRibbonGroup"><b>РЕЖИМ</b><span id="studioModeLabel">РЕДАКТИРОВАНИЕ</span></div></div>
 <div class="welcome"><div><h1>Мастерская миров</h1><p>Строй собственные 3D-карты прямо на телефоне или компьютере.</p></div><span class="builderTag">WORLD BUILDER</span></div>
@@ -1081,13 +1081,21 @@ let bwGridSnap=1;function bwSnap(value){return bwGridSnap>0?Math.round(value/bwG
 
 const bwTransformGizmo=new THREE.Group();
 let bwGizmoReady=false;
+
+const bwTransformGizmo=new THREE.Group();
+let bwGizmoReady=false;
 function bwGizmoInit(){
  if(bwGizmoReady||!builderScene)return;
  const axes=[{axis:'x',color:0xff5b65,dir:new THREE.Vector3(1,0,0)},{axis:'y',color:0x56df91,dir:new THREE.Vector3(0,1,0)},{axis:'z',color:0x58a8ff,dir:new THREE.Vector3(0,0,1)}];
  for(const a of axes){
-  const material=new THREE.MeshBasicMaterial({color:a.color,depthTest:false,transparent:true});
-  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1.25,10),material);shaft.position.copy(a.dir).multiplyScalar(.78);shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),a.dir);shaft.userData={gizmoAxis:a.axis};shaft.renderOrder=1100;bwTransformGizmo.add(shaft);
-  const tip=new THREE.Mesh(new THREE.ConeGeometry(.13,.34,12),material.clone());tip.position.copy(a.dir).multiplyScalar(1.55);tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),a.dir);tip.userData={gizmoAxis:a.axis};tip.renderOrder=1101;bwTransformGizmo.add(tip);
+  const mat=()=>new THREE.MeshBasicMaterial({color:a.color,depthTest:false,transparent:true,opacity:.98});
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1.25,10),mat());shaft.position.copy(a.dir).multiplyScalar(.78);shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),a.dir);shaft.userData={gizmoAxis:a.axis,gizmoKind:'move'};shaft.renderOrder=1100;bwTransformGizmo.add(shaft);
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(.13,.34,12),mat());tip.position.copy(a.dir).multiplyScalar(1.55);tip.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),a.dir);tip.userData={gizmoAxis:a.axis,gizmoKind:'move'};tip.renderOrder=1101;bwTransformGizmo.add(tip);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.12,.035,8,72),mat());
+  if(a.axis==='x')ring.rotation.y=Math.PI/2;
+  if(a.axis==='y')ring.rotation.x=Math.PI/2;
+  ring.userData={gizmoAxis:a.axis,gizmoKind:'rotate'};ring.renderOrder=1099;bwTransformGizmo.add(ring);
+  const cube=new THREE.Mesh(new THREE.BoxGeometry(.22,.22,.22),mat());cube.position.copy(a.dir).multiplyScalar(1.48);cube.userData={gizmoAxis:a.axis,gizmoKind:'scale'};cube.renderOrder=1102;bwTransformGizmo.add(cube);
  }
  bwTransformGizmo.visible=false;builderScene.add(bwTransformGizmo);bwGizmoReady=true;
 }
@@ -1095,15 +1103,14 @@ function bwGizmoSync(){
  if(!builderScene||!builderCamera)return;
  bwGizmoInit();
  const selected=[...studioSelection].map(i=>builderObjects[i]).filter(o=>o&&o.visible!==false);
- const show=!builderTestMode&&window.bwStudioTool==='move'&&selected.length>0;
+ const tool=window.bwStudioTool||'select',show=!builderTestMode&&['move','rotate','scale'].includes(tool)&&selected.length>0;
  bwTransformGizmo.visible=show;
  if(!show)return;
  const center=new THREE.Vector3();selected.forEach(o=>center.add(o.position));center.multiplyScalar(1/selected.length);
  bwTransformGizmo.position.copy(center);
- const distance=builderCamera.position.distanceTo(center);
- const size=Math.max(.72,Math.min(1.45,distance*.075));
- bwTransformGizmo.scale.setScalar(size);
- bwTransformGizmo.quaternion.identity();
+ const distance=builderCamera.position.distanceTo(center),size=Math.max(.72,Math.min(1.45,distance*.075));
+ bwTransformGizmo.scale.setScalar(size);bwTransformGizmo.quaternion.identity();
+ bwTransformGizmo.children.forEach(c=>{c.visible=c.userData.gizmoKind===tool});
 }
 function bwGizmoAxisInfo(axis,center,rect){
  const dir=axis==='x'?new THREE.Vector3(1,0,0):axis==='y'?new THREE.Vector3(0,1,0):new THREE.Vector3(0,0,1);
@@ -1113,31 +1120,40 @@ function bwGizmoAxisInfo(axis,center,rect){
  if(len<3)return null;
  return {dir,screen:new THREE.Vector2(dx/len,dy/len),pixelsPerWorld};
 }
+
 function builderPointerDown(e){
  if(builderTestMode)return;
  const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
  builderRaycaster.setFromCamera(p,builderCamera);
- if(window.bwStudioTool==='move'&&bwTransformGizmo.visible){
-  const gh=builderRaycaster.intersectObjects(bwTransformGizmo.children,false)[0];
+ const activeTool=window.bwStudioTool||'select';
+ if(['move','rotate','scale'].includes(activeTool)&&bwTransformGizmo.visible){
+  const gh=builderRaycaster.intersectObjects(bwTransformGizmo.children.filter(c=>c.visible),false)[0];
   if(gh){
-   const axis=gh.object.userData.gizmoAxis,items=[...studioSelection].map(i=>({index:i,obj:builderObjects[i],position:builderObjects[i].position.clone(),scale:builderObjects[i].scale.clone()})).filter(v=>v.obj);
+   const axis=gh.object.userData.gizmoAxis,kind=gh.object.userData.gizmoKind;
+   const items=[...studioSelection].map(i=>({index:i,obj:builderObjects[i],position:builderObjects[i].position.clone(),scale:builderObjects[i].scale.clone(),quaternion:builderObjects[i].quaternion.clone()})).filter(v=>v.obj);
    const center=new THREE.Vector3();items.forEach(v=>center.add(v.position));if(items.length)center.multiplyScalar(1/items.length);
    const info=bwGizmoAxisInfo(axis,center,rect);
-   if(info&&items.length){bwHistoryCapture();builderDrag={mode:'gizmo-move',axis,dir:info.dir,screen:info.screen,pixelsPerWorld:info.pixelsPerWorld,center,items,index:studioSelected,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false,id:e.pointerId};builderHost.setPointerCapture?.(e.pointerId);e.preventDefault();return}
+   if(info&&items.length){
+    bwHistoryCapture();
+    const centerScreen=center.clone().project(builderCamera),sx=rect.left+(centerScreen.x+1)*rect.width/2,sy=rect.top+(1-centerScreen.y)*rect.height/2;
+    builderDrag={mode:'gizmo-'+kind,axis,dir:info.dir,screen:info.screen,pixelsPerWorld:info.pixelsPerWorld,center,centerScreen:new THREE.Vector2(sx,sy),startAngle:Math.atan2(e.clientY-sy,e.clientX-sx),items,index:studioSelected,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false,id:e.pointerId};
+    builderHost.setPointerCapture?.(e.pointerId);e.preventDefault();return
+   }
   }
  }
  const hitObj=builderRaycaster.intersectObjects(builderObjects,true)[0];let idx=-1;
  if(hitObj){let root=hitObj.object;while(root.parent&&root.parent!==builderScene)root=root.parent;idx=builderObjects.indexOf(root)}
- const tool=window.bwStudioTool||'select';if(idx>=0)studioSelect(idx,!!e.shiftKey);
+ const tool=activeTool;if(idx>=0)studioSelect(idx,!!e.shiftKey);
  const terrainMode=idx>=0&&builderObjects[idx].userData.type==='terrain'&&!!window.bwTerrainTool;
  const ids=idx>=0&&studioSelection.has(idx)?[...studioSelection]:idx>=0?[idx]:[];
- const items=ids.map(i=>({index:i,obj:builderObjects[i],position:builderObjects[i].position.clone(),scale:builderObjects[i].scale.clone()}));
+ const items=ids.map(i=>({index:i,obj:builderObjects[i],position:builderObjects[i].position.clone(),scale:builderObjects[i].scale.clone(),quaternion:builderObjects[i].quaternion.clone()}));
  const center=new THREE.Vector3();items.forEach(v=>center.add(v.position));if(items.length)center.multiplyScalar(1/items.length);
  builderRaycaster.setFromCamera(p,builderCamera);const groundHit=builderRaycaster.intersectObject(builderGround)[0];
  builderDrag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false,id:e.pointerId,mode:terrainMode?'terrain':idx>=0?tool:'camera',index:idx,items,center,startPoint:groundHit?groundHit.point.clone():null};
  if(idx>=0&&['move','rotate','scale','terrain'].includes(builderDrag.mode))bwHistoryCapture();
  builderHost.setPointerCapture?.(e.pointerId)
 }
+
 function builderPointerMove(e){
  if(!builderDrag||builderDrag.id!==e.pointerId)return;
  const dx=e.clientX-builderDrag.x,dy=e.clientY-builderDrag.y;
@@ -1145,9 +1161,26 @@ function builderPointerMove(e){
  const drag=builderDrag,o=builderObjects[drag.index];
  if(drag.mode==='gizmo-move'&&drag.items.length){
   const px=(e.clientX-drag.startX)*drag.screen.x+(e.clientY-drag.startY)*drag.screen.y;
-  let amount=px/Math.max(3,drag.pixelsPerWorld);
-  if(bwGridSnap>0)amount=bwSnap(amount);
+  let amount=px/Math.max(3,drag.pixelsPerWorld);if(bwGridSnap>0)amount=bwSnap(amount);
   drag.items.forEach(v=>{v.obj.position.copy(v.position).addScaledVector(drag.dir,amount);v.obj.userData.x=v.obj.position.x;v.obj.userData.z=v.obj.position.z});
+  drag.x=e.clientX;drag.y=e.clientY;return
+ }
+ if(drag.mode==='gizmo-rotate'&&drag.items.length){
+  const angle=Math.atan2(e.clientY-drag.centerScreen.y,e.clientX-drag.centerScreen.x)-drag.startAngle;
+  const q=new THREE.Quaternion().setFromAxisAngle(drag.dir,angle);
+  drag.items.forEach(v=>{const offset=v.position.clone().sub(drag.center).applyQuaternion(q);v.obj.position.copy(drag.center).add(offset);v.obj.quaternion.copy(q).multiply(v.quaternion);v.obj.userData.x=v.obj.position.x;v.obj.userData.z=v.obj.position.z});
+  drag.x=e.clientX;drag.y=e.clientY;return
+ }
+ if(drag.mode==='gizmo-scale'&&drag.items.length){
+  const px=(e.clientX-drag.startX)*drag.screen.x+(e.clientY-drag.startY)*drag.screen.y;
+  const factor=Math.max(.1,Math.min(4,1+px/Math.max(35,drag.pixelsPerWorld*1.4)));
+  drag.items.forEach(v=>{
+   v.obj.position.copy(v.position);
+   const component=drag.axis==='x'?'x':drag.axis==='y'?'y':'z';
+   v.obj.position[component]=drag.center[component]+(v.position[component]-drag.center[component])*factor;
+   v.obj.scale.copy(v.scale);v.obj.scale[component]=Math.max(.1,Math.min(20,v.scale[component]*factor));
+   v.obj.userData.x=v.obj.position.x;v.obj.userData.z=v.obj.position.z
+  });
   drag.x=e.clientX;drag.y=e.clientY;return
  }
  if(drag.mode==='terrain'&&drag.moved&&o){const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(o.children[0])[0];if(hit)bwTerrainSculpt(o,hit.point);drag.x=e.clientX;drag.y=e.clientY;return}
@@ -1156,7 +1189,7 @@ function builderPointerMove(e){
  if(drag.mode==='scale'&&drag.moved&&drag.items.length){const factor=Math.max(.1,Math.min(4,1+dx*.012));drag.items.forEach(v=>{v.obj.position.sub(drag.center).multiplyScalar(factor).add(drag.center);v.obj.scale.set(Math.max(.1,Math.min(20,v.obj.scale.x*factor)),Math.max(.1,Math.min(20,v.obj.scale.y*factor)),Math.max(.1,Math.min(20,v.obj.scale.z*factor)));v.obj.userData.x=v.obj.position.x;v.obj.userData.z=v.obj.position.z});drag.x=e.clientX;drag.y=e.clientY;return}
  if(drag.mode==='camera'&&drag.moved){builderYaw-=dx*.009;builderPitch=Math.max(.2,Math.min(1.25,builderPitch+dy*.007));drag.x=e.clientX;drag.y=e.clientY}
 }
-function builderPointerUp(e){if(!builderDrag||builderDrag.id!==e.pointerId)return;const drag=builderDrag;builderDrag=null;if(['move','rotate','scale','terrain','gizmo-move'].includes(drag.mode)){if(drag.moved){builderSaveDraft();bwHistoryLast=JSON.stringify(builderSerialize());bwHistoryButtons();const keep=new Set(studioSelection);if(drag.index>=0)studioSelect(drag.index);studioSelection=keep;studioRenderExplorer();if(drag.mode==='terrain'){toast('Рельеф изменён');return}toast(({ 'gizmo-move':'Перемещено по оси '+drag.axis.toUpperCase()+': '+drag.items.length,move:'Перемещено объектов: '+drag.items.length,rotate:'Повернуто объектов: '+drag.items.length,scale:'Изменён размер объектов: '+drag.items.length})[drag.mode])}return}if(drag.moved)return;const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(builderGround)[0];if(hit&&(!window.bwStudioTool||window.bwStudioTool==='select')){const x=Math.round(hit.point.x),z=Math.round(hit.point.z);builderAdd(builderType,x,z,document.querySelector('#builderColor').value);studioSelect(builderObjects.length-1)}}
+function builderPointerUp(e){if(!builderDrag||builderDrag.id!==e.pointerId)return;const drag=builderDrag;builderDrag=null;if(['move','rotate','scale','terrain','gizmo-move','gizmo-rotate','gizmo-scale'].includes(drag.mode)){if(drag.moved){builderSaveDraft();bwHistoryLast=JSON.stringify(builderSerialize());bwHistoryButtons();const keep=new Set(studioSelection);if(drag.index>=0)studioSelect(drag.index);studioSelection=keep;studioRenderExplorer();if(drag.mode==='terrain'){toast('Рельеф изменён');return}toast(({ 'gizmo-move':'Перемещено по оси '+drag.axis.toUpperCase()+': '+drag.items.length,'gizmo-rotate':'Повернуто вокруг оси '+drag.axis.toUpperCase()+': '+drag.items.length,'gizmo-scale':'Изменён размер по оси '+drag.axis.toUpperCase()+': '+drag.items.length,move:'Перемещено объектов: '+drag.items.length,rotate:'Повернуто объектов: '+drag.items.length,scale:'Изменён размер объектов: '+drag.items.length})[drag.mode])}return}if(drag.moved)return;const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(builderGround)[0];if(hit&&(!window.bwStudioTool||window.bwStudioTool==='select')){const x=Math.round(hit.point.x),z=Math.round(hit.point.z);builderAdd(builderType,x,z,document.querySelector('#builderColor').value);studioSelect(builderObjects.length-1)}}
 function builderAdd(type,x,z,color){bwHistoryCapture();if(type==='terrain'){builderAddTerrain(x,z,color);return}let group=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color,roughness:.78});const part=(geo,y)=>{const m=new THREE.Mesh(geo,mat);m.position.y=y;m.castShadow=true;m.receiveShadow=true;group.add(m)};if(type==='block')part(new THREE.BoxGeometry(1,1,1),.5);if(type==='platform')part(new THREE.BoxGeometry(3,.35,3),.175);if(type==='sphere')part(new THREE.SphereGeometry(.65,32,24),.65);if(type==='cylinder')part(new THREE.CylinderGeometry(.55,.55,1,32),.5);if(type==='wall')part(new THREE.BoxGeometry(3,2,.35),1);if(type==='spawn'){part(new THREE.CylinderGeometry(.8,.8,.18,40),.09);const ring=new THREE.Mesh(new THREE.TorusGeometry(.58,.07,12,40),new THREE.MeshStandardMaterial({color:'#8bf0d0',emissive:'#247c65'}));ring.rotation.x=Math.PI/2;ring.position.y=.2;group.add(ring)}if(type==='tree'){part(new THREE.CylinderGeometry(.16,.22,1.25,16),.625);const crown=new THREE.Mesh(new THREE.ConeGeometry(.85,1.8,16),new THREE.MeshStandardMaterial({color:'#348b59',roughness:.9}));crown.position.y=2;crown.castShadow=true;group.add(crown)}if(type==='lamp'){part(new THREE.CylinderGeometry(.08,.1,2,8),1);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),new THREE.MeshStandardMaterial({color:'#ffe69b',emissive:'#ffb72b',emissiveIntensity:1.2}));bulb.position.y=2.15;group.add(bulb);const light=new THREE.PointLight(color,1.1,7);light.position.y=2.2;group.add(light)}group.position.set(x,0,z);group.userData={type,x,z,color,script:'',name:type==='spawn'?'SpawnLocation':type[0].toUpperCase()+type.slice(1)};builderScene.add(group);builderObjects.push(group);builderUpdateCount();if(!builderBatchLoad)builderSaveDraft();studioRenderExplorer();studioSelect(builderObjects.length-1)}
 function builderAddTerrain(x=0,z=0,color='#648b4b'){
  const group=new THREE.Group(),size=20,segments=20,heights=Array(441).fill(0),positions=[],indices=[];
@@ -1253,7 +1286,7 @@ document.querySelector('#bwAiGenerate').onclick=()=>{const v=document.querySelec
 
 /* Working local chat assistant: parses natural-language studio commands and edits scene. */
 window.bwStudioTool='select';
-function bwSetTool(tool){window.bwStudioTool=tool;document.querySelectorAll('[data-transform]').forEach(b=>b.classList.toggle('active',b.dataset.transform===tool));builderHost?.classList.remove('tool-move','tool-rotate','tool-scale');if(tool!=='select')builderHost?.classList.add('tool-'+tool);bwGizmoSync();const hints={select:'Нажми на объект, чтобы выбрать',move:'Перетаскивай стрелки X (красная), Y (зелёная), Z (синяя)',rotate:'Перетащи влево или вправо для вращения',scale:'Перетащи вправо/влево для изменения размера'};const h=document.querySelector('#bwTransformHint');if(h)h.textContent=hints[tool]||''}
+function bwSetTool(tool){window.bwStudioTool=tool;document.querySelectorAll('[data-transform]').forEach(b=>b.classList.toggle('active',b.dataset.transform===tool));builderHost?.classList.remove('tool-move','tool-rotate','tool-scale');if(tool!=='select')builderHost?.classList.add('tool-'+tool);bwGizmoSync();const hints={select:'Нажми на объект, чтобы выбрать',move:'Перетаскивай стрелки X (красная), Y (зелёная), Z (синяя)',rotate:'Потяни кольцо нужной оси для вращения',scale:'Потяни кубик на конце оси для изменения размера'};const h=document.querySelector('#bwTransformHint');if(h)h.textContent=hints[tool]||''}
 document.querySelectorAll('[data-transform]').forEach(b=>b.onclick=()=>bwSetTool(b.dataset.transform));
 function bwChatAppend(role,msg){const list=document.querySelector('#bwAiMessages');const el=document.createElement('div');el.className='bwChatMsg '+(role==='user'?'user':'assistant');const b=document.createElement('b');b.textContent=role==='user'?'Ты':'Помощник';const p=document.createElement('p');p.textContent=msg;el.append(b,p);list.append(el);list.scrollTop=list.scrollHeight}
 function bwChatReply(raw){const q=raw.toLowerCase(),selected=builderObjects[studioSelected];if(/^(привет|здравствуй|хай)/.test(q))return 'Привет! Я могу помочь с созданием карты, объектами, трансформациями и Lua-шаблонами. Что строим?';
