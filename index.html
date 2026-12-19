@@ -756,7 +756,7 @@ body.bwStudioFullscreen #studio>.studioDock[data-active-tab="script"]>section.st
 
 /* v0.50.0 zombie game HUD and animated fire */
 #bwZombieGameHud .bwZHealth{top:12px;right:12px;width:150px;padding:7px 9px;font-size:10px;gap:4px}#bwZombieGameHud .bwZHealth i{height:7px}#bwZombieGameHud .bwZAmmo{top:57px;right:12px;padding:6px 9px;font-size:10px;gap:1px}#bwZombieGameHud .bwZAmmo strong{font-size:15px}#bwZombieGameHud .bwZInventory{bottom:7px;gap:2px;font-size:8px}#bwZombieGameHud .bwZInventory b{width:42px;height:39px;font-size:19px}#bwZombieGameHud .bwZCrosshair{font-size:20px;opacity:.8}#bwZFireTap,#bwZReloadTap{position:absolute;pointer-events:auto;z-index:12;right:17px;bottom:90px;width:68px;height:68px;border-radius:50%;display:grid;place-content:center;gap:1px;color:white;font-weight:900;background:linear-gradient(145deg,#f05a38,#8d171c);border:2px solid #ffb08c;box-shadow:0 4px 18px #0009;font-size:26px;touch-action:manipulation}#bwZFireTap small,#bwZReloadTap small{font-size:8px;letter-spacing:.4px}#bwZReloadTap{right:94px;bottom:98px;width:48px;height:48px;font-size:21px;background:linear-gradient(145deg,#557b9d,#233e5b);border-color:#9bc7e9}#bwZombieFire,#bwZombieReloadBtn{display:none!important}#questHint{max-width:230px!important;font-size:10px!important;line-height:1.25!important;padding:6px 8px!important;top:52px!important;left:10px!important;right:auto!important;border-radius:8px!important;opacity:.85}#gameHint{max-width:210px;font-size:10px;padding:6px 8px;top:10px;left:10px}@media(max-width:700px){#bwZombieGameHud .bwZHealth{top:9px;right:8px;width:126px}#bwZombieGameHud .bwZAmmo{top:52px;right:8px}#bwZombieGameHud .bwZInventory b{width:38px;height:36px}#bwZFireTap{right:13px;bottom:84px;width:62px;height:62px}#bwZReloadTap{right:82px;bottom:91px;width:44px;height:44px}#questHint{top:8px!important;left:8px!important;max-width:145px!important;font-size:9px!important}.gameHint{display:none!important}}
- .bwOnlineCount{align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#123d36;border:1px solid #3d9c80;color:#9af0d2;font-size:11px;font-weight:850;white-space:nowrap} @media(max-width:560px){.bwOnlineCount{font-size:9px;padding:6px 7px}} /* v0.52.0: keep combat controls above movement controls; minimal health bar */
+ .bwOnlineCount{align-items:center;gap:6px;padding:7px 10px;border-radius:999px;background:#123d36;border:1px solid #3d9c80;color:#9af0d2;font-size:11px;font-weight:850;white-space:nowrap} @media(max-width:560px){.bwOnlineCount{font-size:9px;padding:6px 7px}} /* v0.53.0: keep combat controls above movement controls; minimal health bar */
 #bwZombieGameHud{z-index:20!important}
 #bwZombieGameHud .bwZHealth{top:13px!important;right:12px!important;width:92px!important;padding:0!important;margin:0!important;display:block!important;gap:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 #bwZombieGameHud .bwZHealth b{display:none!important}
@@ -775,7 +775,7 @@ body.bwStudioFullscreen #studio>.studioDock[data-active-tab="script"]>section.st
 #gameScreen:has(#bwZombieGameHud[style*="display: block"]) #gameCanvas{cursor:crosshair}
 #bwZombieGameHud .bwZCrosshair{font-size:19px;font-weight:300;text-shadow:0 0 5px #000,0 0 9px #fff8}
 #questHint{z-index:22;text-align:center;letter-spacing:.04em;text-shadow:0 2px 7px #000}
-/* v0.52.0 · Studio properties: transparency, reflectance, anchored, collision and shadows */
+/* v0.53.0 · Studio properties: transparency, reflectance, anchored, collision and shadows */
 .studioProps .bwPropCheck{display:flex;align-items:center;gap:8px;grid-column:1/-1;padding:7px 9px;border:1px solid #334963;border-radius:8px;background:#17263a;font-size:11px;color:#d2dfef}
 .studioProps .bwPropCheck input{width:17px;height:17px;accent-color:#52c9bb}
 .studioProps input[type=range]{padding:0;accent-color:#52c9bb}
@@ -1686,7 +1686,7 @@ document.querySelector('#profileButton').onclick=()=>{if(localStorage.getItem('b
 document.querySelector('#profileButton').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('#profileButton').click()}};
 refreshProfile();if(!localStorage.getItem('bw_session'))showAuth('register');
 window.saveName=()=>toast('Имя аккаунта нельзя изменить в этой демо-версии.');
-let storyState=0,storyObjects=[],storyNPCs=[],enemyNPC=null,storyStart=0,renderer,scene,camera,avatar,body,legs=[],arms=[],playerHead=null,playerTorso=null,playerEyes=[],nextPlayerBlink=0,playerBlinkUntil=0,gameFrame=0,gameActive=false,moveState={forward:false,back:false,left:false,right:false},keys={},pushables=[],movingPlatforms=[],ragdollTimer=0,ragdollPower=0,jumping=false,vertical=0,walkPhase=0,speedBoost=false,currentGame=null,interactables=[],colliders=[],cameraYaw=0,cameraPitch=.32,draggingCamera=false,lastPointerX=0,lastPointerY=0,runTouch=false,orientationLandscape=false,grounded=true,jumpCooldown=0,cameraDistance=10,lastTickTime=0,moveVX=0,moveVZ=0,touchPointers=new Map(),pinchStartDistance=0,pinchStartZoom=10,settings={quality:'auto',shadows:true,view:110,sensitivity:6,fov:70,zoom:10,autoRun:false,reduced:false};
+let bwRuntimeBodies=[],storyState=0,storyObjects=[],storyNPCs=[],enemyNPC=null,storyStart=0,renderer,scene,camera,avatar,body,legs=[],arms=[],playerHead=null,playerTorso=null,playerEyes=[],nextPlayerBlink=0,playerBlinkUntil=0,gameFrame=0,gameActive=false,moveState={forward:false,back:false,left:false,right:false},keys={},pushables=[],movingPlatforms=[],ragdollTimer=0,ragdollPower=0,jumping=false,vertical=0,walkPhase=0,speedBoost=false,currentGame=null,interactables=[],colliders=[],cameraYaw=0,cameraPitch=.32,draggingCamera=false,lastPointerX=0,lastPointerY=0,runTouch=false,orientationLandscape=false,grounded=true,jumpCooldown=0,cameraDistance=10,lastTickTime=0,moveVX=0,moveVZ=0,touchPointers=new Map(),pinchStartDistance=0,pinchStartZoom=10,settings={quality:'auto',shadows:true,view:110,sensitivity:6,fov:70,zoom:10,autoRun:false,reduced:false};
 let bwGameZombies=[],bwGameFires=[],bwGameHealth=100,bwGameAmmo=12,bwGameReserve=72,bwGameKills=0,bwGameReloading=false,bwGameLastShot=0,bwGameLastHit=0,bwGameMedkits=2,bwGameAmmoPacks=2,bwFPSWeapon=null,bwFPSMuzzle=null,bwFPSReloadUntil=0,bwFPSRecoil=0,bwFPSFlashUntil=0;
 const gameRoot=document.querySelector('#gameCanvas');
 const materialCache=new Map();function material(c){if(!materialCache.has(c))materialCache.set(c,new THREE.MeshStandardMaterial({color:c,roughness:.85}));return materialCache.get(c)}
@@ -1811,13 +1811,13 @@ if(id==='rescue'){
 }
 makePlayer();if(id==='zombie-survival'){avatar.visible=false;cameraDistance=0;cameraPitch=0;const gun=new THREE.Group();const metal=new THREE.MeshStandardMaterial({color:'#252c33',metalness:.82,roughness:.28});const polymer=new THREE.MeshStandardMaterial({color:'#15191f',metalness:.18,roughness:.62});const slide=new THREE.Mesh(new THREE.BoxGeometry(.18,.16,.58),metal);slide.position.set(0,.08,-.1);gun.add(slide);const grip=new THREE.Mesh(new THREE.BoxGeometry(.14,.32,.2),polymer);grip.position.set(0,-.15,.08);grip.rotation.x=-.18;gun.add(grip);const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.42,12),metal);barrel.rotation.x=Math.PI/2;barrel.position.set(0,.08,-.48);gun.add(barrel);const sight=new THREE.Mesh(new THREE.BoxGeometry(.07,.045,.08),polymer);sight.position.set(0,.18,-.22);gun.add(sight);const handMat=material('#bd886b');const hand=new THREE.Mesh(new THREE.BoxGeometry(.17,.18,.22),handMat);hand.position.set(.02,-.18,-.02);gun.add(hand);const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.105,8,8),new THREE.MeshBasicMaterial({color:'#ffcc66',transparent:true,opacity:.95}));muzzle.position.set(0,.08,-.72);muzzle.visible=false;gun.add(muzzle);const flashLight=new THREE.PointLight('#ff9a3b',2,2);flashLight.position.copy(muzzle.position);gun.add(flashLight);bwFPSWeapon=gun;bwFPSMuzzle=muzzle;camera.add(gun)}else{bwFPSWeapon=null;bwFPSMuzzle=null;avatar.visible=true}}
 function buildStudioPlayWorld(){
- colliders=[];pushables=[];movingPlatforms=[];interactables=[];storyObjects=[];storyNPCs=[];enemyNPC=null;
+ colliders=[];pushables=[];movingPlatforms=[];interactables=[];storyObjects=[];storyNPCs=[];enemyNPC=null;bwRuntimeBodies=[];
  scene=new THREE.Scene();scene.background=new THREE.Color('#a9c7dc');scene.fog=new THREE.Fog('#a9c7dc',45,150);
  scene.add(new THREE.HemisphereLight(0xeaf4ff,0x596579,1.45));
  const sun=new THREE.DirectionalLight(0xfff0d7,2.1);sun.position.set(12,22,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
- const addCollider=mesh=>{mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(mesh);if(!Number.isFinite(b.min.x)||!Number.isFinite(b.max.x))return;const size=b.getSize(new THREE.Vector3());if(size.x<.025||size.y<.025||size.z<.025)return;const proxy=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.04,size.x),Math.max(.04,size.y),Math.max(.04,size.z)),new THREE.MeshBasicMaterial({visible:false}));proxy.position.copy(b.getCenter(new THREE.Vector3()));proxy.visible=false;scene.add(proxy);colliders.push(proxy)};
+ const addCollider=mesh=>{mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(mesh);if(!Number.isFinite(b.min.x)||!Number.isFinite(b.max.x))return null;const size=b.getSize(new THREE.Vector3());if(size.x<.025||size.y<.025||size.z<.025)return null;const proxy=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.04,size.x),Math.max(.04,size.y),Math.max(.04,size.z)),new THREE.MeshBasicMaterial({visible:false}));proxy.position.copy(b.getCenter(new THREE.Vector3()));proxy.visible=false;scene.add(proxy);colliders.push(proxy);return proxy};
  if(builderGround){const ground=builderGround.clone(true);ground.position.copy(builderGround.position);ground.rotation.copy(builderGround.rotation);ground.scale.copy(builderGround.scale);scene.add(ground);addCollider(ground)}
- for(const source of builderObjects){const copy=source.clone(true);copy.position.copy(source.position);copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);scene.add(copy);copy.updateMatrixWorld(true);copy.traverse(child=>{if(child.isMesh){child.castShadow=copy.userData.castShadow!==false;child.receiveShadow=true;if(copy.userData.canCollide!==false)addCollider(child)}})}
+ for(const source of builderObjects){const copy=source.clone(true);copy.position.copy(source.position);copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);scene.add(copy);copy.updateMatrixWorld(true);const dynamic=source.userData?.anchored===false,parts=[];copy.traverse(child=>{if(child.isMesh){child.castShadow=copy.userData.castShadow!==false;child.receiveShadow=true;if(copy.userData.canCollide!==false){const proxy=addCollider(child);if(proxy)parts.push({mesh:child,proxy})}}});if(dynamic)bwRuntimeBodies.push({root:copy,parts,vy:0,grounded:false})}
  const spawn=builderObjects.find(o=>o.userData?.type==='spawn');let spawnY=0;if(spawn){const b=new THREE.Box3().setFromObject(spawn);spawnY=Math.max(0,b.max.y)}
  makePlayer();avatar.position.set(spawn?.position.x||0,spawnY,spawn?.position.z||0);
  cameraYaw=0;cameraPitch=.32;cameraDistance=Number(settings.zoom)||10;moveVX=0;moveVZ=0;vertical=0;jumping=false;grounded=true;ragdollTimer=0;ragdollPower=0;storyNPCs=[];enemyNPC=null;
@@ -1849,10 +1849,36 @@ gameRoot.addEventListener('wheel',e=>{if(!gameActive)return;if(Math.hypot(moveVX
 gameRoot.style.touchAction='none';document.querySelector('#runButton').onclick=()=>{runTouch=!runTouch;document.querySelector('#runButton').classList.toggle('active',runTouch)};document.querySelector('#rotateScreen').onclick=async()=>{try{if(screen.orientation?.lock){await screen.orientation.lock(orientationLandscape?'portrait':'landscape');orientationLandscape=!orientationLandscape;toast(orientationLandscape?'Альбомный экран':'Обычный экран')}else{toast('Поворот зависит от блокировки автоповорота телефона')}}catch{toast('Разреши автоповорот в настройках телефона')}};
 document.querySelectorAll('[data-move]').forEach(b=>{const d=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();moveState[d]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>moveState[d]=false))});
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='KeyE'&&gameActive&&currentGame?.id==='zombie-survival')storyInteract();if(e.code==='Space'&&gameActive){e.preventDefault();doJump()}if(e.key==='Escape'&&gameActive)leaveGame()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function bwRuntimePhysicsStep(dt){
+ if(!bwRuntimeBodies?.length||!colliders?.length)return;
+ const gravity=24;
+ for(const body of bwRuntimeBodies){
+  if(!body.root?.parent)continue;
+  const root=body.root,box=new THREE.Box3().setFromObject(root);
+  if(!Number.isFinite(box.min.y))continue;
+  body.vy=Math.max(-45,body.vy-gravity*dt);
+  const oldY=root.position.y,nextY=oldY+body.vy*dt;
+  root.position.y=nextY;root.updateMatrixWorld(true);
+  const moved=new THREE.Box3().setFromObject(root);
+  let landing=null;
+  if(body.vy<=0){
+   for(const proxy of colliders){
+    if(body.parts.some(p=>p.proxy===proxy))continue;
+    const g=proxy.geometry?.parameters,p=proxy.position;if(!g)continue;
+    const top=p.y+g.height/2;
+    if(top>box.min.y+.08||top<moved.min.y-.12)continue;
+    if(moved.max.x>p.x-g.width/2+.025&&moved.min.x<p.x+g.width/2-.025&&moved.max.z>p.z-g.depth/2+.025&&moved.min.z<p.z+g.depth/2-.025&&(!landing||top>landing.top))landing={top};
+   }
+   if(landing){root.position.y+=landing.top-moved.min.y;body.vy=0;body.grounded=true}else body.grounded=false;
+  }
+  root.updateMatrixWorld(true);
+  for(const part of body.parts){part.mesh.updateWorldMatrix(true,false);const b=new THREE.Box3().setFromObject(part.mesh),size=b.getSize(new THREE.Vector3());part.proxy.position.copy(b.getCenter(new THREE.Vector3()));part.proxy.scale.set(1,1,1);part.proxy.geometry.dispose();part.proxy.geometry=new THREE.BoxGeometry(Math.max(.04,size.x),Math.max(.04,size.y),Math.max(.04,size.z))}
+ }
+}
 function canOccupy(x,z,feetY){const radius=.36,bodyHeight=1.78;for(const o of colliders){const p=o.position,g=o.geometry.parameters,hx=g.width/2,hz=g.depth/2,hy=g.height/2,top=p.y+hy,bottom=p.y-hy;if(top<=feetY+.08||bottom>=feetY+bodyHeight)continue;if(Math.abs(x-p.x)<hx+radius&&Math.abs(z-p.z)<hz+radius)return false;}return true}
 function findFloor(x,z,fromY,toY){let best=-Infinity;for(const o of colliders){const p=o.position,g=o.geometry.parameters,top=p.y+g.height/2;if(top>fromY+.12||top<toY-.12)continue;if(Math.abs(x-p.x)<g.width/2-.03&&Math.abs(z-p.z)<g.depth/2-.03&&top>best)best=top;}return best===-Infinity?0:best}
 const cameraRaycaster=new THREE.Raycaster();let cameraCheckAt=0,cachedCameraDistance=10;function tick(now=performance.now()){
- requestAnimationFrame(tick);if(!renderer||!gameActive||document.hidden)return;const dt=Math.min((now-(lastTickTime||now))/1000,.04);lastTickTime=now;ragdollTimer=Math.max(0,ragdollTimer-dt);jumpCooldown=Math.max(0,jumpCooldown-dt);
+ requestAnimationFrame(tick);if(!renderer||!gameActive||document.hidden)return;const dt=Math.min((now-(lastTickTime||now))/1000,.04);lastTickTime=now;bwRuntimePhysicsStep(dt);ragdollTimer=Math.max(0,ragdollTimer-dt);jumpCooldown=Math.max(0,jumpCooldown-dt);
  movingPlatforms.forEach(obj=>{const m=obj.userData.mover,oldX=obj.position.x,oldZ=obj.position.z;m.phase+=dt*m.speed;obj.position.x=m.baseX+Math.sin(m.phase)*m.range;const dx=obj.position.x-oldX,dz=obj.position.z-oldZ,g=obj.geometry.parameters,top=obj.position.y+g.height/2;if(Math.abs(avatar.position.y-top)<.16&&Math.abs(avatar.position.x-oldX)<g.width/2+.25&&Math.abs(avatar.position.z-oldZ)<g.depth/2+.25){if(canOccupy(avatar.position.x+dx,avatar.position.z+dz,avatar.position.y)){avatar.position.x+=dx;avatar.position.z+=dz}}});
  const forward=moveState.forward||keys.w||keys.arrowup,back=moveState.back||keys.s||keys.arrowdown,left=moveState.left||keys.a||keys.arrowleft,right=moveState.right||keys.d||keys.arrowright;
  let ix=(right?1:0)-(left?1:0),iz=(back?1:0)-(forward?1:0);
