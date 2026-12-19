@@ -101,6 +101,79 @@ main{padding:34px 38px;max-width:1600px}
 .desktopHelp{background:#0b172be8;border:1px solid #55769e55}
 @media(max-width:850px){aside{width:76px}aside button{font-size:0}aside .navIcon{width:auto}main{padding:22px}}
 @media(max-width:560px){#gameTop{padding:8px;align-items:flex-start}#gameTop>.gamePill:last-child{max-width:74%;gap:4px}#gameTop .gamePill button{font-size:10px;padding:7px 8px}.actionButtons{gap:6px}.actionButtons button{min-width:58px!important;padding:9px 10px!important}header{height:60px;padding:0 12px;gap:9px}.brand{font-size:18px}.search{flex:1}.profile{padding:5px}.layout{min-height:calc(100dvh - 60px)}main{padding:15px 12px 88px}.welcome{padding:20px 17px;border-radius:18px;display:block}.welcome h1{font-size:27px}.welcome>button{margin-top:14px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:112px}.cover svg{width:58px;height:58px}.cardBody{padding:10px}.cardBody h3{font-size:13px}.meta{font-size:10px;min-height:42px}.play{font-size:11px;padding:8px 10px}.rating{font-size:10px}.settingsCard{padding:17px;border-radius:19px}.settingsHead h2{font-size:21px}.settingRow strong{font-size:13px}.settingRow select{max-width:135px}.dpad{grid-template-columns:50px 50px 50px;grid-template-rows:50px 50px}.actionButtons button{min-width:79px;min-height:48px;font-size:12px}footer{height:66px}}
+
+/* Roblox-inspired clean platform layout */
+:root{--bg:#f2f4f5;--panel:#fff;--panel2:#e5e7eb;--line:#d7dadd;--text:#191b1f;--muted:#60666d;--blue:#335fff;--cyan:#00a2ff}
+html,body{background:#f2f4f5!important;color:#191b1f!important;font-family:Arial,Helvetica,sans-serif}
+body{background:#f2f4f5!important;background-image:none!important}
+header{height:58px!important;padding:0 24px!important;gap:22px!important;background:#fff!important;border-bottom:1px solid #d9dcdf!important;backdrop-filter:none!important;box-shadow:0 1px 2px #00000008}
+.brand{font-size:22px!important;letter-spacing:-1.2px!important;color:#191b1f!important}
+.brand span{color:#335fff!important}
+.search{max-width:480px!important;height:38px!important;background:#f2f4f5!important;border:1px solid #c9cdd1!important;border-radius:8px!important;color:#191b1f!important;padding:9px 13px!important}
+.search::placeholder{color:#747b82}
+#settingsOpen{background:#f2f4f5!important;color:#272a2e!important;border:1px solid #d4d7da!important;border-radius:8px!important;padding:9px 12px!important}
+.profile{background:#f2f4f5!important;border:1px solid #d9dcdf!important;border-radius:9px!important;color:#202327!important}
+.avatarIcon{background:#dfe8ff!important;color:#2456c7!important;box-shadow:none!important}
+.layout{max-width:1680px!important;background:#f2f4f5!important}
+aside{width:220px!important;padding:20px 12px!important;background:#fff!important;border-right:1px solid #d9dcdf!important}
+aside button{color:#33383e!important;border-radius:8px!important;font-size:14px!important;font-weight:600!important;padding:12px 13px!important;margin:2px 0!important}
+aside button.active,aside button:hover{background:#e9eaec!important;color:#191b1f!important;box-shadow:none!important}
+aside .navIcon{width:29px!important;color:#555d66}
+main{padding:28px 34px!important;max-width:1440px!important}
+.welcome{background:#fff!important;border:1px solid #e0e2e5!important;border-radius:12px!important;box-shadow:none!important;padding:22px 24px!important}
+.welcome h1{color:#191b1f!important;font-size:30px!important;letter-spacing:-.7px!important}
+.welcome p{color:#60666d!important}
+.welcome .primary{background:#335fff!important;border-radius:8px!important}
+.sectionHead{margin:27px 0 14px!important}
+.sectionHead h2{font-size:21px!important;color:#191b1f!important}
+.games{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+.gameCard{background:#fff!important;border:1px solid #e0e2e5!important;border-radius:10px!important;box-shadow:none!important;overflow:hidden}
+.gameCard:hover{transform:translateY(-2px)!important;border-color:#b8bdc3!important;box-shadow:0 4px 14px #0000000d!important}
+.cover{height:auto!important;aspect-ratio:16/9!important;background-color:#d8dde3!important}
+.cover:after{background:linear-gradient(0deg,#00000022,transparent 70%)!important}
+.cardBody{padding:12px 13px 13px!important}
+.cardBody h3{font-size:16px!important;color:#191b1f!important;font-weight:700!important}
+.meta{color:#60666d!important;min-height:34px!important}
+.rating{color:#62686e!important}
+.play{background:#e5e7eb!important;color:#191b1f!important;border-radius:8px!important;box-shadow:none!important;padding:9px 16px!important}
+.play:hover{background:#d7dadd!important}
+.chips{gap:8px!important}
+.chips button{background:#fff!important;color:#33383e!important;border:1px solid #d5d8dc!important;border-radius:8px!important}
+.chips button.active{background:#191b1f!important;color:#fff!important;border-color:#191b1f!important}
+.studioBox{background:#fff!important;color:#191b1f!important;border:1px solid #e0e2e5!important;border-radius:12px!important}
+.studioBox p{color:#60666d!important}
+.field{background:#f7f8f9!important;color:#191b1f!important;border:1px solid #cdd1d5!important;border-radius:8px!important}
+footer{background:#fff!important;border-top:1px solid #d9dcdf!important;backdrop-filter:none!important}
+footer button{color:#62686e!important;font-weight:600!important}
+footer button.active{color:#335fff!important}
+footer button span{color:inherit}
+.empty{color:#60666d!important}
+@media(max-width:850px){aside{width:190px!important}aside button{font-size:13px!important}main{padding:20px!important}.games{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){
+ header{height:56px!important;padding:0 10px!important;gap:8px!important}
+ .brand{font-size:18px!important}
+ #settingsOpen{font-size:0!important;padding:9px!important;width:38px;height:38px;justify-content:center}
+ #settingsOpen svg{width:19px;height:19px}
+ .search{height:36px!important;font-size:12px!important;min-width:0}
+ .profile{border:0!important;background:transparent!important;padding:3px!important}
+ .layout{min-height:calc(100dvh - 56px)!important}
+ aside{display:none!important}
+ main{padding:15px 12px 86px!important}
+ .welcome{padding:18px 16px!important;border-radius:10px!important}
+ .welcome h1{font-size:24px!important}
+ .welcome p{font-size:13px!important}
+ .welcome>button{margin-top:12px}
+ .sectionHead{margin:22px 0 12px!important}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .cover{aspect-ratio:1.45!important}
+ .cardBody{padding:9px!important}
+ .cardBody h3{font-size:13px!important}
+ .meta{font-size:10px!important;min-height:38px!important}
+ .play{font-size:11px!important;padding:8px 11px!important}
+ footer{height:62px!important}
+ footer button{font-size:10px!important}
+}
+
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
