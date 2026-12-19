@@ -576,7 +576,7 @@ body.bwStudioFullscreen #studio.bwAiCollapsed>.bwAiPanel .bwAiPanelControls{disp
 /* Compact layout is the default outside fullscreen too */
 body.bwStudioCompact #studio>.studioRibbon,body.bwStudioCompact #studio>.builderLayout .builderTools,body.bwStudioCompact #studio>.studioDock,body.bwStudioCompact #studio>.bwAiPanel{display:none!important}body.bwStudioCompact #studio>.builderLayout{display:block!important}body.bwStudioCompact #studio>.builderLayout .builderStage{width:100%!important;min-height:300px!important}body.bwStudioCompact #studioQuickMenu{position:fixed}body.bwStudioCompact #studio.bwShowRibbon>.studioRibbon{display:flex!important;flex-wrap:wrap!important}body.bwStudioCompact #studio.bwShowTools>.builderLayout .builderTools{display:flex!important;position:fixed!important;z-index:1300!important;left:8px!important;top:58px!important;bottom:8px!important;width:min(250px,78vw)!important;overflow:auto!important;box-shadow:0 12px 35px #0009}body.bwStudioCompact #studio.bwShowExplorer>.studioDock{display:grid!important;position:fixed!important;z-index:1300!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:45vh!important;overflow:auto!important;grid-template-columns:1fr 1fr!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowExplorer>.studioDock>section{display:block!important}body.bwStudioCompact #studio.bwShowScript>.studioDock{display:grid!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:55vh!important;overflow:auto!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowScript>.studioDock>section{display:none!important}body.bwStudioCompact #studio.bwShowScript>.studioDock>section:nth-child(3){display:block!important}body.bwStudioCompact #studio.bwShowAi>.bwAiPanel{display:flex!important;position:fixed!important;z-index:1302!important;top:58px!important;right:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;overflow:auto!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel,body.bwStudioCompact #studio.bwShowGui .studioGuiSection,body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:58vh!important;overflow:auto!important;background:#101d30!important;padding:12px!important;border:1px solid #486486!important;border-radius:12px!important;box-shadow:0 15px 40px #000b!important}body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important}body.bwStudioCompact #studio.bwShowGui .studioGuiSection{display:block!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel{display:block!important}body.bwStudioCompact.bwWorldTesting #studio>.builderLayout .builderStage{min-height:0!important;height:calc(100dvh - 105px)!important}
 
-/* v0.22.0 — repair compact Studio stacking and touch targets */
+/* v0.23.0 — repair compact Studio stacking and touch targets */
 body.bwStudioCompact #studio.active{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:42px minmax(0,1fr)!important;gap:5px!important;padding:5px!important;isolation:isolate}
 body.bwStudioCompact #studio>.studioTopbar{grid-column:1!important;grid-row:1!important;position:relative!important;z-index:1401!important;margin:0!important;pointer-events:auto!important}
 body.bwStudioCompact #studio>.welcome{display:none!important}
@@ -684,7 +684,7 @@ body.bwWorldTesting .bwTestPad button{pointer-events:auto!important;touch-action
 @media(max-width:760px){.bwChatMessages{max-height:42vh!important;height:190px!important}body.bwStudioFullscreen #studio.bwAiOpen>.bwAiPanel{top:62px!important;bottom:72px!important;left:8px!important;right:8px!important;width:auto!important;max-width:none!important}.bwTestPad{grid-template-columns:repeat(3,38px)!important;grid-template-rows:repeat(2,38px)!important}}
 
 
-/* v0.22.0 — standalone game play view: hide the editor while playing */
+/* v0.23.0 — play the current editable world with the configured avatar */
 body.bwWorldTesting{overflow:hidden!important;background:#080e18!important}
 body.bwWorldTesting header,body.bwWorldTesting aside,body.bwWorldTesting footer{display:none!important}
 body.bwWorldTesting .layout,body.bwWorldTesting main{display:block!important;width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important}
@@ -707,6 +707,19 @@ body.bwWorldTesting #studio .bwTestPad{display:grid!important;grid-template-colu
 body.bwWorldTesting #studio .bwTestPad button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:1px solid #ffffff30!important;border-radius:13px!important;background:#263c59ee!important;color:#fff!important;font-size:19px!important;touch-action:none!important}
 @media(min-width:761px){body.bwWorldTesting #studio .bwTestPad{display:none!important}}
 @media(max-width:600px){body.bwWorldTesting #studio>.studioTopbar{height:44px!important;min-height:44px!important;padding:0 9px!important}body.bwWorldTesting #studio .studioBrand b{font-size:13px!important}body.bwWorldTesting #studio .studioBrandMark{width:26px!important;height:26px!important}body.bwWorldTesting #studio .bwTestHud{left:9px!important;bottom:max(9px,env(safe-area-inset-bottom))!important;padding:8px!important}body.bwWorldTesting #studio .bwTestPad{grid-template-columns:repeat(3,40px)!important;grid-template-rows:repeat(2,40px)!important}body.bwWorldTesting #studio .bwTestPad button{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}}
+/* v0.23.0 — true in-place play mode: keep the project scene, hide authoring panels */
+body.bwWorldTesting #studio .studioRibbon,
+body.bwWorldTesting #studio .builderTools,
+body.bwWorldTesting #studio .studioDock,
+body.bwWorldTesting #studio .builderTip,
+body.bwWorldTesting #studio .bwAiPanel,
+body.bwWorldTesting #studio .studioQuickMenu{display:none!important}
+body.bwWorldTesting #studio.active{display:flex!important;flex-direction:column!important;grid-template:none!important;gap:0!important;padding:0!important}
+body.bwWorldTesting #studio>.studioTopbar{flex:0 0 52px!important;grid-row:auto!important;grid-column:auto!important}
+body.bwWorldTesting #studio .builderStage{display:block!important;position:relative!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;height:auto!important;grid-row:auto!important;grid-column:auto!important}
+body.bwWorldTesting #studio #builderCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
+body.bwWorldTesting #studio .bwTestHud{position:fixed!important;z-index:20000!important}
+@media(max-width:760px){body.bwWorldTesting #studio>.studioTopbar{height:46px!important;min-height:46px!important}body.bwWorldTesting #studio .builderStage{min-height:calc(100dvh - 46px)!important}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -881,33 +894,54 @@ let builderScene=null,builderCamera=null,builderRenderer=null,builderRaycaster=n
 const builderHost=document.querySelector('#builderCanvas');
 let builderTestMode=false,bwTestPlayer=null,bwTestVelocity=0,bwTestLast=0,bwTestGrounded=true;const bwTestKeys={};
 function bwTestMakePlayer(){
- const root=new THREE.Group(),mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
- const shirt=mat('#2878df'),pants=mat('#263b59'),skin=mat('#e9b995'),hair=mat('#17263b'),shoe=mat('#111827'),accent=mat('#50dfcf',.35,.12);
- const part=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;root.add(o);return o};
- part(new THREE.CapsuleGeometry(.34,.52,5,12),shirt,0,1.15,0);part(new THREE.SphereGeometry(.285,24,18),skin,0,1.88,0);part(new THREE.SphereGeometry(.30,24,18),hair,0,2.08,.015);part(new THREE.BoxGeometry(.42,.09,.34),accent,0,1.54,-.04);
- for(const x of [-.115,.115])part(new THREE.SphereGeometry(.035,10,8),hair,x,1.9,-.255);
- const arms=[],legs=[];for(const x of [-.43,.43]){const a=part(new THREE.CapsuleGeometry(.105,.46,4,8),shirt,x,1.12,0);a.rotation.z=x<0?-.12:.12;arms.push(a)}
- for(const x of [-.17,.17]){legs.push(part(new THREE.CapsuleGeometry(.13,.45,4,8),pants,x,.43,0));part(new THREE.BoxGeometry(.25,.13,.38),shoe,x,.10,-.055)}
- root.userData={arms,legs};return root;
+ const look=typeof avatarLook==='object'&&avatarLook?avatarLook:{};
+ const root=new THREE.Group(),mat=(c,r=.72)=>new THREE.MeshStandardMaterial({color:c||'#888888',roughness:r});
+ const shirt=mat(look.shirt||'#328bd2'),pants=mat(look.pants||'#263d60'),skin=mat(look.skin||'#efc49f'),hair=mat(look.hairColor||'#49352e'),shoe=mat(look.shoeColor||'#17253b'),dark=mat('#202938'),white=mat('#ffffff');
+ const bodyScale=look.body==='slim'?.82:look.body==='large'?1.18:1;
+ const part=(g,m,x,y,z,scale)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(scale)o.scale.set(...scale);o.castShadow=true;o.receiveShadow=true;root.add(o);return o};
+ part(new THREE.BoxGeometry(.72*bodyScale,.78,.38),shirt,0,1.22,0);
+ part(new THREE.BoxGeometry(.52,.52,.52),skin,0,1.92,0);
+ const arms=[],legs=[];
+ for(const x of [-.48,.48])arms.push(part(new THREE.BoxGeometry(.24,.72,.30),shirt,x,1.22,0));
+ for(const x of [-.19,.19]){legs.push(part(new THREE.BoxGeometry(.29,.72,.34),pants,x,.49,0));part(new THREE.BoxGeometry(.30,.18,.44),shoe,x,.10,-.035)}
+ const eyes=look.face==='sleepy'?'sleepy':look.face||'classic';
+ for(const x of [-.12,.12]){const eye=part(new THREE.SphereGeometry(.035,10,8),eyes==='cool'?dark:white,x,1.98,-.267,[1,eyes==='sleepy'?.35:1,1]);if(eyes==='cool')part(new THREE.BoxGeometry(.15,.075,.025),dark,x,1.98,-.29)}
+ if(eyes==='happy'||eyes==='classic')part(new THREE.BoxGeometry(.13,.025,.02),dark,0,1.82,-.27);
+ const hs=look.hair||'short';
+ if(hs!=='none'){
+  part(new THREE.BoxGeometry(.55,.16,.55),hair,0,2.22,.015);
+  if(hs==='spiky')for(const x of [-.18,0,.18])part(new THREE.ConeGeometry(.12,.28,5),hair,x,2.39,0);
+  if(hs==='long'||hs==='curly'){for(const x of [-.27,.27])part(new THREE.BoxGeometry(.13,.45,.34),hair,x,2.02,.02);if(hs==='curly')for(const x of [-.2,0,.2])part(new THREE.SphereGeometry(.13,10,8),hair,x,2.30,0)}
+ }
+ const accessory=look.accessory||'none';
+ if(accessory==='cap'){part(new THREE.CylinderGeometry(.30,.30,.16,20),dark,0,2.30,0);part(new THREE.BoxGeometry(.38,.045,.22),dark,0,2.24,-.20)}
+ if(accessory==='crown'){part(new THREE.CylinderGeometry(.25,.28,.14,8),mat('#f3c84b'),0,2.31,0);for(let x=-1;x<=1;x++)part(new THREE.ConeGeometry(.07,.18,5),mat('#f3c84b'),x*.16,2.46,0)}
+ if(accessory==='headphones'){for(const x of [-.32,.32])part(new THREE.BoxGeometry(.12,.28,.16),dark,x,2.02,0);part(new THREE.TorusGeometry(.30,.045,8,24,Math.PI),dark,0,2.07,0)}
+ root.userData={arms,legs,height:2.55};return root;
 }
 function bwTestGetFloor(x,z,oldY,newY){
  let floor=0;
- for(const o of builderObjects){const t=o.userData?.type;if(!['platform','block','spawn','wall','cylinder'].includes(t))continue;
-  const hx=(t==='platform'||t==='wall'?1.5:t==='cylinder'?.55:.5)*Math.abs(o.scale.x),hz=(t==='platform'?1.5:t==='wall'?.175:t==='cylinder'?.55:.5)*Math.abs(o.scale.z);
-  const h=t==='platform'?.175:t==='spawn'?.18:t==='wall'?1:t==='cylinder'?.5:.5,top=o.position.y+h*o.scale.y;
-  if(Math.abs(x-o.position.x)<=hx+.28&&Math.abs(z-o.position.z)<=hz+.28&&oldY>=top-.18&&newY<=top+.16)floor=Math.max(floor,top);
+ for(const o of builderObjects){
+  const t=o.userData?.type;if(!['platform','block','spawn','wall','cylinder','sphere','terrain'].includes(t))continue;
+  if(t==='terrain'){const mesh=o.children?.[0],pos=mesh?.geometry?.attributes?.position;if(pos){const size=o.userData.terrainSize||20,seg=o.userData.terrainSegments||20,ix=Math.max(0,Math.min(seg,Math.round((x-o.position.x+size/2)/size*seg))),iz=Math.max(0,Math.min(seg,Math.round((z-o.position.z+size/2)/size*seg))),height=pos.getY(iz*(seg+1)+ix)+o.position.y;if(oldY>=height-.22&&newY<=height+.18)floor=Math.max(floor,height)}continue}
+  const box=new THREE.Box3().setFromObject(o);if(x<box.min.x-.26||x>box.max.x+.26||z<box.min.z-.26||z>box.max.z+.26)continue;
+  const top=box.max.y;if(oldY>=top-.24&&newY<=top+.18)floor=Math.max(floor,top);
  }return floor;
+}
+function bwTestCanMove(x,z){
+ const r=.30,feet=bwTestPlayer?.position.y||0,head=feet+1.85;
+ for(const o of builderObjects){const t=o.userData?.type;if(!['block','wall','cylinder','sphere'].includes(t))continue;const b=new THREE.Box3().setFromObject(o);if(head<=b.min.y||feet>=b.max.y-.08)continue;if(x+r>b.min.x&&x-r<b.max.x&&z+r>b.min.z&&z-r<b.max.z)return false}
+ return Math.abs(x)<9.7&&Math.abs(z)<9.7;
 }
 function bwTestTick(){
  if(!builderTestMode||!bwTestPlayer||!builderCamera)return;
  const now=performance.now(),dt=Math.min(.035,Math.max(.001,(now-(bwTestLast||now))/1000));bwTestLast=now;
  const f=(bwTestKeys.KeyW||bwTestKeys.ArrowUp?1:0)-(bwTestKeys.KeyS||bwTestKeys.ArrowDown?1:0),side=(bwTestKeys.KeyD||bwTestKeys.ArrowRight?1:0)-(bwTestKeys.KeyA||bwTestKeys.ArrowLeft?1:0),len=Math.hypot(f,side)||1;
- if(f||side){bwTestPlayer.position.x+=side/len*5.5*dt;bwTestPlayer.position.z-=f/len*5.5*dt;bwTestPlayer.rotation.y=Math.atan2(side,f)}
- bwTestPlayer.position.x=Math.max(-9.6,Math.min(9.6,bwTestPlayer.position.x));bwTestPlayer.position.z=Math.max(-9.6,Math.min(9.6,bwTestPlayer.position.z));
+ if(f||side){const nx=bwTestPlayer.position.x+side/len*5.5*dt,nz=bwTestPlayer.position.z-f/len*5.5*dt;if(bwTestCanMove(nx,bwTestPlayer.position.z))bwTestPlayer.position.x=nx;if(bwTestCanMove(bwTestPlayer.position.x,nz))bwTestPlayer.position.z=nz;bwTestPlayer.rotation.y=Math.atan2(side,f)}
  const oldY=bwTestPlayer.position.y;bwTestVelocity-=20*dt;const nextY=oldY+bwTestVelocity*dt,floor=bwTestGetFloor(bwTestPlayer.position.x,bwTestPlayer.position.z,oldY,nextY);
  if(nextY<=floor){bwTestPlayer.position.y=floor;bwTestVelocity=0;bwTestGrounded=true}else{bwTestPlayer.position.y=nextY;bwTestGrounded=false}
- const stride=Math.sin(now*.012)*Math.min(1,Math.hypot(f,side));bwTestPlayer.userData.legs.forEach((o,i)=>o.rotation.x=stride*(i?1:-1));bwTestPlayer.userData.arms.forEach((o,i)=>o.rotation.x=-stride*(i?1:-1));
- builderCamera.position.set(bwTestPlayer.position.x+.5,bwTestPlayer.position.y+5.2,bwTestPlayer.position.z+8);builderCamera.lookAt(bwTestPlayer.position.x,bwTestPlayer.position.y+1,bwTestPlayer.position.z);
+ const moving=!!(f||side),stride=Math.sin(now*.012)*Math.min(1,Math.hypot(f,side));bwTestPlayer.userData.legs.forEach((o,i)=>o.rotation.x=moving?stride*(i?1:-1):0);bwTestPlayer.userData.arms.forEach((o,i)=>o.rotation.x=moving?-stride*(i?1:-1):0);
+ const target=new THREE.Vector3(bwTestPlayer.position.x,bwTestPlayer.position.y+1.05,bwTestPlayer.position.z),offset=new THREE.Vector3(.5,4.2,7.2);builderCamera.position.copy(target).add(offset);builderCamera.lookAt(target);
 }
 function bwTestSetHud(active){
  const hud=document.querySelector('#bwTestHud'),button=document.querySelector('#studioPlay');if(hud){hud.hidden=!active;hud.style.display=active?'grid':'none'}
@@ -923,14 +957,16 @@ function bwToggleTest(force){
   if(!builderRenderer||!builderScene||!builderCamera)builderInit();
   if(!builderRenderer||!builderScene||!builderCamera)throw new Error('Не удалось создать 3D-сцену. Проверь подключение к интернету.');
   const spawn=builderObjects.find(o=>o.userData?.type==='spawn');bwTestPlayer=bwTestMakePlayer();
-  bwTestPlayer.position.set(spawn?.position.x||0,Math.max(0,spawn?.position.y||0),spawn?.position.z||0);builderScene.add(bwTestPlayer);
+  const spawnBox=spawn?new THREE.Box3().setFromObject(spawn):null;
+  bwTestPlayer.position.set(spawn?.position.x||0,spawnBox?spawnBox.max.y:0,spawn?.position.z||0);builderScene.add(bwTestPlayer);
+  const grid=builderScene.children.find(o=>o.isGridHelper);window.bwPlayGridWasVisible=grid?grid.visible:true;if(grid)grid.visible=false;
   bwTestVelocity=0;bwTestGrounded=true;bwTestLast=performance.now();builderTestMode=true;bwTestSetHud(true);
   builderCamera.position.set(bwTestPlayer.position.x+.5,bwTestPlayer.position.y+5.2,bwTestPlayer.position.z+8);builderCamera.lookAt(bwTestPlayer.position.x,bwTestPlayer.position.y+1,bwTestPlayer.position.z);
   builderResize();builderRenderLoop();const hint=document.querySelector('#bwTestHud span');if(hint)hint.textContent='WASD / стрелки · Пробел — прыжок';
   if(typeof bwAiSay==='function')bwAiSay('▶ Игра запущена. Управление: WASD или стрелки, пробел — прыжок.');requestAnimationFrame(()=>builderResize());return true;
  }
  builderTestMode=false;if(bwTestPlayer&&builderScene){builderScene.remove(bwTestPlayer);bwTestPlayer.traverse(o=>{o.geometry?.dispose?.();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose?.());else o.material?.dispose?.()})}
- bwTestPlayer=null;bwTestVelocity=0;bwTestGrounded=true;bwTestLast=0;Object.keys(bwTestKeys).forEach(k=>bwTestKeys[k]=false);bwTestSetHud(false);
+ bwTestPlayer=null;bwTestVelocity=0;bwTestGrounded=true;bwTestLast=0;Object.keys(bwTestKeys).forEach(k=>bwTestKeys[k]=false);const grid=builderScene?.children.find(o=>o.isGridHelper);if(grid)grid.visible=window.bwPlayGridWasVisible!==false;bwTestSetHud(false);
  if(builderCamera){builderCameraUpdate();builderResize()}if(typeof bwAiSay==='function')bwAiSay('Ты вернулся в редактор BlockWorld Studio.');requestAnimationFrame(()=>builderResize());return false;
 }
 window.bwStartPlayTest=()=>{
@@ -1027,7 +1063,7 @@ function builderResize(){if(!builderRenderer||!builderHost)return;const w=Math.m
 function builderCameraUpdate(){const radius=19;builderCamera.position.set(Math.sin(builderYaw)*radius*Math.cos(builderPitch),Math.sin(builderPitch)*radius,Math.cos(builderYaw)*radius*Math.cos(builderPitch));builderCamera.lookAt(0,0,0)}
 function builderRenderLoop(){if(!builderRenderer||!builderScene||builderLoopRunning)return;builderLoopRunning=true;const frame=()=>{if(!document.querySelector('#studio')?.classList.contains('active')){builderLoopRunning=false;return}requestAnimationFrame(frame);if(builderTestMode)bwTestTick();else builderCameraUpdate();if(builderRenderer&&builderScene&&builderCamera)builderRenderer.render(builderScene,builderCamera)};requestAnimationFrame(frame)}
 let bwGridSnap=1;function bwSnap(value){return bwGridSnap>0?Math.round(value/bwGridSnap)*bwGridSnap:value}
-function builderPointerDown(e){const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hitObj=builderRaycaster.intersectObjects(builderObjects,true)[0];let idx=-1;if(hitObj){let root=hitObj.object;while(root.parent&&root.parent!==builderScene)root=root.parent;idx=builderObjects.indexOf(root)}const tool=window.bwStudioTool||'select';if(idx>=0)studioSelect(idx);const terrainMode=idx>=0&&builderObjects[idx].userData.type==='terrain'&&!!window.bwTerrainTool;builderDrag={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId,mode:terrainMode?'terrain':idx>=0?tool:'camera',index:idx};builderHost.setPointerCapture?.(e.pointerId)}
+function builderPointerDown(e){if(builderTestMode)return;const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hitObj=builderRaycaster.intersectObjects(builderObjects,true)[0];let idx=-1;if(hitObj){let root=hitObj.object;while(root.parent&&root.parent!==builderScene)root=root.parent;idx=builderObjects.indexOf(root)}const tool=window.bwStudioTool||'select';if(idx>=0)studioSelect(idx);const terrainMode=idx>=0&&builderObjects[idx].userData.type==='terrain'&&!!window.bwTerrainTool;builderDrag={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId,mode:terrainMode?'terrain':idx>=0?tool:'camera',index:idx};builderHost.setPointerCapture?.(e.pointerId)}
 function builderPointerMove(e){if(!builderDrag||builderDrag.id!==e.pointerId)return;const dx=e.clientX-builderDrag.x,dy=e.clientY-builderDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)builderDrag.moved=true;const drag=builderDrag,o=builderObjects[drag.index];if(drag.mode==='terrain'&&drag.moved&&o){const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(o.children[0])[0];if(hit)bwTerrainSculpt(o,hit.point);builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='move'&&drag.moved&&o){const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(builderGround)[0];if(hit){o.position.x=Math.max(-9,Math.min(9,bwSnap(hit.point.x)));o.position.z=Math.max(-9,Math.min(9,bwSnap(hit.point.z)));o.userData.x=o.position.x;o.userData.z=o.position.z}builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='rotate'&&drag.moved&&o){o.rotation.y+=dx*.015;builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='scale'&&drag.moved&&o){const factor=Math.max(.1,Math.min(4,1+dx*.012));o.scale.multiplyScalar(factor);o.scale.set(Math.max(.1,Math.min(20,o.scale.x)),Math.max(.1,Math.min(20,o.scale.y)),Math.max(.1,Math.min(20,o.scale.z)));builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='camera'&&drag.moved){builderYaw-=dx*.009;builderPitch=Math.max(.2,Math.min(1.25,builderPitch+dy*.007));builderDrag.x=e.clientX;builderDrag.y=e.clientY}}
 function builderPointerUp(e){if(!builderDrag||builderDrag.id!==e.pointerId)return;const drag=builderDrag;builderDrag=null;if(['move','rotate','scale','terrain'].includes(drag.mode)){if(drag.moved){builderSaveDraft();studioSelect(drag.index);if(drag.mode==='terrain'){toast('Рельеф изменён');return}toast(({move:'Объект перемещён',rotate:'Объект повёрнут',scale:'Размер объекта изменён'})[drag.mode])}return}if(drag.moved)return;const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(builderGround)[0];if(hit&&(!window.bwStudioTool||window.bwStudioTool==='select')){const x=Math.round(hit.point.x),z=Math.round(hit.point.z);builderAdd(builderType,x,z,document.querySelector('#builderColor').value);studioSelect(builderObjects.length-1)}}
 function builderAdd(type,x,z,color){if(type==='terrain'){builderAddTerrain(x,z,color);return}let group=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color,roughness:.78});const part=(geo,y)=>{const m=new THREE.Mesh(geo,mat);m.position.y=y;m.castShadow=true;m.receiveShadow=true;group.add(m)};if(type==='block')part(new THREE.BoxGeometry(1,1,1),.5);if(type==='platform')part(new THREE.BoxGeometry(3,.35,3),.175);if(type==='sphere')part(new THREE.SphereGeometry(.65,32,24),.65);if(type==='cylinder')part(new THREE.CylinderGeometry(.55,.55,1,32),.5);if(type==='wall')part(new THREE.BoxGeometry(3,2,.35),1);if(type==='spawn'){part(new THREE.CylinderGeometry(.8,.8,.18,40),.09);const ring=new THREE.Mesh(new THREE.TorusGeometry(.58,.07,12,40),new THREE.MeshStandardMaterial({color:'#8bf0d0',emissive:'#247c65'}));ring.rotation.x=Math.PI/2;ring.position.y=.2;group.add(ring)}if(type==='tree'){part(new THREE.CylinderGeometry(.16,.22,1.25,16),.625);const crown=new THREE.Mesh(new THREE.ConeGeometry(.85,1.8,16),new THREE.MeshStandardMaterial({color:'#348b59',roughness:.9}));crown.position.y=2;crown.castShadow=true;group.add(crown)}if(type==='lamp'){part(new THREE.CylinderGeometry(.08,.1,2,8),1);const bulb=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),new THREE.MeshStandardMaterial({color:'#ffe69b',emissive:'#ffb72b',emissiveIntensity:1.2}));bulb.position.y=2.15;group.add(bulb);const light=new THREE.PointLight(color,1.1,7);light.position.y=2.2;group.add(light)}group.position.set(x,0,z);group.userData={type,x,z,color,script:'',name:type==='spawn'?'SpawnLocation':type[0].toUpperCase()+type.slice(1)};builderScene.add(group);builderObjects.push(group);builderUpdateCount();if(!builderBatchLoad)builderSaveDraft();studioRenderExplorer();studioSelect(builderObjects.length-1)}
