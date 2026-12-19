@@ -576,7 +576,7 @@ body.bwStudioFullscreen #studio.bwAiCollapsed>.bwAiPanel .bwAiPanelControls{disp
 /* Compact layout is the default outside fullscreen too */
 body.bwStudioCompact #studio>.studioRibbon,body.bwStudioCompact #studio>.builderLayout .builderTools,body.bwStudioCompact #studio>.studioDock,body.bwStudioCompact #studio>.bwAiPanel{display:none!important}body.bwStudioCompact #studio>.builderLayout{display:block!important}body.bwStudioCompact #studio>.builderLayout .builderStage{width:100%!important;min-height:300px!important}body.bwStudioCompact #studioQuickMenu{position:fixed}body.bwStudioCompact #studio.bwShowRibbon>.studioRibbon{display:flex!important;flex-wrap:wrap!important}body.bwStudioCompact #studio.bwShowTools>.builderLayout .builderTools{display:flex!important;position:fixed!important;z-index:1300!important;left:8px!important;top:58px!important;bottom:8px!important;width:min(250px,78vw)!important;overflow:auto!important;box-shadow:0 12px 35px #0009}body.bwStudioCompact #studio.bwShowExplorer>.studioDock{display:grid!important;position:fixed!important;z-index:1300!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:45vh!important;overflow:auto!important;grid-template-columns:1fr 1fr!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowExplorer>.studioDock>section{display:block!important}body.bwStudioCompact #studio.bwShowScript>.studioDock{display:grid!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:55vh!important;overflow:auto!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowScript>.studioDock>section{display:none!important}body.bwStudioCompact #studio.bwShowScript>.studioDock>section:nth-child(3){display:block!important}body.bwStudioCompact #studio.bwShowAi>.bwAiPanel{display:flex!important;position:fixed!important;z-index:1302!important;top:58px!important;right:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;overflow:auto!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel,body.bwStudioCompact #studio.bwShowGui .studioGuiSection,body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:58vh!important;overflow:auto!important;background:#101d30!important;padding:12px!important;border:1px solid #486486!important;border-radius:12px!important;box-shadow:0 15px 40px #000b!important}body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important}body.bwStudioCompact #studio.bwShowGui .studioGuiSection{display:block!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel{display:block!important}body.bwStudioCompact.bwWorldTesting #studio>.builderLayout .builderStage{min-height:0!important;height:calc(100dvh - 105px)!important}
 
-/* v0.20.0 — repair compact Studio stacking and touch targets */
+/* v0.21.0 — repair compact Studio stacking and touch targets */
 body.bwStudioCompact #studio.active{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:42px minmax(0,1fr)!important;gap:5px!important;padding:5px!important;isolation:isolate}
 body.bwStudioCompact #studio>.studioTopbar{grid-column:1!important;grid-row:1!important;position:relative!important;z-index:1401!important;margin:0!important;pointer-events:auto!important}
 body.bwStudioCompact #studio>.welcome{display:none!important}
@@ -589,7 +589,7 @@ body.bwStudioCompact #studio.bwShowRibbon>.studioRibbon{grid-column:1!important;
 body.bwStudioCompact #studio.bwShowRibbon>.builderLayout{grid-row:3!important}
 
 
-/* v0.20.0 — repair AI panel controls and fullscreen viewport */
+/* v0.21.0 — repair AI panel controls and fullscreen viewport */
 body.bwStudioCompact #studio.bwShowAi>.bwAiPanel,
 body.bwStudioFullscreen #studio.bwShowAi>.bwAiPanel{
  display:flex!important;position:fixed!important;z-index:1600!important;
@@ -634,7 +634,7 @@ body.bwStudioFullscreen #studio.bwShowRibbon>.builderLayout{grid-row:3!important
  }
 }
 
-/* v0.20.0 — real fullscreen canvas, compact floating tool panels, clean playtest */
+/* v0.21.0 — real fullscreen canvas, compact floating tool panels, clean playtest */
 body.bwStudioFullscreen{overflow:hidden!important}
 body.bwStudioFullscreen #studio.active{position:fixed!important;inset:0!important;z-index:10000!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:44px minmax(0,1fr)!important;gap:0!important;padding:5px!important;margin:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;background:#0b1422!important}
 body.bwStudioFullscreen #studio>.studioTopbar{grid-column:1!important;grid-row:1!important;height:40px!important;min-height:40px!important;margin:0 0 4px!important;padding:0 8px!important;z-index:20!important}
@@ -664,7 +664,7 @@ body.bwWorldTesting #studioPlay{background:#a83c4d!important}
 @media(max-width:600px){body.bwStudioFullscreen #studio .studioBrandMark{width:25px!important;height:25px!important}body.bwStudioFullscreen #studio .studioTopActions{gap:3px!important}body.bwStudioFullscreen #studio .studioTopBtn,body.bwStudioFullscreen #studio .studioPlayBtn{padding:5px 7px!important;font-size:10px!important}body.bwStudioFullscreen #studio .bwTransform{padding:5px 7px!important;font-size:9px!important}.bwTestPad{grid-template-columns:repeat(3,38px)!important;grid-template-rows:repeat(2,38px)!important}}
 
 
-/* v0.20.0 — touch-friendly AI scrolling and reliable play-test layout */
+/* v0.21.0 — touch-friendly AI scrolling and reliable play-test layout */
 .bwAiPanel{display:flex;flex-direction:column;min-height:0}
 .bwChat{display:flex;flex-direction:column;min-height:220px;min-width:0;overflow:hidden}
 .bwChatMessages{flex:1 1 auto;min-height:130px;max-height:48vh;height:220px;overflow-x:hidden;overflow-y:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior-y:contain;scrollbar-gutter:stable}
@@ -704,7 +704,7 @@ body.bwWorldTesting .bwTestPad button{pointer-events:auto!important;touch-action
 <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 8V3m0 0h5M4 3l4 4a8 8 0 1 1-2 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="app">
-<header><div class="brand">BLOCK<span>WORLD</span></div><button type="button" id="bwVersionBadge" class="bwVersionBadge" title="Что нового в этой версии">v0.20.0</button><input id="search" class="search" placeholder="Поиск игр и миров"><button id="searchToggle" class="headerIcon" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button id="notificationsButton" class="headerIcon notificationIcon" type="button" aria-label="Уведомления" title="Уведомления"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
+<header><div class="brand">BLOCK<span>WORLD</span></div><button type="button" id="bwVersionBadge" class="bwVersionBadge" title="Что нового в этой версии">v0.21.0</button><input id="search" class="search" placeholder="Поиск игр и миров"><button id="searchToggle" class="headerIcon" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button id="notificationsButton" class="headerIcon notificationIcon" type="button" aria-label="Уведомления" title="Уведомления"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
 <div class="layout"><aside><button class="active" data-page="home"><span class="navIcon"><svg><use href="#i-home"/></svg></span>Главная</button><button data-page="discover"><span class="navIcon"><svg><use href="#i-game"/></svg></span>Игры</button><button data-page="studio"><span class="navIcon"><svg><use href="#i-tools"/></svg></span>Мастерская</button><button data-page="avatar"><span class="navIcon"><svg><use href="#i-user"/></svg></span>Аватар</button></aside>
 <main>
 <section class="panel active" id="home">
@@ -717,7 +717,7 @@ body.bwWorldTesting .bwTestPad button{pointer-events:auto!important;touch-action
 </section>
 <section class="panel" id="discover"><div class="welcome"><div><h1>Каталог игр</h1><p>Открывай новые миры и исследуй их.</p></div></div><div class="chips" id="filters"><button class="active" data-filter="Все">Все</button><button data-filter="Приключения">Приключения</button><button data-filter="Обби">Обби</button><button data-filter="Ролевые">Ролевые</button><button data-filter="Хоррор">Хоррор</button><button data-filter="Гонки">Гонки</button></div><div class="games" id="allGames"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос.</div></section>
 <section class="panel" id="studio">
-<div class="studioTopbar" id="studioTopbar"><div class="studioBrand"><span class="studioBrandMark">B</span><b>BlockWorld Studio</b><small>v0.20.0</small></div><div class="studioTopActions"><button id="studioMenuToggle" class="studioTopBtn">☰ Меню</button><button id="studioPlay" class="studioPlayBtn">▶ Играть</button><button id="studioFullscreen" class="studioTopBtn">⛶</button><button id="studioExitFullscreen" class="studioTopBtn" style="display:none">↙</button></div></div>
+<div class="studioTopbar" id="studioTopbar"><div class="studioBrand"><span class="studioBrandMark">B</span><b>BlockWorld Studio</b><small>v0.21.0</small></div><div class="studioTopActions"><button id="studioMenuToggle" class="studioTopBtn">☰ Меню</button><button id="studioPlay" class="studioPlayBtn">▶ Играть</button><button id="studioFullscreen" class="studioTopBtn">⛶</button><button id="studioExitFullscreen" class="studioTopBtn" style="display:none">↙</button></div></div>
 <div id="studioQuickMenu" class="studioQuickMenu" hidden><div class="studioQuickMenuHead"><b>Инструменты</b><button id="studioMenuClose" aria-label="Закрыть меню">×</button></div><div class="studioQuickGrid"><button data-menu-action="ribbon">▦ Создание объектов</button><button data-menu-action="tools">🧰 Инструменты</button><button data-menu-action="explorer">☷ Explorer и свойства</button><button data-menu-action="script">⌘ Lua редактор</button><button data-menu-action="ai">✦ ИИ-помощник</button><button data-menu-action="terrain">⛰ Terrain Editor</button><button data-menu-action="gui">▣ GUI Editor</button><button data-menu-action="animation">▶ Animation Editor</button><button data-menu-action="fullscreen">⛶ Полный экран</button><button data-menu-action="close">Скрыть панели</button></div><p>Панели открываются по запросу. Игровое поле остаётся на экране.</p></div>
 <div class="studioRibbon" id="studioRibbon"><div class="studioRibbonGroup"><b>СЦЕНА</b><button data-build-type="block">▣ Блок</button><button data-build-type="platform">▤ Платформа</button><button data-build-type="cylinder">◉ Цилиндр</button><button data-build-type="wall">▥ Стена</button><button data-build-type="sphere">● Сфера</button><button data-build-type="spawn">⌖ Спавн</button></div><div class="studioRibbonGroup"><b>МОДЕЛЬ</b><button id="studioRibbonDuplicate">Дублировать</button><button id="studioRibbonDelete">Удалить</button><button id="studioCameraHome">Камера</button><button id="studioExportWorld">Экспорт JSON</button><button id="studioExportRoblox" class="primary" title="Скачать проект для Roblox Studio">⬇ Скачать для Roblox Studio</button></div><div class="studioRibbonGroup"><b>РЕЖИМ</b><span id="studioModeLabel">РЕДАКТИРОВАНИЕ</span></div></div>
 <div class="welcome"><div><h1>Мастерская миров</h1><p>Строй собственные 3D-карты прямо на телефоне или компьютере.</p></div><span class="builderTag">WORLD BUILDER</span></div>
@@ -856,80 +856,63 @@ window.showPage=id=>{const target=document.getElementById(id);if(!target||!targe
 let builderScene=null,builderCamera=null,builderRenderer=null,builderRaycaster=null,builderGround=null,builderObjects=[],builderType='block',builderYaw=.72,builderPitch=.68,builderDrag=null,builderLastTap=0,builderLoopRunning=false,builderBatchLoad=false;
 const builderHost=document.querySelector('#builderCanvas');
 let builderTestMode=false,bwTestPlayer=null,bwTestVelocity=0,bwTestLast=0,bwTestGrounded=true;const bwTestKeys={};
+function bwTestMakePlayer(){
+ const root=new THREE.Group(),mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const shirt=mat('#2878df'),pants=mat('#263b59'),skin=mat('#e9b995'),hair=mat('#17263b'),shoe=mat('#111827'),accent=mat('#50dfcf',.35,.12);
+ const part=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;root.add(o);return o};
+ part(new THREE.CapsuleGeometry(.34,.52,5,12),shirt,0,1.15,0);part(new THREE.SphereGeometry(.285,24,18),skin,0,1.88,0);part(new THREE.SphereGeometry(.30,24,18),hair,0,2.08,.015);part(new THREE.BoxGeometry(.42,.09,.34),accent,0,1.54,-.04);
+ for(const x of [-.115,.115])part(new THREE.SphereGeometry(.035,10,8),hair,x,1.9,-.255);
+ const arms=[],legs=[];for(const x of [-.43,.43]){const a=part(new THREE.CapsuleGeometry(.105,.46,4,8),shirt,x,1.12,0);a.rotation.z=x<0?-.12:.12;arms.push(a)}
+ for(const x of [-.17,.17]){legs.push(part(new THREE.CapsuleGeometry(.13,.45,4,8),pants,x,.43,0));part(new THREE.BoxGeometry(.25,.13,.38),shoe,x,.10,-.055)}
+ root.userData={arms,legs};return root;
+}
+function bwTestGetFloor(x,z,oldY,newY){
+ let floor=0;
+ for(const o of builderObjects){const t=o.userData?.type;if(!['platform','block','spawn','wall','cylinder'].includes(t))continue;
+  const hx=(t==='platform'||t==='wall'?1.5:t==='cylinder'?.55:.5)*Math.abs(o.scale.x),hz=(t==='platform'?1.5:t==='wall'?.175:t==='cylinder'?.55:.5)*Math.abs(o.scale.z);
+  const h=t==='platform'?.175:t==='spawn'?.18:t==='wall'?1:t==='cylinder'?.5:.5,top=o.position.y+h*o.scale.y;
+  if(Math.abs(x-o.position.x)<=hx+.28&&Math.abs(z-o.position.z)<=hz+.28&&oldY>=top-.18&&newY<=top+.16)floor=Math.max(floor,top);
+ }return floor;
+}
 function bwTestTick(){
- if(!bwTestPlayer)return;const now=performance.now(),dt=Math.min(.04,(now-(bwTestLast||now))/1000);bwTestLast=now;
- const forward=(bwTestKeys.KeyW||bwTestKeys.ArrowUp?1:0)-(bwTestKeys.KeyS||bwTestKeys.ArrowDown?1:0),side=(bwTestKeys.KeyD||bwTestKeys.ArrowRight?1:0)-(bwTestKeys.KeyA||bwTestKeys.ArrowLeft?1:0);
- const len=Math.hypot(forward,side)||1;bwTestPlayer.position.x+=side/len*5*dt;bwTestPlayer.position.z-=forward/len*5*dt;
- bwTestPlayer.position.x=Math.max(-9.5,Math.min(9.5,bwTestPlayer.position.x));bwTestPlayer.position.z=Math.max(-9.5,Math.min(9.5,bwTestPlayer.position.z));
- const oldY=bwTestPlayer.position.y;bwTestVelocity-=18*dt;bwTestPlayer.position.y+=bwTestVelocity*dt;let floor=0;
- for(const o of builderObjects){if(!['platform','block','spawn','wall','cylinder'].includes(o.userData.type))continue;const half=o.userData.type==='platform'||o.userData.type==='wall'?1.5:o.userData.type==='cylinder'?.55:.5,top=o.position.y+(o.userData.type==='platform'?.175:o.userData.type==='spawn'?.18:o.userData.type==='wall'?1:o.userData.type==='cylinder'?.5:.5)*o.scale.y;if(Math.abs(bwTestPlayer.position.x-o.position.x)<=half*o.scale.x+.28&&Math.abs(bwTestPlayer.position.z-o.position.z)<=half*o.scale.z+.28&&oldY>=top-.15&&bwTestPlayer.position.y<=top+.12)floor=Math.max(floor,top)}
- if(bwTestPlayer.position.y<=floor){bwTestPlayer.position.y=floor;bwTestVelocity=0;bwTestGrounded=true}else bwTestGrounded=false;
- bwTestPlayer.rotation.y=Math.atan2(side,forward||.001);const stride=Math.sin(now*.012)*Math.min(1,Math.hypot(forward,side));bwTestPlayer.userData.legs?.forEach((m,i)=>m.rotation.x=stride*(i?1:-1));bwTestPlayer.userData.arms?.forEach((m,i)=>m.rotation.x=-stride*(i?1:-1));
- builderCamera.position.set(bwTestPlayer.position.x+0.5,bwTestPlayer.position.y+5.5,bwTestPlayer.position.z+8);builderCamera.lookAt(bwTestPlayer.position.x,bwTestPlayer.position.y+1,bwTestPlayer.position.z);
+ if(!builderTestMode||!bwTestPlayer||!builderCamera)return;
+ const now=performance.now(),dt=Math.min(.035,Math.max(.001,(now-(bwTestLast||now))/1000));bwTestLast=now;
+ const f=(bwTestKeys.KeyW||bwTestKeys.ArrowUp?1:0)-(bwTestKeys.KeyS||bwTestKeys.ArrowDown?1:0),side=(bwTestKeys.KeyD||bwTestKeys.ArrowRight?1:0)-(bwTestKeys.KeyA||bwTestKeys.ArrowLeft?1:0),len=Math.hypot(f,side)||1;
+ if(f||side){bwTestPlayer.position.x+=side/len*5.5*dt;bwTestPlayer.position.z-=f/len*5.5*dt;bwTestPlayer.rotation.y=Math.atan2(side,f)}
+ bwTestPlayer.position.x=Math.max(-9.6,Math.min(9.6,bwTestPlayer.position.x));bwTestPlayer.position.z=Math.max(-9.6,Math.min(9.6,bwTestPlayer.position.z));
+ const oldY=bwTestPlayer.position.y;bwTestVelocity-=20*dt;const nextY=oldY+bwTestVelocity*dt,floor=bwTestGetFloor(bwTestPlayer.position.x,bwTestPlayer.position.z,oldY,nextY);
+ if(nextY<=floor){bwTestPlayer.position.y=floor;bwTestVelocity=0;bwTestGrounded=true}else{bwTestPlayer.position.y=nextY;bwTestGrounded=false}
+ const stride=Math.sin(now*.012)*Math.min(1,Math.hypot(f,side));bwTestPlayer.userData.legs.forEach((o,i)=>o.rotation.x=stride*(i?1:-1));bwTestPlayer.userData.arms.forEach((o,i)=>o.rotation.x=-stride*(i?1:-1));
+ builderCamera.position.set(bwTestPlayer.position.x+.5,bwTestPlayer.position.y+5.2,bwTestPlayer.position.z+8);builderCamera.lookAt(bwTestPlayer.position.x,bwTestPlayer.position.y+1,bwTestPlayer.position.z);
+}
+function bwTestSetHud(active){
+ const hud=document.querySelector('#bwTestHud'),button=document.querySelector('#studioPlay');if(hud){hud.hidden=!active;hud.style.display=active?'grid':'none'}
+ document.body.classList.toggle('bwWorldTesting',active);if(button){button.textContent=active?'■ Стоп тест':'▶ Играть';button.setAttribute('aria-pressed',String(active))}
+ const label=document.querySelector('#studioModeLabel');if(label)label.textContent=active?'ЗАПУЩЕН ТЕСТ':'РЕДАКТИРОВАНИЕ';
+ const tools=document.querySelector('.builderTools'),transform=document.querySelector('.bwTransformTools');if(tools)tools.style.opacity=active?'.35':'1';if(transform)transform.style.pointerEvents=active?'none':'';
 }
 function bwToggleTest(force){
- const start=typeof force==='boolean'?force:!builderTestMode;
- if(start===builderTestMode)return;
- const hud=document.querySelector('#bwTestHud'),btn=document.querySelector('#studioPlay'),tools=document.querySelector('.builderTools'),transform=document.querySelector('.bwTransformTools');
+ const start=typeof force==='boolean'?force:!builderTestMode;if(start===builderTestMode)return builderTestMode;
  if(start){
-  try{
-   if(!builderRenderer||!builderScene)builderInit();
-   if(!builderScene||!builderRenderer){toast('Не удалось создать 3D-сцену');return}
-   const spawn=builderObjects.find(o=>o.userData.type==='spawn');
-   bwTestPlayer=new THREE.Group();
-   const mat=(color,roughness=.68,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-   const shirt=mat('#2878df'),pants=mat('#263b59'),skin=mat('#e9b995'),dark=mat('#17263b'),shoe=mat('#17212f'),accent=mat('#50dfcf',.35,.15);
-   const addPart=(geo,material,x,y,z)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;bwTestPlayer.add(m);return m};
-   addPart(new THREE.CapsuleGeometry(.34,.48,5,10),shirt,0,1.18,0);
-   addPart(new THREE.SphereGeometry(.29,24,18),skin,0,1.88,0);
-   addPart(new THREE.SphereGeometry(.305,24,18),dark,0,2.08,0);
-   addPart(new THREE.BoxGeometry(.42,.09,.34),accent,0,1.58,-.02);
-   for(const x of [-.115,.115])addPart(new THREE.SphereGeometry(.035,10,8),dark,x,1.9,-.255);
-   const arms=[],legs=[];
-   for(const x of [-.43,.43]){const arm=addPart(new THREE.CapsuleGeometry(.105,.48,4,8),shirt,x,1.18,0);arm.rotation.z=x<0?-.12:.12;arms.push(arm)}
-   for(const x of [-.17,.17]){const leg=addPart(new THREE.CapsuleGeometry(.13,.48,4,8),pants,x,.48,0);legs.push(leg);addPart(new THREE.BoxGeometry(.25,.13,.38),shoe,x,.12,-.055)}
-   bwTestPlayer.userData={arms,legs};
-   bwTestPlayer.position.set(spawn?spawn.position.x:0,spawn?Math.max(.25,spawn.position.y+.2):0,spawn?spawn.position.z:0);
-   builderScene.add(bwTestPlayer);builderTestMode=true;bwTestVelocity=0;bwTestGrounded=true;bwTestLast=performance.now();
-   if(hud)hud.hidden=false;document.body.classList.add('bwWorldTesting');document.querySelector('#studio')?.classList.remove('bwAiOpen','bwToolsOpen','bwPanelsHidden');
-   if(btn)btn.textContent='■ Стоп тест';const mode=document.querySelector('#studioModeLabel');if(mode)mode.textContent='ЗАПУЩЕН ТЕСТ';
-   if(tools)tools.style.opacity='.45';if(transform)transform.style.pointerEvents='none';
-   builderCamera.position.set(bwTestPlayer.position.x+.5,bwTestPlayer.position.y+5.5,bwTestPlayer.position.z+8);builderCamera.lookAt(bwTestPlayer.position.x,bwTestPlayer.position.y+1,bwTestPlayer.position.z);
-   builderResize();builderRenderLoop();bwAiSay('▶ Тест запущен. Управление: WASD/стрелки, пробел — прыжок.');
-  }catch(err){builderTestMode=false;document.body.classList.remove('bwWorldTesting');if(bwTestPlayer&&builderScene)builderScene.remove(bwTestPlayer);bwTestPlayer=null;toast('Ошибка запуска теста: '+(err?.message||'неизвестная ошибка'))}
- }else{
-  builderTestMode=false;
-  if(bwTestPlayer&&builderScene){builderScene.remove(bwTestPlayer);bwTestPlayer.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material)n.material.dispose()});bwTestPlayer=null}
-  Object.keys(bwTestKeys).forEach(k=>bwTestKeys[k]=false);
-  if(hud)hud.hidden=true;document.body.classList.remove('bwWorldTesting');if(btn)btn.textContent='▶ Играть';const mode=document.querySelector('#studioModeLabel');if(mode)mode.textContent='РЕДАКТИРОВАНИЕ';if(tools)tools.style.opacity='1';if(transform)transform.style.pointerEvents='';bwTestLast=0;builderCameraUpdate();builderResize();bwAiSay('Тест остановлен. Ты вернулся в режим редактирования.');
+  if(!document.querySelector('#studio')?.classList.contains('active'))throw new Error('Сначала открой BlockWorld Studio.');
+  if(!builderHost)throw new Error('Игровое поле не найдено.');
+  if(!builderRenderer||!builderScene||!builderCamera)builderInit();
+  if(!builderRenderer||!builderScene||!builderCamera)throw new Error('Не удалось создать 3D-сцену. Проверь подключение к интернету.');
+  const spawn=builderObjects.find(o=>o.userData?.type==='spawn');bwTestPlayer=bwTestMakePlayer();
+  bwTestPlayer.position.set(spawn?.position.x||0,Math.max(0,spawn?.position.y||0),spawn?.position.z||0);builderScene.add(bwTestPlayer);
+  bwTestVelocity=0;bwTestGrounded=true;bwTestLast=performance.now();builderTestMode=true;bwTestSetHud(true);
+  builderCamera.position.set(bwTestPlayer.position.x+.5,bwTestPlayer.position.y+5.2,bwTestPlayer.position.z+8);builderCamera.lookAt(bwTestPlayer.position.x,bwTestPlayer.position.y+1,bwTestPlayer.position.z);
+  builderResize();builderRenderLoop();const hint=document.querySelector('#bwTestHud span');if(hint)hint.textContent='WASD / стрелки · Пробел — прыжок';
+  if(typeof bwAiSay==='function')bwAiSay('▶ Тест запущен. Управление: WASD или стрелки, пробел — прыжок.');return true;
  }
+ builderTestMode=false;if(bwTestPlayer&&builderScene){builderScene.remove(bwTestPlayer);bwTestPlayer.traverse(o=>{o.geometry?.dispose?.();if(Array.isArray(o.material))o.material.forEach(m=>m.dispose?.());else o.material?.dispose?.()})}
+ bwTestPlayer=null;bwTestVelocity=0;bwTestGrounded=true;bwTestLast=0;Object.keys(bwTestKeys).forEach(k=>bwTestKeys[k]=false);bwTestSetHud(false);
+ if(builderCamera){builderCameraUpdate();builderResize()}if(typeof bwAiSay==='function')bwAiSay('Тест остановлен. Ты вернулся в редактор.');return false;
 }
 window.bwStartPlayTest=()=>{
  const button=document.querySelector('#studioPlay');
- try{
-  if(!document.querySelector('#studio')?.classList.contains('active'))throw new Error('Сначала открой BlockWorld Studio');
-  if(!builderHost)throw new Error('Не найдено игровое поле #builderCanvas');
-  if(!builderRenderer||!builderScene)builderInit();
-  if(!builderRenderer||!builderScene||!builderCamera)throw new Error('Не удалось создать 3D-сцену. Проверь подключение к Three.js');
-  builderLoopRunning=false;
-  builderResize();
-  if(!builderTestMode)bwToggleTest(true);else bwToggleTest(false);
-  if(!builderTestMode&&button.textContent!=='▶ Играть')throw new Error('Режим теста не запустился');
-  if(builderTestMode){
-   button.textContent='■ Стоп тест';button.setAttribute('aria-pressed','true');
-   document.body.classList.add('bwWorldTesting');
-   builderLoopRunning=false;builderRenderLoop();
-   if(!builderLoopRunning)throw new Error('Не удалось запустить цикл отрисовки');
-   requestAnimationFrame(()=>{builderResize();builderRenderer.render(builderScene,builderCamera)});
-  }else{
-   button.textContent='▶ Играть';button.setAttribute('aria-pressed','false');
-  }
- }catch(err){
-  console.error('BlockWorld play test:',err);
-  builderTestMode=false;document.body.classList.remove('bwWorldTesting');
-  if(button){button.textContent='Ошибка — нажми ещё раз';button.title=err?.message||String(err)}
-  alert('Не удалось запустить тест: '+(err?.message||String(err)));
- }
+ try{if(builderTestMode){bwToggleTest(false);return}if(!bwToggleTest(true))throw new Error('Тест не перешёл в активный режим.')}
+ catch(error){console.error('BlockWorld test mode:',error);try{if(builderTestMode)bwToggleTest(false)}catch{}if(button){button.textContent='Ошибка теста';button.title=error?.message||String(error)}alert('Не удалось запустить тест: '+(error?.message||String(error)))}
 };
 
 async function bwEnterStudioFullscreen(){const st=document.querySelector('#studio');document.body.classList.add('bwStudioFullscreen');st?.classList.add('bwFullscreenActive');document.querySelector('#studioFullscreen').style.display='none';document.querySelector('#studioExitFullscreen').style.display='inline-flex';try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){console.warn('Fullscreen API unavailable; using expanded layout',e)}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch{}if(!builderRenderer)builderInit();[80,220,500].forEach(ms=>setTimeout(()=>{builderResize();if(builderRenderer)builderRenderLoop()},ms))}
@@ -1018,7 +1001,7 @@ function builderInit(){
 }
 function builderResize(){if(!builderRenderer||!builderHost)return;const w=Math.max(1,builderHost.clientWidth),h=Math.max(1,builderHost.clientHeight);builderRenderer.setSize(w,h,false);builderCamera.aspect=w/h;builderCamera.updateProjectionMatrix()}
 function builderCameraUpdate(){const radius=19;builderCamera.position.set(Math.sin(builderYaw)*radius*Math.cos(builderPitch),Math.sin(builderPitch)*radius,Math.cos(builderYaw)*radius*Math.cos(builderPitch));builderCamera.lookAt(0,0,0)}
-function builderRenderLoop(){if(!builderRenderer||builderLoopRunning)return;if(!document.querySelector('#studio')?.classList.contains('active'))return;builderLoopRunning=true;const frame=()=>{if(!document.querySelector('#studio')?.classList.contains('active')){builderLoopRunning=false;return}requestAnimationFrame(frame);if(builderTestMode)builderTestTick();else builderCameraUpdate();builderRenderer.render(builderScene,builderCamera)};requestAnimationFrame(frame)}
+function builderRenderLoop(){if(!builderRenderer||!builderScene||builderLoopRunning)return;builderLoopRunning=true;const frame=()=>{if(!document.querySelector('#studio')?.classList.contains('active')){builderLoopRunning=false;return}requestAnimationFrame(frame);if(builderTestMode)bwTestTick();else builderCameraUpdate();if(builderRenderer&&builderScene&&builderCamera)builderRenderer.render(builderScene,builderCamera)};requestAnimationFrame(frame)}
 let bwGridSnap=1;function bwSnap(value){return bwGridSnap>0?Math.round(value/bwGridSnap)*bwGridSnap:value}
 function builderPointerDown(e){const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hitObj=builderRaycaster.intersectObjects(builderObjects,true)[0];let idx=-1;if(hitObj){let root=hitObj.object;while(root.parent&&root.parent!==builderScene)root=root.parent;idx=builderObjects.indexOf(root)}const tool=window.bwStudioTool||'select';if(idx>=0)studioSelect(idx);const terrainMode=idx>=0&&builderObjects[idx].userData.type==='terrain'&&!!window.bwTerrainTool;builderDrag={x:e.clientX,y:e.clientY,moved:false,id:e.pointerId,mode:terrainMode?'terrain':idx>=0?tool:'camera',index:idx};builderHost.setPointerCapture?.(e.pointerId)}
 function builderPointerMove(e){if(!builderDrag||builderDrag.id!==e.pointerId)return;const dx=e.clientX-builderDrag.x,dy=e.clientY-builderDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)builderDrag.moved=true;const drag=builderDrag,o=builderObjects[drag.index];if(drag.mode==='terrain'&&drag.moved&&o){const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(o.children[0])[0];if(hit)bwTerrainSculpt(o,hit.point);builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='move'&&drag.moved&&o){const rect=builderRenderer.domElement.getBoundingClientRect(),p=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);builderRaycaster.setFromCamera(p,builderCamera);const hit=builderRaycaster.intersectObject(builderGround)[0];if(hit){o.position.x=Math.max(-9,Math.min(9,bwSnap(hit.point.x)));o.position.z=Math.max(-9,Math.min(9,bwSnap(hit.point.z)));o.userData.x=o.position.x;o.userData.z=o.position.z}builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='rotate'&&drag.moved&&o){o.rotation.y+=dx*.015;builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='scale'&&drag.moved&&o){const factor=Math.max(.1,Math.min(4,1+dx*.012));o.scale.multiplyScalar(factor);o.scale.set(Math.max(.1,Math.min(20,o.scale.x)),Math.max(.1,Math.min(20,o.scale.y)),Math.max(.1,Math.min(20,o.scale.z)));builderDrag.x=e.clientX;builderDrag.y=e.clientY;return}if(drag.mode==='camera'&&drag.moved){builderYaw-=dx*.009;builderPitch=Math.max(.2,Math.min(1.25,builderPitch+dy*.007));builderDrag.x=e.clientX;builderDrag.y=e.clientY}}
@@ -1394,7 +1377,7 @@ if(settings.reduced)document.body.classList.add('reduced-effects');
 bwRenderHomeFriends();
 
 /* Version marker and Studio keyboard workflow */
-document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.20.0 · Animation Editor: ключевые кадры, временная шкала, предпросмотр рига и экспорт Lua-заготовки.'));
+document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.21.0 · Animation Editor: ключевые кадры, временная шкала, предпросмотр рига и экспорт Lua-заготовки.'));
 document.querySelector('#bwSnapToggle')?.addEventListener('click',e=>{bwGridSnap=bwGridSnap===1?.25:bwGridSnap===.25?0:1;const b=e.currentTarget;b.textContent=bwGridSnap===1?'Привязка: 1':bwGridSnap===.25?'Привязка: 0.25':'Привязка: выкл';b.setAttribute('aria-pressed',String(bwGridSnap>0));});
 document.addEventListener('keydown',e=>{
  const studio=document.querySelector('#studio');if(!studio?.classList.contains('active')||builderTestMode)return;
