@@ -920,7 +920,10 @@ local js=require("js");local env=js.global.__BW_LUA_ENV;local active={}
 local function make(source,parent)
  local pre=[[local js=require("js");local env=js.global.__BW_LUA_ENV
  local game={};function game:GetService(n)return env.service(n)end
- local workspace=env.workspace
+ local rawWorkspace=env.workspace
+ local workspace={}
+ function workspace:GetChildren() local out={} for p in js.of(rawWorkspace.GetChildren()) do out[#out+1]=p end return out end
+ function workspace:FindFirstChild(n) return rawWorkspace.FindFirstChild(n) end
  local rawPlayers=game:GetService("Players")
  local Players={}
  function Players:GetPlayers() local out={} for p in js.of(rawPlayers.GetPlayers()) do out[#out+1]=p end return out end
@@ -930,12 +933,13 @@ local function make(source,parent)
  local Vector3={new=function(x,y,z)return {X=x or 0,Y=y or 0,Z=z or 0}end,zero={X=0,Y=0,Z=0}}
  local Color3={new=function(r,g,b)return {R=r,G=g,B=b}end,fromRGB=function(r,g,b)return {R=r/255,G=g/255,B=b/255}end}
  local task={};function task.wait(t)return coroutine.yield(tonumber(t) or .05)end
- function task.spawn(fn)local co=coroutine.create(fn);local ok,e=coroutine.resume(co);if not ok then env.log("task error",e)end;return co end
+ function task.spawn(fn)return __bw_schedule(fn)end
  function task.delay(t,fn)task.spawn(function()task.wait(t);fn()end)end
  local function print(...)env.log(...)end;local warn=print
  ]]
  local fn,e=load(pre..source,"BlockWorld Lua");return fn,e
 end
+function __bw_schedule(fn)local co=coroutine.create(fn);local ok,w=coroutine.resume(co);if not ok then env.log("task error",w)elseif coroutine.status(co)~="dead"then active[#active+1]={co=co,wait=tonumber(w)or 0}end;return co end
 function __bw_start(source,parent)local fn,e=make(source,parent);if not fn then env.log("Lua compile error",e);return end;local co=coroutine.create(fn);local ok,w=coroutine.resume(co);if not ok then env.log("Lua error",w);return end;if coroutine.status(co)~="dead"then active[#active+1]={co=co,wait=tonumber(w)or 0}end end
 function __bw_step(dt)for i=#active,1,-1 do local x=active[i];x.wait=x.wait-dt;if x.wait<=0 then local ok,w=coroutine.resume(x.co,dt);if not ok then env.log("Lua error",w);table.remove(active,i)elseif coroutine.status(x.co)=="dead"then table.remove(active,i)else x.wait=tonumber(w)or 0 end end end end
 function __bw_stop()active={}end
