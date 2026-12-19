@@ -576,7 +576,7 @@ body.bwStudioFullscreen #studio.bwAiCollapsed>.bwAiPanel .bwAiPanelControls{disp
 /* Compact layout is the default outside fullscreen too */
 body.bwStudioCompact #studio>.studioRibbon,body.bwStudioCompact #studio>.builderLayout .builderTools,body.bwStudioCompact #studio>.studioDock,body.bwStudioCompact #studio>.bwAiPanel{display:none!important}body.bwStudioCompact #studio>.builderLayout{display:block!important}body.bwStudioCompact #studio>.builderLayout .builderStage{width:100%!important;min-height:300px!important}body.bwStudioCompact #studioQuickMenu{position:fixed}body.bwStudioCompact #studio.bwShowRibbon>.studioRibbon{display:flex!important;flex-wrap:wrap!important}body.bwStudioCompact #studio.bwShowTools>.builderLayout .builderTools{display:flex!important;position:fixed!important;z-index:1300!important;left:8px!important;top:58px!important;bottom:8px!important;width:min(250px,78vw)!important;overflow:auto!important;box-shadow:0 12px 35px #0009}body.bwStudioCompact #studio.bwShowExplorer>.studioDock{display:grid!important;position:fixed!important;z-index:1300!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:45vh!important;overflow:auto!important;grid-template-columns:1fr 1fr!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowExplorer>.studioDock>section{display:block!important}body.bwStudioCompact #studio.bwShowScript>.studioDock{display:grid!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:55vh!important;overflow:auto!important;background:#0e1a2b;padding:6px;border-radius:12px}body.bwStudioCompact #studio.bwShowScript>.studioDock>section{display:none!important}body.bwStudioCompact #studio.bwShowScript>.studioDock>section:nth-child(3){display:block!important}body.bwStudioCompact #studio.bwShowAi>.bwAiPanel{display:flex!important;position:fixed!important;z-index:1302!important;top:58px!important;right:8px!important;bottom:8px!important;width:min(360px,calc(100vw - 16px))!important;overflow:auto!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel,body.bwStudioCompact #studio.bwShowGui .studioGuiSection,body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important;position:fixed!important;z-index:1301!important;left:8px!important;right:8px!important;bottom:8px!important;max-height:58vh!important;overflow:auto!important;background:#101d30!important;padding:12px!important;border:1px solid #486486!important;border-radius:12px!important;box-shadow:0 15px 40px #000b!important}body.bwStudioCompact #studio.bwShowAnimation .bwAnimSection{display:block!important}body.bwStudioCompact #studio.bwShowGui .studioGuiSection{display:block!important}body.bwStudioCompact #studio.bwShowTerrain .bwTerrainPanel{display:block!important}body.bwStudioCompact.bwWorldTesting #studio>.builderLayout .builderStage{min-height:0!important;height:calc(100dvh - 105px)!important}
 
-/* v0.23.0 — repair compact Studio stacking and touch targets */
+/* v0.24.0 — repair compact Studio stacking and touch targets */
 body.bwStudioCompact #studio.active{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:42px minmax(0,1fr)!important;gap:5px!important;padding:5px!important;isolation:isolate}
 body.bwStudioCompact #studio>.studioTopbar{grid-column:1!important;grid-row:1!important;position:relative!important;z-index:1401!important;margin:0!important;pointer-events:auto!important}
 body.bwStudioCompact #studio>.welcome{display:none!important}
@@ -684,7 +684,7 @@ body.bwWorldTesting .bwTestPad button{pointer-events:auto!important;touch-action
 @media(max-width:760px){.bwChatMessages{max-height:42vh!important;height:190px!important}body.bwStudioFullscreen #studio.bwAiOpen>.bwAiPanel{top:62px!important;bottom:72px!important;left:8px!important;right:8px!important;width:auto!important;max-width:none!important}.bwTestPad{grid-template-columns:repeat(3,38px)!important;grid-template-rows:repeat(2,38px)!important}}
 
 
-/* v0.23.0 — play the current editable world with the configured avatar */
+/* v0.24.0 — play the current editable world with the configured avatar */
 body.bwWorldTesting{overflow:hidden!important;background:#080e18!important}
 body.bwWorldTesting header,body.bwWorldTesting aside,body.bwWorldTesting footer{display:none!important}
 body.bwWorldTesting .layout,body.bwWorldTesting main{display:block!important;width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;padding:0!important}
@@ -707,16 +707,19 @@ body.bwWorldTesting #studio .bwTestPad{display:grid!important;grid-template-colu
 body.bwWorldTesting #studio .bwTestPad button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border:1px solid #ffffff30!important;border-radius:13px!important;background:#263c59ee!important;color:#fff!important;font-size:19px!important;touch-action:none!important}
 @media(min-width:761px){body.bwWorldTesting #studio .bwTestPad{display:none!important}}
 @media(max-width:600px){body.bwWorldTesting #studio>.studioTopbar{height:44px!important;min-height:44px!important;padding:0 9px!important}body.bwWorldTesting #studio .studioBrand b{font-size:13px!important}body.bwWorldTesting #studio .studioBrandMark{width:26px!important;height:26px!important}body.bwWorldTesting #studio .bwTestHud{left:9px!important;bottom:max(9px,env(safe-area-inset-bottom))!important;padding:8px!important}body.bwWorldTesting #studio .bwTestPad{grid-template-columns:repeat(3,40px)!important;grid-template-rows:repeat(2,40px)!important}body.bwWorldTesting #studio .bwTestPad button{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}}
-/* v0.23.0 — true in-place play mode: keep the project scene, hide authoring panels */
+/* v0.24.0 — true in-place play mode: keep the project scene, hide authoring panels */
 body.bwWorldTesting #studio .studioRibbon,
 body.bwWorldTesting #studio .builderTools,
 body.bwWorldTesting #studio .studioDock,
 body.bwWorldTesting #studio .builderTip,
 body.bwWorldTesting #studio .bwAiPanel,
-body.bwWorldTesting #studio .studioQuickMenu{display:none!important}
+body.bwWorldTesting #studio .studioQuickMenu,
+body.bwWorldTesting #studio .builderStageTop,
+body.bwWorldTesting #studio .bwTransformTools{display:none!important}
 body.bwWorldTesting #studio.active{display:flex!important;flex-direction:column!important;grid-template:none!important;gap:0!important;padding:0!important}
 body.bwWorldTesting #studio>.studioTopbar{flex:0 0 52px!important;grid-row:auto!important;grid-column:auto!important}
-body.bwWorldTesting #studio .builderStage{display:block!important;position:relative!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;height:auto!important;grid-row:auto!important;grid-column:auto!important}
+body.bwWorldTesting #studio .builderLayout{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;width:100%!important;grid-template:none!important;overflow:hidden!important}
+body.bwWorldTesting #studio .builderStage{display:block!important;position:relative!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;height:100%!important;grid-row:auto!important;grid-column:auto!important}
 body.bwWorldTesting #studio #builderCanvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
 body.bwWorldTesting #studio .bwTestHud{position:fixed!important;z-index:20000!important}
 @media(max-width:760px){body.bwWorldTesting #studio>.studioTopbar{height:46px!important;min-height:46px!important}body.bwWorldTesting #studio .builderStage{min-height:calc(100dvh - 46px)!important}}
