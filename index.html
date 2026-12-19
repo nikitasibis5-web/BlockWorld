@@ -178,6 +178,53 @@ footer button span{color:inherit}
 /* Player ratings and avatar customization */
 .ratingLine{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 11px;font-size:12px;color:#343a40}.ratingLine small{display:block;color:#777;font-size:10px}.rateBtns{display:flex;gap:1px}.rateBtns button{padding:3px 4px;background:transparent;color:#d49b22;font-size:15px;line-height:1}.colorField{display:block;width:100%;height:42px;margin:7px 0 14px;padding:4px;background:#f2f4f5;border:1px solid #cdd1d5;border-radius:8px}.avatarSelect{max-width:100%;background:#f2f4f5;color:#191b1f;border:1px solid #c9cdd1;border-radius:8px;padding:11px 12px;margin:8px 0 14px;font:inherit}.avatarEditor label{display:block;font-size:13px;font-weight:700;margin-top:8px}
 .avatarEditor{margin-top:16px}.avatarEditor label{display:block;color:#454b52;font-size:13px;font-weight:700}.avatarEditor p{color:#60666d}.avatarEditor button{margin-top:5px}#gameCanvas,#gameCanvas canvas{touch-action:none;overscroll-behavior:contain}
+
+/* BlockWorld 2.0 — refreshed platform UI */
+:root{--bw-ink:#17191d;--bw-muted:#68717c;--bw-line:#e2e5e9;--bw-blue:#335fff}
+html,body{background:#f6f7f9!important;color:var(--bw-ink)!important}
+header{height:66px!important;padding:0 clamp(14px,3vw,42px)!important;gap:clamp(10px,2vw,24px)!important;background:#ffffffed!important;border-bottom:1px solid var(--bw-line)!important;box-shadow:0 3px 18px #18253b08!important}
+.brand{font-size:24px!important;font-weight:1000!important;letter-spacing:-1.5px!important}
+.search{height:42px!important;border-radius:12px!important;background:#f4f6f8!important;border:1px solid #e0e4e9!important;max-width:600px!important}
+#settingsOpen{height:42px!important;border-radius:12px!important;background:#f4f6f8!important;border:1px solid #e0e4e9!important}
+.profile{border:1px solid #e0e4e9!important;background:#fff!important;border-radius:14px!important;padding:6px 11px 6px 6px!important;box-shadow:0 2px 8px #16233a08}
+.layout{max-width:1800px!important;background:#f6f7f9!important}
+aside{width:244px!important;background:#fff!important;border-right:1px solid var(--bw-line)!important;padding:25px 15px!important}
+aside button{display:flex!important;align-items:center!important;gap:12px!important;height:46px!important;border-radius:12px!important;padding:0 15px!important;margin:4px 0!important;color:#515b67!important;font-weight:700!important}
+aside button.active{background:#eaf0ff!important;color:#2454d7!important}
+aside .navIcon{width:24px!important;display:grid!important;place-items:center}
+main{max-width:1500px!important;padding:clamp(18px,3vw,42px)!important}
+.welcome{min-height:142px!important;border:0!important;border-radius:22px!important;padding:30px clamp(20px,4vw,42px)!important;background:linear-gradient(112deg,#e8f0ff 0%,#f4f7ff 56%,#e9f9f8 100%)!important;box-shadow:0 10px 34px #273e6d0a!important}
+.welcome h1{font-size:clamp(28px,4vw,42px)!important;font-weight:900!important;letter-spacing:-1.4px!important}
+.welcome p{font-size:15px!important;color:#596679!important}
+.welcome .primary,.play{background:#335fff!important;color:white!important;border-radius:11px!important;box-shadow:0 5px 14px #335fff26!important}
+.sectionHead{margin:32px 0 17px!important}
+.sectionHead h2{font-size:23px!important;font-weight:850!important;letter-spacing:-.5px}
+.games{gap:20px!important}
+.gameCard{border:1px solid #e3e6eb!important;border-radius:17px!important;background:#fff!important;box-shadow:0 5px 18px #18253b08!important;transition:transform .18s,box-shadow .18s!important}
+.gameCard:hover{transform:translateY(-4px)!important;box-shadow:0 12px 28px #18253b12!important;border-color:#cbd6ea!important}
+.cover{border-radius:0!important}
+.cardBody{padding:16px!important}
+.cardBody h3{font-size:16px!important;font-weight:850!important}
+.meta{color:#737d89!important}
+.chips{padding:8px 0 14px!important}
+.chips button{border-radius:999px!important;background:#fff!important;color:#59616d!important;border:1px solid #e0e4e9!important;padding:9px 16px!important}
+.chips button.active{background:#eaf0ff!important;color:#2454d7!important;border-color:#cbd8ff!important}
+.studioBox{background:#fff!important;border:1px solid #e2e6eb!important;border-radius:18px!important;box-shadow:0 5px 18px #18253b08!important;padding:24px!important}
+footer{background:#fff!important;border-top:1px solid #e1e5ea!important;box-shadow:0 -5px 18px #18253b08!important}
+footer button{color:#68717c!important;font-weight:700!important}
+footer button.active{color:#2858e4!important}
+.settingsCard{background:#fff!important;color:#17191d!important;border:1px solid #e2e6eb!important;border-radius:22px!important;box-shadow:0 24px 80px #15233c25!important}
+.settingsHead h2{color:#17191d!important}
+.settingsGroup{border-color:#e8ebef!important}
+.settingsGroup h3{color:#4265bb!important}
+.settingRow small{color:#737d89!important}
+.settingRow select{background:#f6f7f9!important;color:#17191d!important;border-color:#dfe4ea!important}
+.authCard{background:#fff!important;color:#17191d!important;border:1px solid #e2e6eb!important;box-shadow:0 24px 90px #11182733!important}
+.authCard h2,.authBrand{color:#17191d!important}
+.authCard p,.authCard label{color:#626c78!important}
+.authCard .field,.field{background:#f6f7f9!important;color:#17191d!important;border-color:#dfe4ea!important}
+@media(max-width:850px){aside{width:78px!important;padding:18px 8px!important}aside button{justify-content:center!important;padding:0!important}aside button:not(.active){color:#59616d!important}aside button{font-size:0!important}aside .navIcon{width:28px!important}}
+@media(max-width:560px){header{height:58px!important;padding:0 10px!important;gap:8px!important}.brand{font-size:17px!important}.search{height:36px!important;font-size:12px!important;padding:8px!important}.profile{padding:4px!important}.profileText{display:none!important}#settingsOpen{height:36px!important;padding:7px!important}#settingsOpen span{display:none!important}main{padding:14px 12px 92px!important}.welcome{min-height:120px!important;padding:19px 17px!important;border-radius:17px!important}.welcome h1{font-size:25px!important}.welcome p{font-size:12px!important}.sectionHead{margin:23px 0 12px!important}.sectionHead h2{font-size:19px!important}.games{gap:10px!important}.gameCard{border-radius:13px!important}.cardBody{padding:10px!important}.cardBody h3{font-size:13px!important}.cover{aspect-ratio:16/10!important}.play{border-radius:9px!important}footer{height:68px!important}footer button{font-size:10px!important}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -255,7 +302,7 @@ document.querySelector('#profileButton').onclick=()=>{if(localStorage.getItem('b
 document.querySelector('#profileButton').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('#profileButton').click()}};
 refreshProfile();if(!localStorage.getItem('bw_session'))showAuth('register');
 window.saveName=()=>toast('Имя аккаунта нельзя изменить в этой демо-версии.');
-let storyState=0,storyObjects=[],storyNPCs=[],enemyNPC=null,storyStart=0,renderer,scene,camera,avatar,body,legs=[],arms=[],gameFrame=0,gameActive=false,moveState={forward:false,back:false,left:false,right:false},keys={},jumping=false,vertical=0,walkPhase=0,speedBoost=false,currentGame=null,interactables=[],colliders=[],cameraYaw=0,draggingCamera=false,lastPointerX=0,runTouch=false,orientationLandscape=false,grounded=true,cameraDistance=10,lastTickTime=0,settings={quality:'auto',shadows:true,view:110,sensitivity:6,fov:70,zoom:10,autoRun:false,reduced:false};
+let storyState=0,storyObjects=[],storyNPCs=[],enemyNPC=null,storyStart=0,renderer,scene,camera,avatar,body,legs=[],arms=[],gameFrame=0,gameActive=false,moveState={forward:false,back:false,left:false,right:false},keys={},jumping=false,vertical=0,walkPhase=0,speedBoost=false,currentGame=null,interactables=[],colliders=[],cameraYaw=0,draggingCamera=false,lastPointerX=0,runTouch=false,orientationLandscape=false,grounded=true,cameraDistance=10,lastTickTime=0,moveVX=0,moveVZ=0,touchPointers=new Map(),pinchStartDistance=0,pinchStartZoom=10,settings={quality:'auto',shadows:true,view:110,sensitivity:6,fov:70,zoom:10,autoRun:false,reduced:false};
 const gameRoot=document.querySelector('#gameCanvas');
 function material(c){return new THREE.MeshStandardMaterial({color:c,roughness:.85})}
 function box(x,y,z,sx,sy,sz,c){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);colliders.push(m);return m}
@@ -347,16 +394,14 @@ makePlayer()}
 function applyGraphics(){if(!renderer)return;const q=settings.quality==='auto'?(devicePixelRatio>2?'medium':'high'):settings.quality;const scale={low:1,medium:1.25,high:1.6,ultra:2}[q];renderer.setPixelRatio(Math.min(devicePixelRatio,scale));renderer.shadowMap.enabled=!!settings.shadows&&q!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;if(scene){scene.fog.far=Number(settings.view)||110;scene.fog.near=scene.fog.far*.42;scene.traverse(o=>{if(o.isDirectionalLight)o.castShadow=renderer.shadowMap.enabled})}if(camera){camera.fov=Number(settings.fov)||70;camera.updateProjectionMatrix()}}
 function startRenderer(){if(!renderer){renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;gameRoot.appendChild(renderer.domElement)}applyGraphics();resizeRenderer()}
 function resizeRenderer(){if(!renderer)return;const w=gameRoot.clientWidth||innerWidth,h=gameRoot.clientHeight||innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
-window.playGame=id=>{currentGame=games.find(g=>g.id===id);cameraYaw=0;cameraDistance=Number(settings.zoom)||10;lastTickTime=0;runTouch=false;document.querySelector('#runButton').classList.remove('active');document.querySelector('#gameTitle').textContent=currentGame.name;document.querySelector('#gameHint').textContent=currentGame.desc+' · Исследуй мир';document.querySelector('#gameScreen').style.display='block';document.body.style.overflow='hidden';camera=new THREE.PerspectiveCamera(Number(settings.fov)||70,innerWidth/innerHeight,.1,220);storyStart=performance.now();buildWorld(id);startRenderer();camera.position.set(0,7,10);camera.lookAt(0,1,0);gameActive=true;if(document.querySelector('#gameScreen').requestFullscreen)document.querySelector('#gameScreen').requestFullscreen().catch(()=>{});toast('Добро пожаловать в '+currentGame.name)};
+window.playGame=id=>{currentGame=games.find(g=>g.id===id);cameraYaw=0;cameraDistance=Number(settings.zoom)||10;moveVX=0;moveVZ=0;touchPointers.clear();lastTickTime=0;runTouch=false;document.querySelector('#runButton').classList.remove('active');document.querySelector('#gameTitle').textContent=currentGame.name;document.querySelector('#gameHint').textContent=currentGame.desc+' · Исследуй мир';document.querySelector('#gameScreen').style.display='block';document.body.style.overflow='hidden';camera=new THREE.PerspectiveCamera(Number(settings.fov)||70,innerWidth/innerHeight,.1,220);storyStart=performance.now();buildWorld(id);startRenderer();camera.position.set(0,7,10);camera.lookAt(0,1,0);gameActive=true;if(document.querySelector('#gameScreen').requestFullscreen)document.querySelector('#gameScreen').requestFullscreen().catch(()=>{});toast('Добро пожаловать в '+currentGame.name)};
 window.leaveGame=()=>{gameActive=false;if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});document.querySelector('#gameScreen').style.display='none';document.body.style.overflow='';moveState={forward:false,back:false,left:false,right:false};keys={};runTouch=false;};
-function doJump(){if(grounded&&!jumping){jumping=true;grounded=false;vertical=10.5}}
+function doJump(){if(grounded&&!jumping){jumping=true;grounded=false;vertical=9.5}}
 document.querySelector('#jump').onclick=doJump;
 ['shirt','pants','skin'].forEach(k=>{const el=document.querySelector('#'+k+'Color');if(el)el.value=avatarLook[k]});
 ['shirt','pants','skin'].forEach(k=>{const el=document.querySelector('#'+k+'Color');if(el)el.value=avatarLook[k]});document.querySelector('#hairStyle').value=avatarLook.hair||'short';document.querySelector('#faceStyle').value=avatarLook.face||'classic';
 document.querySelector('#saveAvatar').onclick=()=>{avatarLook={shirt:document.querySelector('#shirtColor').value,pants:document.querySelector('#pantsColor').value,skin:document.querySelector('#skinColor').value,hair:document.querySelector('#hairStyle').value,face:document.querySelector('#faceStyle').value};localStorage.setItem('bw_avatar',JSON.stringify(avatarLook));if(gameActive&&currentGame)window.playGame(currentGame.id);toast('Внешность аватара сохранена')};
-gameRoot.addEventListener('wheel',e=>{if(!gameActive)return;e.preventDefault();cameraDistance=Math.max(4,Math.min(18,cameraDistance+Math.sign(e.deltaY)*.8));settings.zoom=cameraDistance;localStorage.setItem('bw_settings',JSON.stringify(settings))},{passive:false});
-gameRoot.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-gameRoot.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+gameRoot.addEventListener('wheel',e=>{if(!gameActive)return;e.preventDefault();cameraDistance=Math.max(2.4,Math.min(18,cameraDistance+Math.sign(e.deltaY)*.8));settings.zoom=cameraDistance;localStorage.setItem('bw_settings',JSON.stringify(settings))},{passive:false});
 gameRoot.style.touchAction='none';document.querySelector('#runButton').onclick=()=>{runTouch=!runTouch;document.querySelector('#runButton').classList.toggle('active',runTouch)};document.querySelector('#rotateScreen').onclick=async()=>{try{if(screen.orientation?.lock){await screen.orientation.lock(orientationLandscape?'portrait':'landscape');orientationLandscape=!orientationLandscape;toast(orientationLandscape?'Альбомный экран':'Обычный экран')}else{toast('Поворот зависит от блокировки автоповорота телефона')}}catch{toast('Разреши автоповорот в настройках телефона')}};
 document.querySelectorAll('[data-move]').forEach(b=>{const d=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();moveState[d]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>moveState[d]=false))});
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'&&gameActive){e.preventDefault();doJump()}if(e.key==='Escape'&&gameActive)leaveGame()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
@@ -366,15 +411,11 @@ function tick(now=performance.now()){
  requestAnimationFrame(tick);if(!renderer||!gameActive)return;const dt=Math.min((now-(lastTickTime||now))/1000,.04);lastTickTime=now;
  const forward=moveState.forward||keys.w||keys.arrowup,back=moveState.back||keys.s||keys.arrowdown,left=moveState.left||keys.a||keys.arrowleft,right=moveState.right||keys.d||keys.arrowright;
  let ix=(right?1:0)-(left?1:0),iz=(back?1:0)-(forward?1:0);const moving=ix!==0||iz!==0;
- if(moving){const len=Math.hypot(ix,iz);ix/=len;iz/=len;const fx=-Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=-Math.sin(cameraYaw),dx=rx*ix+fx*(-iz),dz=rz*ix+fz*(-iz),running=keys.shift||runTouch||settings.autoRun,speed=running?.18:.105,nx=avatar.position.x+dx*speed,nz=avatar.position.z+dz*speed;
-  if(canOccupy(nx,avatar.position.z,avatar.position.y))avatar.position.x=nx;
-  if(canOccupy(avatar.position.x,nz,avatar.position.y))avatar.position.z=nz;
-  avatar.rotation.y=Math.atan2(-dx,-dz);walkPhase+=running?.23:.15;
- }else walkPhase*=.82;
+ const inputLen=Math.hypot(ix,iz);if(inputLen>1){ix/=inputLen;iz/=inputLen}const fx=-Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=-Math.sin(cameraYaw);const wishX=rx*ix+fx*(-iz),wishZ=rz*ix+fz*(-iz),running=keys.shift||runTouch||settings.autoRun,maxSpeed=running?9.2:6.2,accel=inputLen?25:32;const blend=Math.min(1,accel*dt/Math.max(maxSpeed,.001));moveVX+=(wishX*maxSpeed-moveVX)*blend;moveVZ+=(wishZ*maxSpeed-moveVZ)*blend;if(inputLen===0&&Math.hypot(moveVX,moveVZ)<.08){moveVX=0;moveVZ=0}const stepX=moveVX*dt,stepZ=moveVZ*dt;if(canOccupy(avatar.position.x+stepX,avatar.position.z,avatar.position.y))avatar.position.x+=stepX;else moveVX=0;if(canOccupy(avatar.position.x,avatar.position.z+stepZ,avatar.position.y))avatar.position.z+=stepZ;else moveVZ=0;const actualSpeed=Math.hypot(moveVX,moveVZ);const moving=actualSpeed>.18;if(moving){avatar.rotation.y=Math.atan2(-moveVX,-moveVZ);walkPhase+=actualSpeed*dt*1.7}else walkPhase*=Math.pow(.04,dt);
  legs.forEach((l,i)=>{const swing=moving?Math.sin(walkPhase+(i*Math.PI))*((keys.shift||runTouch)?.95:.62):0;l.rotation.x=swing});
  arms.forEach((a,i)=>{a.rotation.x=moving?Math.sin(walkPhase+(i===0?Math.PI:0))*.58:0});
  const oldY=avatar.position.y;
- if(jumping||!grounded){vertical-=26*dt;const nextY=oldY+vertical*dt;if(vertical<=0){const floor=findFloor(avatar.position.x,avatar.position.z,oldY,nextY);if(floor>=nextY-.12&&floor<=oldY+.12){avatar.position.y=floor;vertical=0;jumping=false;grounded=true}else{avatar.position.y=nextY;grounded=false}}else{avatar.position.y=nextY;grounded=false}}
+ if(jumping||!grounded){vertical-=25*dt;const nextY=oldY+vertical*dt;if(vertical<=0){const floor=findFloor(avatar.position.x,avatar.position.z,oldY,nextY);if(floor>=nextY-.12&&floor<=oldY+.12){avatar.position.y=floor;vertical=0;jumping=false;grounded=true}else{avatar.position.y=nextY;grounded=false}}else{avatar.position.y=nextY;grounded=false}}
  else {const floor=findFloor(avatar.position.x,avatar.position.z,oldY+.12,oldY-.12);if(floor<oldY-.12){grounded=false;vertical=0}else avatar.position.y=floor}
  if(enemyNPC&&currentGame?.id==='zombie'){
  const dx=avatar.position.x-enemyNPC.position.x,dz=avatar.position.z-enemyNPC.position.z,dist=Math.hypot(dx,dz);
@@ -382,10 +423,10 @@ function tick(now=performance.now()){
  if(dist<1.5&&now-storyStart>1600){storyStart=now;toast('Зомби рядом! Убегай!')}
  if(now-storyStart>60000){setQuest('РАССВЕТ! Ты пережил эту ночь.');enemyNPC.visible=false}
 }
- const distance=cameraDistance,height=Math.max(2.2,distance*.48),target=new THREE.Vector3(avatar.position.x+Math.sin(cameraYaw)*distance,avatar.position.y+height,avatar.position.z+Math.cos(cameraYaw)*distance);
+ const distance=cameraDistance,height=Math.max(1.65,distance*.43),target=new THREE.Vector3(avatar.position.x+Math.sin(cameraYaw)*distance,avatar.position.y+height,avatar.position.z+Math.cos(cameraYaw)*distance);
  camera.position.lerp(target,.18);camera.lookAt(avatar.position.x,avatar.position.y+1.15,avatar.position.z);renderer.render(scene,camera);
 }
-tick();addEventListener('resize',resizeRenderer);const canvasHolder=document.querySelector('#gameCanvas');canvasHolder.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.pointerType==='touch'){draggingCamera=true;lastPointerX=e.clientX;canvasHolder.setPointerCapture?.(e.pointerId)}});canvasHolder.addEventListener('pointermove',e=>{if(!draggingCamera)return;const delta=e.clientX-lastPointerX;lastPointerX=e.clientX;cameraYaw-=delta*(Number(settings.sensitivity)||6)*.001});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvasHolder.addEventListener(ev,()=>draggingCamera=false));
+tick();addEventListener('resize',resizeRenderer);const canvasHolder=document.querySelector('#gameCanvas');function pointerGap(){const pts=[...touchPointers.values()];return pts.length>1?Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y):0}canvasHolder.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touchPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touchPointers.size===2){pinchStartDistance=pointerGap();pinchStartZoom=cameraDistance;draggingCamera=false}}else if(e.pointerType==='mouse'){draggingCamera=true;lastPointerX=e.clientX}canvasHolder.setPointerCapture?.(e.pointerId)});canvasHolder.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&touchPointers.has(e.pointerId)){touchPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(touchPointers.size>=2){const gap=pointerGap();cameraDistance=Math.max(2.4,Math.min(18,pinchStartZoom+(pinchStartDistance-gap)*.035));return}if(touchPointers.size===1){const delta=e.clientX-lastPointerX;lastPointerX=e.clientX;cameraYaw-=delta*(Number(settings.sensitivity)||6)*.001}return}if(draggingCamera){const delta=e.clientX-lastPointerX;lastPointerX=e.clientX;cameraYaw-=delta*(Number(settings.sensitivity)||6)*.001}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvasHolder.addEventListener(ev,e=>{touchPointers.delete(e.pointerId);if(touchPointers.size<2)pinchStartDistance=0;draggingCamera=false}));
 function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1700)}window.toast=toast;
 
 // Settings panel and persistence
