@@ -947,6 +947,7 @@ function bwSelectionHelpersSync(){
 
 
 function bwStudioShowTab(name){
+ const studio=document.querySelector('#studio');studio?.classList.remove('bwShowExplorer','bwShowScript');
  const dock=document.querySelector('#studio>.studioDock');if(!dock)return;
  const allowed=['explorer','properties','animation','gui','script'];const tab=allowed.includes(name)?name:'explorer';
  dock.dataset.activeTab=tab;
@@ -1564,7 +1565,7 @@ function bwAiTryNpcCommand(raw){
  }
  return null;
 }
-function bwAiNeedsPlan(q){const verbs=(q.match(/созда|добав|сдела|постро|напиши|перемест|телепорт|выведи|покаж|настрой|исправ|сгенерир/gi)||[]).length;const joins=(q.match(/\bи\b|также|плюс|потом/gi)||[]).length;return q.length>190||verbs>=3||(joins>=3&&q.length>100)}
+function bwAiNeedsPlan(q){const verbs=(q.match(/созда|добав|сдела|постро|напиши|перемест|телепорт|выведи|покаж|настрой|исправ|сгенерир/gi)||[]).length;const joins=(q.match(/\bи\b|также|плюс|потом/gi)||[]).length;return q.length>320||verbs>=4||(joins>=4&&q.length>160)}
 function bwAiAskPlan(raw){const input=document.querySelector('#bwAiChatInput');const old=document.querySelector('#bwAiPlanModal');if(old)old.remove();const modal=document.createElement('div');modal.id='bwAiPlanModal';modal.style.cssText='position:fixed;inset:0;z-index:3000;background:#050a13dd;display:grid;place-items:center;padding:18px';modal.innerHTML='<div style="width:min(440px,100%);background:#172438;border:1px solid #49617f;border-radius:18px;padding:20px;color:#f5f7fc"><h2 style="margin:0 0 8px">Разобьём задачу на этапы?</h2><p style="color:#b9c8dc;margin:0 0 14px">Запрос большой. С чего ИИ должен начать?</p><div style="display:grid;gap:8px"><button data-plan="Сначала подготовь основу и объекты сцены, затем переходи к остальным частям по очереди.">1. Основа и объекты</button><button data-plan="Сначала создай и настрой скрипты и игровую логику, затем остальные части.">2. Скрипты и логика</button><button data-plan="Сначала сделай интерфейс и визуальную часть, затем механику.">3. Интерфейс и внешний вид</button><button class="primary" data-plan="Составь план и выполняй все этапы по очереди, проверяя каждый.">Выполнить всё по порядку</button><button data-plan="Покажи краткий план этапов и дождись моего выбора.">Только показать план</button></div></div>';modal.addEventListener('click',e=>{const b=e.target.closest('button[data-plan]');if(!b)return;modal.remove();const plan=b.dataset.plan;if(plan.startsWith('Покажи')){bwChatAppend('assistant','Порядок: 1) основа сцены; 2) объекты; 3) скрипты и механики; 4) проверка в Play. Напиши, с какого этапа начать.');return}input.value=raw+'\n\nПорядок работы: '+plan;window.bwAiPlanApproved=true;bwAiSendChat()});document.body.appendChild(modal)}
 async function bwAiSendChat(){
  const input=document.querySelector('#bwAiChatInput'),button=document.querySelector('#bwAiChatSend'),raw=input.value.trim();if(!raw||button.disabled)return;
