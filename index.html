@@ -1,137 +1,72 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#111827">
-<title>BlockWorld</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101522"><title>BlockWorld — Играй в миры</title>
 <style>
-:root{--bg:#0b1020;--panel:#151e33;--panel2:#202c46;--text:#f4f7ff;--muted:#9eacc8;--cyan:#51e0d0;--violet:#8b7cff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
-button{border:0;border-radius:14px;padding:12px 15px;color:white;background:#344563;font-weight:700;font-size:14px}
-button.primary{background:linear-gradient(135deg,#5b68f5,#8b55e8)}button.active{outline:2px solid var(--cyan);background:#23545a}
-#app{height:100dvh;display:flex;flex-direction:column}
-header{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#111a2d;border-bottom:1px solid #27334e;z-index:5}
-.logo{font-size:20px;font-weight:900;letter-spacing:-.7px}.logo span{color:var(--cyan)}.coins{color:#ffe28a;font-weight:800;font-size:13px}
-main{position:relative;flex:1;min-height:0}#scene{position:absolute;inset:0}
-#hud{position:absolute;inset:0;pointer-events:none}
-#topbar{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.pill{background:#101a2ddd;border:1px solid #3a4968;padding:8px 11px;border-radius:12px;font-size:12px;color:#dce7ff;backdrop-filter:blur(8px)}
-#hint{position:absolute;top:58px;left:12px;max-width:230px}
-#controls{position:absolute;bottom:18px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end}
-.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px;gap:5px;pointer-events:auto}
-.pad button{padding:0;background:#17243bd9;border:1px solid #62718d88;font-size:19px;touch-action:none}
-.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
-.actions{display:flex;flex-direction:column;gap:8px;pointer-events:auto}.actions button{min-width:76px;background:#202d49dd;border:1px solid #7182a2}
-#editor{position:absolute;top:12px;right:12px;display:flex;gap:6px;pointer-events:auto}
-#editor button{padding:9px 11px;font-size:12px}
-nav{height:72px;display:flex;justify-content:space-around;align-items:center;background:#111a2d;border-top:1px solid #27334e;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{background:transparent;color:var(--muted);font-size:11px;padding:7px 10px;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button b{font-size:20px}nav button.active{color:var(--cyan);outline:0;background:#1a3040}
-.sheet{position:absolute;inset:0;background:#090e1bdc;backdrop-filter:blur(7px);z-index:4;display:none;overflow:auto;padding:18px}
-.sheet.show{display:block}.sheet h2{margin:6px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{background:var(--panel);border:1px solid #2b3956;border-radius:18px;overflow:hidden}.tile .art{height:105px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#273e63,#473c7a)}.tile .body{padding:11px}.tile p{margin:5px 0;color:var(--muted);font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.field{width:100%;background:#0d1527;border:1px solid #3a4968;color:white;border-radius:12px;padding:12px;font-size:15px}
-#toast{position:absolute;left:50%;bottom:105px;transform:translateX(-50%);background:#e8fff9;color:#10242b;padding:10px 15px;border-radius:14px;font-weight:800;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:8;white-space:nowrap}
-#toast.show{opacity:1}
-@media(min-width:800px){#app{max-width:1100px;margin:auto;border-left:1px solid #27334e;border-right:1px solid #27334e}#controls{left:28px;right:28px}.grid{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
-<body>
-<div id="app">
-<header><div class="logo">BLOCK<span>WORLD</span></div><div class="coins">◆ <span id="coins">100</span> BW</div></header>
+:root{--bg:#101522;--panel:#1b2435;--panel2:#263249;--line:#34425b;--text:#f5f7fc;--muted:#aab5c8;--blue:#3b82f6;--cyan:#42d6c5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 16px;background:#34435d;color:white;font-weight:750;cursor:pointer}button.primary{background:#2878ed}button:active{transform:scale(.97)}#app{min-height:100dvh;display:flex;flex-direction:column}
+header{height:64px;flex:none;display:flex;align-items:center;gap:22px;padding:0 22px;background:#171f2e;border-bottom:1px solid #303b50;position:sticky;top:0;z-index:20}.brand{font-size:23px;font-weight:1000;letter-spacing:-1px;white-space:nowrap}.brand span{color:#55d6ca}.search{flex:1;max-width:520px;background:#0f1725;border:1px solid #39465d;border-radius:12px;padding:11px 14px;color:white;outline:none}.profile{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:750}.avatarIcon{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#39c6ba,#4f79ec);display:grid;place-items:center}
+.layout{display:flex;flex:1;min-height:calc(100dvh - 64px)}aside{width:205px;flex:none;padding:22px 12px;background:#151d2b;border-right:1px solid #303b50}aside button{width:100%;text-align:left;background:transparent;color:#c3ccda;margin:3px 0;padding:12px 14px}aside button.active,aside button:hover{background:#26364e;color:white}aside .navIcon{display:inline-block;width:28px;font-size:17px}main{flex:1;min-width:0;padding:26px;max-width:1500px;margin:0 auto;width:100%}.welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.welcome h1{font-size:clamp(25px,4vw,36px);margin:0 0 6px;letter-spacing:-1px}.welcome p{color:var(--muted);margin:0}.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}.sectionHead h2{margin:0;font-size:21px}.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.chips button{white-space:nowrap;background:#222d40;color:#c4cee0;border:1px solid #34415a}.chips button.active{background:#244e7d;border-color:#478de8;color:white}.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.gameCard{background:#1b2536;border:1px solid #303d54;border-radius:17px;overflow:hidden;min-width:0;transition:transform .16s,border-color .16s}.gameCard:hover{transform:translateY(-3px);border-color:#607da7}.cover{height:150px;display:grid;place-items:center;font-size:64px;position:relative;overflow:hidden}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10152255,transparent 70%)}.cover span{filter:drop-shadow(0 7px 8px #0006)}.cover.island{background:linear-gradient(145deg,#39a9c8,#226b9b 50%,#3c9c75)}.cover.city{background:linear-gradient(145deg,#5a54a6,#263b70 55%,#e28b78)}.cover.forest{background:linear-gradient(145deg,#75b75f,#286d4b 55%,#183b35)}.cover.obby{background:linear-gradient(145deg,#f6a94c,#ed6b78 50%,#8152c6)}.cover.race{background:linear-gradient(145deg,#59c4d4,#3866b5 55%,#283a68)}.cover.horror{background:linear-gradient(145deg,#34394f,#171c2a 55%,#7b354a)}.cardBody{padding:13px}.cardBody h3{margin:0 0 6px;font-size:16px}.meta{color:var(--muted);font-size:12px;margin-bottom:12px}.cardFoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.play{padding:9px 15px;background:#2878ed}.rating{font-size:12px;color:#f7d47b}.empty{color:var(--muted);padding:24px;text-align:center;display:none}
+#gameScreen{display:none;position:fixed;inset:0;background:#111827;z-index:30}#gameCanvas{position:absolute;inset:0}#gameTop{position:absolute;top:0;left:0;right:0;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.gamePill{background:#111a2ddd;border:1px solid #62708a77;padding:9px 13px;border-radius:12px;font-size:13px;backdrop-filter:blur(8px);pointer-events:auto}.gamePill button{padding:7px 11px;margin-left:8px}.gameHint{position:absolute;top:65px;left:14px;background:#111a2dcc;padding:9px 12px;border-radius:10px;color:#e5edfa;font-size:12px}.mobileControls{position:absolute;bottom:20px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.dpad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px;gap:5px;pointer-events:auto}.dpad button,.actionButtons button{background:#17243bdc;border:1px solid #9eacc877;padding:0;touch-action:none}.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.actionButtons{display:flex;flex-direction:column;gap:8px;pointer-events:auto}.actionButtons button{padding:12px 16px;min-width:82px}.desktopHelp{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#111a2dcc;padding:8px 13px;border-radius:10px;color:#dce6f7;font-size:12px;pointer-events:none}
+.panel{display:none}.panel.active{display:block}.studioBox{background:#1b2536;border:1px solid #303d54;border-radius:18px;padding:22px;max-width:650px}.studioBox p{color:var(--muted);line-height:1.5}.field{width:100%;background:#0f1725;border:1px solid #39465d;border-radius:11px;padding:12px;color:white;margin:8px 0 14px}
+footer{display:none}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#e9fff9;color:#12272a;padding:10px 15px;border-radius:12px;font-weight:800;z-index:50;opacity:0;transition:.2s;pointer-events:none}#toast.show{opacity:1}
+@media(max-width:850px){aside{width:68px;padding:15px 7px}aside button{font-size:0;text-align:center;padding:12px 5px}aside .navIcon{font-size:20px;width:auto}.games{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:20px}}
+@media(max-width:560px){header{height:58px;padding:0 12px;gap:10px}.brand{font-size:19px}.search{min-width:0;padding:9px;font-size:13px}.profile .profileName{display:none}.layout{min-height:calc(100dvh - 58px)}aside{display:none}main{padding:17px 13px 90px}.welcome{align-items:flex-start}.welcome h1{font-size:25px}.welcome p{font-size:13px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:112px;font-size:49px}.cardBody{padding:10px}.cardBody h3{font-size:14px}.meta{font-size:11px}.play{padding:8px 11px;font-size:12px}.rating{font-size:10px}.sectionHead h2{font-size:18px}footer{display:flex;position:fixed;bottom:0;left:0;right:0;height:66px;padding-bottom:env(safe-area-inset-bottom);background:#151d2b;border-top:1px solid #303b50;z-index:21;justify-content:space-around;align-items:center}footer button{background:transparent;color:#aebbd0;padding:5px 10px;font-size:10px;display:flex;flex-direction:column;gap:3px}footer button span{font-size:20px}footer button.active{color:#60d8ce}.desktopHelp{display:none}}
+@media(min-width:900px){.cover{height:175px}}
+</style></head>
+<body><div id="app">
+<header><div class="brand">BLOCK<span>WORLD</span></div><input id="search" class="search" placeholder="🔎  Поиск игр и миров"><div class="profile"><div class="avatarIcon">🙂</div><span class="profileName" id="profileName">Игрок</span></div></header>
+<div class="layout"><aside><button class="active" data-page="home"><span class="navIcon">🏠</span>Главная</button><button data-page="discover"><span class="navIcon">🎮</span>Игры</button><button data-page="studio"><span class="navIcon">🛠️</span>Мастерская</button><button data-page="avatar"><span class="navIcon">🙂</span>Аватар</button></aside>
 <main>
-<div id="scene"></div>
-<div id="hud">
- <div id="topbar"><div class="pill" id="modeLabel">🌎 Режим: Исследование</div><div class="pill" id="playerLabel">👤 Игрок</div></div>
- <div class="pill" id="hint">Двигайся кнопками. Нажми «Строить», чтобы создавать мир.</div>
- <div id="editor"><button id="buildBtn">🧱 Строить</button></div>
- <div id="controls">
-  <div class="pad"><button class="up" data-move="forward">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="back">▼</button><button class="right" data-move="right">▶</button></div>
-  <div class="actions"><button id="jumpBtn">⬆ Прыжок</button><button id="placeBtn">＋ Блок</button></div>
- </div>
-</div>
-<section class="sheet" id="discover">
- <h2>🎮 Открывай миры</h2><p style="color:var(--muted)">Пока здесь демонстрационные миры. Позже добавим публикацию и совместную игру.</p>
- <div class="grid">
-  <div class="tile"><div class="art">🏝️</div><div class="body"><b>Остров приключений</b><p>Исследование · 3D-мир</p><button class="primary" onclick="loadPreset('island')">Играть</button></div></div>
-  <div class="tile"><div class="art">🌆</div><div class="body"><b>Неоновый город</b><p>Город · Песочница</p><button class="primary" onclick="loadPreset('city')">Играть</button></div></div>
-  <div class="tile"><div class="art">🌲</div><div class="body"><b>Лесная поляна</b><p>Природа · Строительство</p><button class="primary" onclick="loadPreset('forest')">Играть</button></div></div>
- </div>
- <div class="row"><button onclick="closeSheets()">← Вернуться в мир</button></div>
-</section>
-<section class="sheet" id="avatar">
- <h2>🧍 Мой аватар</h2><p style="color:var(--muted)">Настрой внешний вид персонажа.</p>
- <label>Имя игрока</label><input class="field" id="nameInput" maxlength="18" placeholder="Например, Builder123">
- <div class="row"><button onclick="setAvatarColor('#48c9b0')">🟢 Мятный</button><button onclick="setAvatarColor('#f2b84b')">🟡 Золотой</button><button onclick="setAvatarColor('#ed7198')">🌸 Розовый</button><button onclick="setAvatarColor('#8b7cff')">🟣 Фиолетовый</button></div>
- <button class="primary" onclick="saveProfile()">Сохранить профиль</button>
- <div class="row"><button onclick="closeSheets()">← Вернуться в мир</button></div>
-</section>
-<section class="sheet" id="create">
- <h2>🧱 Мастерская</h2><p style="color:var(--muted)">Строй собственную карту прямо на телефоне.</p>
- <div class="row"><button class="active" id="addMode">＋ Добавлять блоки</button><button id="removeMode">－ Удалять блоки</button></div>
- <div class="row"><button onclick="chooseBlock('#4cc9a8')">🟩 Трава</button><button onclick="chooseBlock('#9ba8bd')">⬜ Камень</button><button onclick="chooseBlock('#e7ad55')">🟨 Песок</button><button onclick="chooseBlock('#648fe8')">🟦 Вода</button></div>
- <div class="row"><button class="primary" onclick="saveWorld()">💾 Сохранить мир</button><button onclick="resetWorld()">↻ Очистить карту</button></div>
- <p style="font-size:12px;color:var(--muted)">Выбери режим и цвет, затем нажимай «＋ Блок» или касайся площадки в 3D-мире. Сохранение работает на этом устройстве.</p>
- <div class="row"><button onclick="closeSheets()">← Вернуться в мир</button></div>
-</section>
-<div id="toast"></div>
-</main>
-<nav>
- <button class="active" data-tab="home"><b>🌎</b>Мир</button>
- <button data-tab="discover"><b>🎮</b>Игры</button>
- <button data-tab="create"><b>🧱</b>Создать</button>
- <button data-tab="avatar"><b>🧍</b>Аватар</button>
-</nav>
-</div>
+<section class="panel active" id="home"><div class="welcome"><div><h1>Что будем играть?</h1><p>Выбирай мир и отправляйся в приключение.</p></div><button class="primary" onclick="showPage('discover')">Все игры →</button></div><div class="sectionHead"><h2>⭐ Популярное</h2></div><div class="games" id="featured"></div></section>
+<section class="panel" id="discover"><div class="welcome"><div><h1>Каталог игр</h1><p>Открывай новые миры и исследуй их.</p></div></div><div class="chips" id="filters"><button class="active" data-filter="Все">Все</button><button data-filter="Приключения">Приключения</button><button data-filter="Обби">Обби</button><button data-filter="Ролевые">Ролевые</button><button data-filter="Хоррор">Хоррор</button><button data-filter="Гонки">Гонки</button></div><div class="games" id="allGames"></div><div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос.</div></section>
+<section class="panel" id="studio"><div class="welcome"><div><h1>Мастерская</h1><p>Создание миров — отдельно от обычных игр.</p></div></div><div class="studioBox"><h2>🛠️ Создай собственный мир</h2><p>В BlockWorld можно будет делать свои карты и публиковать их в каталоге. В игровых режимах строительство отключено — здесь будет отдельный редактор.</p><button class="primary" onclick="toast('Редактор миров добавим следующим обновлением')">Открыть редактор</button></div></section>
+<section class="panel" id="avatar"><div class="welcome"><div><h1>Мой аватар</h1><p>Настрой имя своего персонажа.</p></div></div><div class="studioBox"><label>Имя игрока</label><input id="nameInput" class="field" maxlength="18" placeholder="Игрок"><button class="primary" onclick="saveName()">Сохранить</button></div></section>
+</main></div>
+<footer><button class="active" data-page="home"><span>🏠</span>Главная</button><button data-page="discover"><span>🎮</span>Игры</button><button data-page="studio"><span>🛠️</span>Создать</button><button data-page="avatar"><span>🙂</span>Аватар</button></footer></div>
+<div id="gameScreen"><div id="gameCanvas"></div><div id="gameTop"><div class="gamePill" id="gameTitle">🌴 Остров приключений</div><div class="gamePill"><button onclick="leaveGame()">✕ Выйти</button></div></div><div class="gameHint" id="gameHint">Исследуй мир · Прыгай и гуляй</div><div class="mobileControls"><div class="dpad"><button class="up" data-move="forward">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="back">▼</button><button class="right" data-move="right">▶</button></div><div class="actionButtons"><button id="jump">⬆ Прыжок</button><button id="interact">✦ Действие</button></div></div><div class="desktopHelp">WASD / стрелки — движение · Пробел — прыжок · Shift — бег · Esc — выход</div></div><div id="toast"></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const root=document.querySelector('#scene');
-const scene=new THREE.Scene();scene.background=new THREE.Color('#91c9ed');scene.fog=new THREE.Fog('#91c9ed',18,48);
-const camera=new THREE.PerspectiveCamera(58,root.clientWidth/root.clientHeight,.1,100);camera.position.set(7,8,11);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(root.clientWidth,root.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x61758b,2));
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(6,12,7);sun.castShadow=true;scene.add(sun);
-const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.82});
-const groundMat=mat('#69bd72');const ground=new THREE.Mesh(new THREE.BoxGeometry(30,.5,30),groundMat);ground.position.y=-.3;ground.receiveShadow=true;scene.add(ground);
-const grid=new THREE.GridHelper(30,30,'#d7f4df','#a4d5b2');grid.position.y=-.04;scene.add(grid);
-const blocks=[];let selectedColor='#4cc9a8',buildMode=false,removeMode=false,avatarColor='#48c9b0';
-const blockGeo=new THREE.BoxGeometry(1,1,1);
-function addBlock(x,y,z,color=selectedColor,save=true){const m=new THREE.Mesh(blockGeo,mat(color));m.position.set(x,y+.5,z);m.castShadow=true;m.receiveShadow=true;m.userData.isBlock=true;scene.add(m);blocks.push(m);if(save)persist();}
-function removeBlock(m){scene.remove(m);const i=blocks.indexOf(m);if(i>=0)blocks.splice(i,1);persist();}
-function persist(){localStorage.setItem('bw_blocks',JSON.stringify(blocks.map(b=>({x:b.position.x,y:b.position.y-.5,z:b.position.z,c:'#'+b.material.color.getHexString()}))));}
-function loadSaved(){try{JSON.parse(localStorage.getItem('bw_blocks')||'[]').forEach(b=>addBlock(b.x,b.y,b.z,b.c,false))}catch{}}
-const avatar=new THREE.Group();
-const body=new THREE.Mesh(new THREE.BoxGeometry(.8,1,.45),mat(avatarColor));body.position.y=1.15;body.castShadow=true;avatar.add(body);
-const head=new THREE.Mesh(new THREE.BoxGeometry(.68,.68,.68),mat('#f2c9a5'));head.position.y=2;head.castShadow=true;avatar.add(head);
-const legs=[];for(let x of [-.22,.22]){const l=new THREE.Mesh(new THREE.BoxGeometry(.25,.65,.3),mat('#34415e'));l.position.set(x,.35,0);l.castShadow=true;avatar.add(l);legs.push(l)}
-const eyeMat=mat('#172033');for(let x of [-.15,.15]){const e=new THREE.Mesh(new THREE.BoxGeometry(.07,.07,.03),eyeMat);e.position.set(x,2.05,-.35);avatar.add(e)}
-avatar.position.set(0,0,2);scene.add(avatar);
-function setAvatarColor(c){avatarColor=c;body.material.color.set(c);toast('Цвет аватара изменён')}
-let playerName=localStorage.getItem('bw_name')||'Игрок';document.querySelector('#playerLabel').textContent='👤 '+playerName;document.querySelector('#nameInput').value=playerName;
-function move(dx,dz){avatar.position.x=Math.max(-13,Math.min(13,avatar.position.x+dx));avatar.position.z=Math.max(-13,Math.min(13,avatar.position.z+dz));if(dx||dz)avatar.rotation.y=Math.atan2(dx,dz);camera.position.x=avatar.position.x+7;camera.position.z=avatar.position.z+9;camera.lookAt(avatar.position.x,1,avatar.position.z)}
-let jump=0;function doJump(){if(jump===0){jump=1;const start=performance.now();function anim(t){const p=Math.min(1,(t-start)/550);avatar.position.y=Math.sin(p*Math.PI)*1.5;if(p<1)requestAnimationFrame(anim);else{avatar.position.y=0;jump=0}}requestAnimationFrame(anim)}}
-const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
-function interactAt(x,y){pointer.set(x,y);ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects([...blocks,ground]);if(!hits.length)return;const h=hits[0];if(h.object.userData.isBlock&&removeMode){removeBlock(h.object);toast('Блок удалён');return}if(buildMode){const p=h.point.clone().add(h.face.normal.clone().multiplyScalar(.5));addBlock(Math.round(p.x),Math.max(0,Math.round(p.y-.5)),Math.round(p.z));toast('Блок установлен')}}
-renderer.domElement.addEventListener('pointerdown',e=>{if(buildMode){const r=renderer.domElement.getBoundingClientRect();interactAt((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1))}});
-document.querySelectorAll('[data-move]').forEach(btn=>{let timer;const dir=btn.dataset.move;const fn=()=>{const v={forward:[0,-.55],back:[0,.55],left:[-.55,0],right:[.55,0]}[dir];move(...v)};btn.addEventListener('pointerdown',e=>{e.preventDefault();fn();timer=setInterval(fn,90)});['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,()=>clearInterval(timer)))});
-document.querySelector('#jumpBtn').onclick=doJump;
-document.querySelector('#placeBtn').onclick=()=>{if(!buildMode){toast('Сначала включи режим «Строить»');return}addBlock(Math.round(avatar.position.x),0,Math.round(avatar.position.z)-1);};
-document.querySelector('#buildBtn').onclick=()=>{buildMode=!buildMode;document.querySelector('#buildBtn').classList.toggle('active',buildMode);document.querySelector('#modeLabel').textContent=buildMode?'🧱 Режим: Строительство':'🌎 Режим: Исследование';document.querySelector('#hint').textContent=buildMode?'Касайся площадки, чтобы ставить блоки.':'Двигайся кнопками и исследуй мир.';toast(buildMode?'Строительство включено':'Исследование включено')};
-function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1600)}
-window.toast=toast;window.setAvatarColor=setAvatarColor;
-function showSheet(id){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('show'));document.querySelector('#'+id)?.classList.add('show')}
-window.closeSheets=()=>document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('show'));
-document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const tab=b.dataset.tab;if(tab==='home')closeSheets();else showSheet(tab)});
-document.querySelector('#addMode').onclick=()=>{removeMode=false;buildMode=true;document.querySelector('#addMode').classList.add('active');document.querySelector('#removeMode').classList.remove('active');document.querySelector('#buildBtn').classList.add('active');document.querySelector('#modeLabel').textContent='🧱 Режим: Строительство'};
-document.querySelector('#removeMode').onclick=()=>{removeMode=true;buildMode=true;document.querySelector('#removeMode').classList.add('active');document.querySelector('#addMode').classList.remove('active');toast('Касайся блоков, чтобы удалять')};
-window.chooseBlock=c=>{selectedColor=c;toast('Выбран цвет блока')};
-window.saveWorld=()=>{persist();toast('Мир сохранён на устройстве')};
-window.resetWorld=()=>{[...blocks].forEach(removeBlock);toast('Карта очищена')};
-window.saveProfile=()=>{playerName=document.querySelector('#nameInput').value.trim()||'Игрок';localStorage.setItem('bw_name',playerName);document.querySelector('#playerLabel').textContent='👤 '+playerName;toast('Профиль сохранён')};
-window.loadPreset=(kind)=>{[...blocks].forEach(b=>{scene.remove(b);blocks.splice(blocks.indexOf(b),1)});if(kind==='island'){for(let x=-4;x<=4;x++)for(let z=-4;z<=4;z++)if(Math.random()>.13)addBlock(x,0,z,Math.random()>.2?'#59b96d':'#d9c27d',false);for(let i=0;i<5;i++)addBlock(Math.round(Math.random()*7-3),1,Math.round(Math.random()*7-3),'#8b6848',false)}if(kind==='city'){for(let x=-4;x<=4;x+=2)for(let z=-4;z<=4;z+=2){const h=1+Math.floor(Math.random()*4);for(let y=0;y<h;y++)addBlock(x,y,z,['#788cae','#9b83d8','#e6a35c'][Math.floor(Math.random()*3)],false)}}if(kind==='forest'){for(let i=0;i<18;i++){let x=Math.round(Math.random()*14-7),z=Math.round(Math.random()*14-7);addBlock(x,0,z,'#4eaa67',false);addBlock(x,1,z,'#79543d',false);addBlock(x,2,z,'#2d8d59',false)}}persist();closeSheets();document.querySelector('nav [data-tab=home]').click();toast('Мир загружен')};
-loadSaved();
-function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
-function resize(){const w=root.clientWidth,h=root.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(root);
-</script>
-</body></html>
+const games=[
+{id:'island',name:'Остров приключений',category:'Приключения',desc:'Исследуй тропический остров',emoji:'🏝️',art:'island',rating:'⭐ 4.9'},
+{id:'city',name:'Неоновый город',category:'Ролевые',desc:'Гуляй по большому городу',emoji:'🌆',art:'city',rating:'⭐ 4.8'},
+{id:'obby',name:'Башня испытаний',category:'Обби',desc:'Прыгай по платформам к вершине',emoji:'🏰',art:'obby',rating:'⭐ 4.9'},
+{id:'forest',name:'Тайный лес',category:'Приключения',desc:'Найди секреты среди деревьев',emoji:'🌲',art:'forest',rating:'⭐ 4.7'},
+{id:'race',name:'Скоростная трасса',category:'Гонки',desc:'Беги по трассе и собирай звёзды',emoji:'🏎️',art:'race',rating:'⭐ 4.6'},
+{id:'horror',name:'Тёмный коридор',category:'Хоррор',desc:'Исследуй загадочное место',emoji:'👻',art:'horror',rating:'⭐ 4.8'}
+];
+const card=g=>`<article class="gameCard"><div class="cover ${g.art}"><span>${g.emoji}</span></div><div class="cardBody"><h3>${g.name}</h3><div class="meta">${g.category} · ${g.desc}</div><div class="cardFoot"><span class="rating">${g.rating}</span><button class="play" onclick="playGame('${g.id}')">Играть</button></div></div></article>`;
+document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');
+function renderGames(){const q=document.querySelector('#search').value.toLowerCase();const f=document.querySelector('#filters .active')?.dataset.filter||'Все';const list=games.filter(g=>(f==='Все'||g.category===f)&&(g.name+' '+g.desc+' '+g.category).toLowerCase().includes(q));document.querySelector('#allGames').innerHTML=list.map(card).join('');document.querySelector('#empty').style.display=list.length?'none':'block'}
+document.querySelector('#search').addEventListener('input',()=>{showPage('discover');renderGames()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderGames()});
+window.showPage=id=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelector('#'+id).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='discover')renderGames()};
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+let playerName=localStorage.getItem('bw_name')||'Игрок';document.querySelector('#profileName').textContent=playerName;document.querySelector('#nameInput').value=playerName;
+window.saveName=()=>{playerName=document.querySelector('#nameInput').value.trim()||'Игрок';localStorage.setItem('bw_name',playerName);document.querySelector('#profileName').textContent=playerName;toast('Имя сохранено')};
+let renderer,scene,camera,avatar,body,legs=[],arms=[],gameFrame=0,gameActive=false,moveState={forward:false,back:false,left:false,right:false},keys={},jumping=false,vertical=0,walkPhase=0,speedBoost=false,currentGame=null,interactables=[];
+const gameRoot=document.querySelector('#gameCanvas');
+function material(c){return new THREE.MeshStandardMaterial({color:c,roughness:.85})}
+function box(x,y,z,sx,sy,sz,c){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+function makePlayer(){avatar=new THREE.Group();body=box(0,1.25,0,.72,.9,.42,'#3bc7b5');avatar.add(body);const head=new THREE.Mesh(new THREE.BoxGeometry(.62,.62,.62),material('#f0c6a2'));head.position.y=2.08;head.castShadow=true;avatar.add(head);const face=material('#172033');for(const x of [-.14,.14]){const eye=new THREE.Mesh(new THREE.BoxGeometry(.065,.07,.025),face);eye.position.set(x,2.13,-.315);avatar.add(eye)}legs=[];arms=[];for(const x of [-.2,.2]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.23,.7,.25),material('#34435f'));leg.position.set(x,.35,0);leg.castShadow=true;avatar.add(leg);legs.push(leg);const arm=new THREE.Mesh(new THREE.BoxGeometry(.2,.68,.22),material('#e6b995'));arm.position.set(x*.0+(x<0?-.49:.49),1.3,0);arm.castShadow=true;avatar.add(arm);arms.push(arm)}avatar.position.set(0,0,4);scene.add(avatar)}
+function tree(x,z){const trunk=box(x,.8,z,.5,1.6,.5,'#79543b');const crown=box(x,2,z,2.1,2.1,2.1,'#268b59');}
+function buildWorld(id){scene=new THREE.Scene();let sky=id==='horror'?'#252c40':id==='city'?'#7c91bd':'#92cfee';scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,35,90);scene.add(new THREE.HemisphereLight(0xffffff,0x65748a,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(8,18,10);sun.castShadow=true;scene.add(sun);interactables=[];
+if(id==='island'||id==='forest'){box(0,-.35,0,70,.7,70,id==='island'?'#d9c17d':'#4b9a58');if(id==='island'){box(0,-.8,0,80,1,80,'#287fa2');for(let i=0;i<15;i++)tree(Math.random()*36-18,Math.random()*36-18);for(let i=0;i<8;i++)box(Math.random()*26-13,.2,Math.random()*26-13,1,.4,1,'#f0df9a')}else{for(let i=0;i<38;i++)tree(Math.random()*42-21,Math.random()*42-21);for(let i=0;i<8;i++)box(Math.random()*22-11,.12,Math.random()*22-11,2,.25,2,'#b5a06b')}}
+if(id==='city'){box(0,-.4,0,70,.8,70,'#555d6e');box(0,.03,0,5,.08,70,'#e4cf72');for(let x=-25;x<=25;x+=8)for(let z=-24;z<=24;z+=12){if(Math.abs(x)<5)continue;const h=4+Math.random()*12;box(x,h/2,z,5,h,6,['#536b91','#7770a8','#a36e7c','#4c8192'][Math.floor(Math.random()*4)]);for(let y=2;y<h;y+=2)for(let dx of [-1,1])box(x+dx,y,z-3.06,.55,.65,.06,'#f6d88a')}}
+if(id==='obby'){box(0,-.4,0,50,.8,50,'#36445f');for(let i=0;i<17;i++){const x=(i%3-1)*4,z=-i*3;box(x,1+i*.55,z,3,.5,3,['#f4a44f','#ee6e7c','#8b72e8','#49c8bd'][i%4]);}box(0,6,-52,8,1,8,'#f3d36b')}
+if(id==='race'){box(0,-.4,0,70,.8,70,'#367c56');box(0,.05,0,12,.15,70,'#3b414b');for(let z=-32;z<35;z+=5)box(0,.14,z,1,.03,2,'#f8e8a2');for(let x of [-7,7])for(let z=-30;z<30;z+=10)box(x,.2,z,.3,.4,2,'#f3f4f6')}
+if(id==='horror'){box(0,-.4,0,45,.8,65,'#333747');for(let z=-25;z<30;z+=8){box(-8,3,z,1,6,8,'#202638');box(8,3,z,1,6,8,'#202638');box(0,6,z,17,1,8,'#252b3c');for(let x of [-7,7]){const lamp=new THREE.PointLight('#d6e2ff',.8,12);lamp.position.set(x,4,z);scene.add(lamp)}}}
+makePlayer()}
+function startRenderer(){if(!renderer){renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;gameRoot.appendChild(renderer.domElement)}resizeRenderer()}
+function resizeRenderer(){if(!renderer)return;const w=gameRoot.clientWidth||innerWidth,h=gameRoot.clientHeight||innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+window.playGame=id=>{currentGame=games.find(g=>g.id===id);document.querySelector('#gameTitle').textContent=currentGame.emoji+' '+currentGame.name;document.querySelector('#gameHint').textContent=currentGame.desc+' · Исследуй мир';document.querySelector('#gameScreen').style.display='block';document.body.style.overflow='hidden';camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,150);buildWorld(id);startRenderer();camera.position.set(7,7,11);camera.lookAt(0,1,0);gameActive=true;toast('Добро пожаловать в '+currentGame.name)};
+window.leaveGame=()=>{gameActive=false;document.querySelector('#gameScreen').style.display='none';document.body.style.overflow='';moveState={forward:false,back:false,left:false,right:false};keys={}};
+function doJump(){if(!jumping){jumping=true;vertical=7.2}}
+document.querySelector('#jump').onclick=doJump;document.querySelector('#interact').onclick=()=>toast('Здесь появятся предметы и задания мира');
+document.querySelectorAll('[data-move]').forEach(b=>{const d=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();moveState[d]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>moveState[d]=false))});
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'&&gameActive){e.preventDefault();doJump()}if(e.key==='Escape'&&gameActive)leaveGame()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function tick(){requestAnimationFrame(tick);if(!renderer||!gameActive)return;const forward=moveState.forward||keys.w||keys.arrowup,back=moveState.back||keys.s||keys.arrowdown,left=moveState.left||keys.a||keys.arrowleft,right=moveState.right||keys.d||keys.arrowright;let dx=(right?1:0)-(left?1:0),dz=(back?1:0)-(forward?1:0);const moving=dx!==0||dz!==0;if(moving){const len=Math.hypot(dx,dz);dx/=len;dz/=len;const running=keys.shift;const speed=running?.16:.105;avatar.position.x+=dx*speed;avatar.position.z+=dz*speed;avatar.rotation.y=Math.atan2(dx,dz);walkPhase+=running?.22:.15}else{walkPhase*=.8}legs.forEach((l,i)=>l.rotation.x=moving?Math.sin(walkPhase+(i*Math.PI))*.7:0);arms.forEach((a,i)=>a.rotation.x=moving?Math.sin(walkPhase+(i===0?0:Math.PI))*.55:0);if(jumping){avatar.position.y+=vertical*.016;vertical-=.34;if(avatar.position.y<=0){avatar.position.y=0;jumping=false;vertical=0}}const target=new THREE.Vector3(avatar.position.x+7,avatar.position.y+6,avatar.position.z+9);camera.position.lerp(target,.09);camera.lookAt(avatar.position.x,avatar.position.y+1,avatar.position.z);renderer.render(scene,camera)}
+tick();addEventListener('resize',resizeRenderer);
+function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1700)}window.toast=toast;
+</script></body></html>
