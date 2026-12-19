@@ -221,15 +221,15 @@ footer button span{color:inherit}
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const games=[
-{id:'island',name:'Остров приключений',category:'Приключения',desc:'Исследуй тропический остров',icon:'island',art:'island',rating:'4.9'},
-{id:'city',name:'Неоновый город',category:'Ролевые',desc:'Гуляй по большому городу',icon:'city',art:'city',rating:'4.8'},
-{id:'obby',name:'Башня испытаний',category:'Обби',desc:'Прыгай по платформам к вершине',icon:'obby',art:'obby',rating:'4.9'},
-{id:'forest',name:'Тайный лес',category:'Приключения',desc:'Найди секреты среди деревьев',icon:'forest',art:'forest',rating:'4.7'},
-{id:'race',name:'Скоростная трасса',category:'Гонки',desc:'Беги по трассе и собирай звёзды',icon:'race',art:'race',rating:'4.6'},
-{id:'horror',name:'Тёмный коридор',category:'Хоррор',desc:'Исследуй загадочное место',icon:'horror',art:'horror',rating:'4.8'},
-{id:'prison',name:'Побег из тюрьмы',category:'Приключения',desc:'Найди ключ, перехитри охрану и выберись на свободу',icon:'city',art:'prison',rating:'4.9'},
-{id:'zombie',name:'Зомби: Последняя ночь',category:'Выживание',desc:'Спасай выживших и продержись до рассвета',icon:'horror',art:'zombie',rating:'4.9'},
-{id:'rescue',name:'Спасательная операция',category:'Приключения',desc:'Найди пропавших жителей и выведи их из леса',icon:'forest',art:'rescue',rating:'4.8'}
+{id:'island',name:'Остров приключений',category:'Приключения',desc:'Исследуй тропический остров',icon:'island',art:'island'},
+{id:'city',name:'Неоновый город',category:'Ролевые',desc:'Гуляй по большому городу',icon:'city',art:'city'},
+{id:'obby',name:'Башня испытаний',category:'Обби',desc:'Прыгай по платформам к вершине',icon:'obby',art:'obby'},
+{id:'forest',name:'Тайный лес',category:'Приключения',desc:'Найди секреты среди деревьев',icon:'forest',art:'forest'},
+{id:'race',name:'Скоростная трасса',category:'Гонки',desc:'Беги по трассе и собирай звёзды',icon:'race',art:'race'},
+{id:'horror',name:'Тёмный коридор',category:'Хоррор',desc:'Исследуй загадочное место',icon:'horror',art:'horror'},
+{id:'prison',name:'Побег из тюрьмы',category:'Приключения',desc:'Найди ключ, перехитри охрану и выберись на свободу',icon:'city',art:'prison'},
+{id:'zombie',name:'Зомби: Последняя ночь',category:'Выживание',desc:'Спасай выживших и продержись до рассвета',icon:'horror',art:'zombie'},
+{id:'rescue',name:'Спасательная операция',category:'Приключения',desc:'Найди пропавших жителей и выведи их из леса',icon:'forest',art:'rescue'}
 ];
 function ratingData(id){try{return JSON.parse(localStorage.getItem('bw_ratings_'+id)||'[]')}catch{return []}}
 function rateGame(id,value){const votes=ratingData(id);if(localStorage.getItem('bw_voted_'+id)){toast('Ты уже оценил эту игру на этом устройстве');return}votes.push(value);localStorage.setItem('bw_ratings_'+id,JSON.stringify(votes));localStorage.setItem('bw_voted_'+id,'1');renderGames();document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');toast('Оценка сохранена')}
