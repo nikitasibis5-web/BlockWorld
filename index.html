@@ -1826,7 +1826,7 @@ function bwProjectSearchAll(){
   b.append(label,meta);b.type='button';b.addEventListener('click',()=>{
    if(typeof bwSaveActiveScript==='function')bwSaveActiveScript();
    if(hit.legacy)bwOpenLegacyScript(hit.pi);else bwOpenScript(hit.pi,hit.si);
-   const area=document.querySelector('#studioLua');if(area){const source=area.value,needleNow=sensitive?term:term.toLocaleLowerCase(),hay=sensitive?source:source.toLocaleLowerCase();let at=0;for(let n=1;n<hit.line;n++){at=source.indexOf('\n',at)+1;if(at===0)break}const found=hay.indexOf(needleNow,at);if(found>=0){area.focus();area.setSelectionRange(found,found+term.length);bwLuaGoToLine(hit.line)}}
+   const area=document.querySelector('#studioLua');if(area){const source=area.value,needleNow=sensitive?term:term.toLocaleLowerCase(),hay=sensitive?source:source.toLocaleLowerCase();let at=0;for(let n=1;n<hit.line;n++){at=source.indexOf('\n',at)+1;if(at===0)break}const found=hay.indexOf(needleNow,at);if(found>=0){bwLuaGoToLine(hit.line);area.focus();area.setSelectionRange(found,found+term.length);bwLuaUpdateCursorStatus()}}
    const panel=document.querySelector('#bwProjectSearchStatus');if(panel)panel.textContent='Открыт результат: '+hit.name+', строка '+hit.line;
   });list.append(b);
  });
