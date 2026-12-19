@@ -907,26 +907,27 @@ function bwToggleTest(force){
 window.bwStartPlayTest=()=>{
  const button=document.querySelector('#studioPlay');
  try{
+  if(!document.querySelector('#studio')?.classList.contains('active'))throw new Error('Сначала открой BlockWorld Studio');
+  if(!builderHost)throw new Error('Не найдено игровое поле #builderCanvas');
   if(!builderRenderer||!builderScene)builderInit();
-  if(!builderRenderer||!builderScene)throw new Error('3D-модуль не создал сцену');
+  if(!builderRenderer||!builderScene||!builderCamera)throw new Error('Не удалось создать 3D-сцену. Проверь подключение к Three.js');
+  builderLoopRunning=false;
   builderResize();
-  bwToggleTest();
+  if(!builderTestMode)bwToggleTest(true);else bwToggleTest(false);
+  if(!builderTestMode&&button.textContent!=='▶ Играть')throw new Error('Режим теста не запустился');
   if(builderTestMode){
-   button.textContent='■ Стоп тест';
-   button.setAttribute('aria-pressed','true');
+   button.textContent='■ Стоп тест';button.setAttribute('aria-pressed','true');
    document.body.classList.add('bwWorldTesting');
-   if(!builderLoopRunning)builderRenderLoop();
+   builderLoopRunning=false;builderRenderLoop();
+   if(!builderLoopRunning)throw new Error('Не удалось запустить цикл отрисовки');
    requestAnimationFrame(()=>{builderResize();builderRenderer.render(builderScene,builderCamera)});
   }else{
-   button.textContent='▶ Играть';
-   button.setAttribute('aria-pressed','false');
+   button.textContent='▶ Играть';button.setAttribute('aria-pressed','false');
   }
  }catch(err){
   console.error('BlockWorld play test:',err);
-  builderTestMode=false;
-  document.body.classList.remove('bwWorldTesting');
-  button.textContent='Ошибка теста';
-  button.title=err?.message||String(err);
+  builderTestMode=false;document.body.classList.remove('bwWorldTesting');
+  if(button){button.textContent='Ошибка — нажми ещё раз';button.title=err?.message||String(err)}
   alert('Не удалось запустить тест: '+(err?.message||String(err)));
  }
 };
@@ -1413,28 +1414,24 @@ document.addEventListener('keydown',e=>{
  }
 });
 </script><script>
-/* Reliable play-test click bridge: installed outside the ES module. */
+/* Reliable mobile/desktop play-test bridge. */
 (()=>{
- const bind=()=>{
-  const button=document.getElementById('studioPlay');
-  if(!button||button.dataset.playBridge==='1')return;
-  button.dataset.playBridge='1';
-  button.addEventListener('click',(event)=>{
-   event.preventDefault();
-   event.stopImmediatePropagation();
-   button.textContent='Запуск…';
-   button.removeAttribute('title');
-   requestAnimationFrame(()=>{
-    if(typeof window.bwStartPlayTest==='function')window.bwStartPlayTest();
-    else{
-     button.textContent='Модуль не загружен';
-     button.title='Перезагрузи страницу. Если повторится — сообщи об этом.';
-     alert('Редактор не загрузил 3D-модуль. Обнови страницу и попробуй ещё раз.');
-    }
-   });
-  },true);
+ let lastRun=0;
+ const run=(button)=>{
+  const now=Date.now();if(now-lastRun<650)return;lastRun=now;
+  button.textContent='Запуск…';button.removeAttribute('title');
+  requestAnimationFrame(()=>{
+   if(typeof window.bwStartPlayTest==='function')window.bwStartPlayTest();
+   else{button.textContent='Модуль не загружен';button.title='Three.js не загрузился';alert('3D-модуль не загрузился. Проверь интернет и обнови страницу.');}
+  });
  };
- bind();
- document.addEventListener('DOMContentLoaded',bind,{once:true});
+ document.addEventListener('pointerup',e=>{
+  const button=e.target?.closest?.('#studioPlay');if(!button)return;
+  e.preventDefault();e.stopImmediatePropagation();run(button);
+ },true);
+ document.addEventListener('click',e=>{
+  const button=e.target?.closest?.('#studioPlay');if(!button)return;
+  e.preventDefault();e.stopImmediatePropagation();run(button);
+ },true);
 })();
 </script></body></html>
