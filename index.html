@@ -212,9 +212,9 @@ function storyInteract(){
  if(!gameActive)return;
  if(currentGame?.id==='prison'){
   const p=avatar.position;
-  if(storyState===0&&Math.hypot(p.x+5,p.z+7)<2.5){storyState=1;const key=storyObjects.find(o=>o.userData.kind==='key');if(key)scene.remove(key);setQuest('Ключ найден! Подойди к охраннику и отвлеки его.');toast('Ты нашёл ключ от служебной двери.');return}
+  if(storyState===0&&Math.hypot(p.x+5,p.z+7)<2.5){storyState=1;const key=storyObjects.find(o=>o.userData.kind==='key');if(key){scene.remove(key);const ci=colliders.indexOf(key);if(ci>=0)colliders.splice(ci,1);}setQuest('Ключ найден! Подойди к охраннику и отвлеки его.');toast('Ты нашёл ключ от служебной двери.');return}
   if(storyState===1&&Math.hypot(p.x,p.z+3)<2.7){storyState=2;setQuest('Охранник отвлечён. Доберись до выхода в конце коридора!');toast('Охранник отвернулся — беги!');return}
-  if(storyState>=2&&Math.hypot(p.x,p.z+15)<3){storyState=3;setQuest('МИССИЯ ВЫПОЛНЕНА — ты сбежал из тюрьмы!');toast('Побег удался!');return}
+  if(storyState===2&&Math.hypot(p.x,p.z+15)<3){storyState=3;const door=storyObjects.find(o=>o.userData.kind==='door');if(door){scene.remove(door);const ci=colliders.indexOf(door);if(ci>=0)colliders.splice(ci,1)}setQuest('Дверь открыта! Добеги до выхода за воротами.');toast('Дверь открыта! Беги!');return}if(storyState===3&&p.z<-18){storyState=4;setQuest('МИССИЯ ВЫПОЛНЕНА — ты сбежал из тюрьмы!');toast('Побег удался!');return}
   toast(storyState===0?'Сначала найди ключ в камере.':storyState===1?'Подойди к охраннику.':'Ищи выход впереди.');return;
  }
  if(currentGame?.id==='rescue'){
@@ -238,9 +238,9 @@ if(id==='prison'){
  box(0,-.4,0,34,.8,42,'#59616b');
  // cell blocks and corridor walls
  box(-8,2,-2,1,4,28,'#87909a');box(8,2,-2,1,4,28,'#87909a');
- box(0,2,-11,16,4,1,'#87909a');box(-4,2,9,8,4,1,'#87909a');box(4,2,9,8,4,1,'#87909a');
+ box(-5.5,2,-11,5,4,1,'#87909a');box(5.5,2,-11,5,4,1,'#87909a');box(0,3.7,-11,6,.6,1,'#87909a');box(-4,2,9,8,4,1,'#87909a');box(4,2,9,8,4,1,'#87909a');
  for(let z=-8;z<8;z+=2){box(-3,1.6,z,.12,3.2,.12,'#c4ccd4');box(-1,1.6,z,.12,3.2,.12,'#c4ccd4')}
- box(0,1.5,-15,5,3,.5,'#b2bdc9');box(0,3,-15,5,.15,.7,'#e5b95c');
+ const prisonDoor=box(0,1.5,-15,5,3,.5,'#b2bdc9');prisonDoor.userData.kind='door';storyObjects.push(prisonDoor);box(0,3,-15,5,.15,.7,'#e5b95c');
  const key=box(-5,.35,-7,.35,.12,.18,'#f4d34e');key.userData.kind='key';storyObjects.push(key);
  const guard=makeNPC(0,-3,'#a83d4b','#293a59');storyNPCs.push(guard);
  box(-6,.15,5,3,.3,2,'#7d8792');box(6,.15,5,3,.3,2,'#7d8792');
