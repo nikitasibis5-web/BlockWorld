@@ -44,6 +44,62 @@ aside{background:#111d30;border-color:#293d59}aside button{border-radius:12px}
 footer{background:#111d30ee;backdrop-filter:blur(15px);border-color:#293d59}
 .authCard{background:linear-gradient(145deg,#1e304a,#142137);border-color:#3c587c}
 @media(max-width:560px){.cover{height:118px}.cover svg{width:61px;height:61px}.games{gap:11px}.cardBody{padding:11px}.gamePill{padding:8px 9px;font-size:12px}.gamePill button{font-size:12px;padding:7px 9px}.dpad{grid-template-columns:49px 49px 49px;grid-template-rows:49px 49px}.actionButtons button{min-width:78px;padding:11px 9px}}
+
+/* Major UI + gameplay update */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+button{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{background:#0a1020;background-image:radial-gradient(ellipse at 12% 0%,#18365a 0,transparent 35%),radial-gradient(ellipse at 95% 35%,#17294a 0,transparent 32%)}
+header{height:72px;padding:0 28px;background:#0c1729ed;border-bottom:1px solid #293d5a}
+.brand{font-size:25px;letter-spacing:-1.5px}
+.layout{max-width:1800px;margin:auto;width:100%}
+aside{width:235px;padding:28px 16px;background:#0c1729;border-right:1px solid #243852}
+aside button{padding:15px 17px;margin:5px 0;border-radius:14px;font-size:14px}
+aside button.active{background:linear-gradient(100deg,#2365b6,#254c7c);box-shadow:0 8px 22px #1459a333}
+main{padding:34px 38px;max-width:1600px}
+.welcome{padding:26px 28px;border-radius:22px;background:linear-gradient(115deg,#1b3a61,#1b2b49 58%,#25304c);border:1px solid #36567c;box-shadow:0 16px 45px #0003}
+.welcome h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.6px}
+.welcome p{font-size:14px}
+.sectionHead{margin-top:32px}
+.games{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gameCard{border-radius:20px;background:#131f33;border-color:#2c4261;box-shadow:0 12px 30px #0003}
+.gameCard:hover{transform:translateY(-5px);border-color:#5a91d4}
+.cover{height:185px}
+.cardBody{padding:17px}
+.cardBody h3{font-size:17px}
+.meta{font-size:12px;line-height:1.5;min-height:34px}
+.play{padding:10px 18px;border-radius:11px}
+#settingsOpen{display:inline-flex;align-items:center;gap:8px;background:#1b2d47;border:1px solid #395577;padding:10px 13px}
+#settingsOpen svg{width:18px;height:18px}
+.profile{margin-left:0}
+.settingsOverlay{position:fixed;inset:0;z-index:90;background:#050b16c9;backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px}
+.settingsOverlay.show{display:flex}
+.settingsCard{width:min(100%,560px);max-height:min(88dvh,760px);overflow:auto;background:linear-gradient(145deg,#1a2b45,#101c30);border:1px solid #3c587a;border-radius:24px;padding:23px;box-shadow:0 30px 90px #0009}
+.settingsHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.settingsHead h2{margin:0;font-size:24px}
+.settingsClose{width:40px;height:40px;padding:0;font-size:20px}
+.settingsGroup{padding:16px 0;border-top:1px solid #31445f}
+.settingsGroup h3{font-size:14px;margin:0 0 12px;color:#a9c9f3;text-transform:uppercase;letter-spacing:.7px}
+.settingRow{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0}
+.settingRow strong{display:block;font-size:14px}.settingRow small{display:block;color:#91a3bc;font-size:11px;margin-top:4px}
+.settingRow select{background:#0d192b;color:#f4f7ff;border:1px solid #3a5272;border-radius:10px;padding:10px;max-width:170px}
+.settingRow input[type=range]{width:145px;accent-color:#58a6ff}
+.toggle{width:48px;height:27px;border-radius:20px;background:#3a4b63;padding:3px;flex:none}
+.toggle:after{content:"";display:block;width:21px;height:21px;border-radius:50%;background:white;transition:.2s}
+.toggle.on{background:#2879df}.toggle.on:after{transform:translateX(21px)}
+.settingsFoot{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}
+#gameTop{padding:16px 18px}
+#gameScreen{background:#101a2b}
+.gamePill{background:#0b172be8;border-color:#55769e88}
+.mobileControls{bottom:max(24px,env(safe-area-inset-bottom));}
+.dpad{grid-template-columns:58px 58px 58px;grid-template-rows:58px 58px;gap:5px}
+.dpad button{border-radius:17px;background:#142944d9;border:1px solid #a6cfff66;box-shadow:0 8px 22px #0005}
+.actionButtons button{border-radius:50px;min-width:92px;min-height:52px;background:#1d68b8e8;border:1px solid #b4d7ff88;box-shadow:0 8px 25px #0006}
+#runButton{background:#243d5d}
+#runButton.active{background:#2375c9}
+.desktopHelp{background:#0b172be8;border:1px solid #55769e55}
+@media(max-width:850px){aside{width:76px}aside button{font-size:0}aside .navIcon{width:auto}main{padding:22px}}
+@media(max-width:560px){header{height:60px;padding:0 12px;gap:9px}.brand{font-size:18px}.search{flex:1}.profile{padding:5px}.layout{min-height:calc(100dvh - 60px)}main{padding:15px 12px 88px}.welcome{padding:20px 17px;border-radius:18px;display:block}.welcome h1{font-size:27px}.welcome>button{margin-top:14px}.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:112px}.cover svg{width:58px;height:58px}.cardBody{padding:10px}.cardBody h3{font-size:13px}.meta{font-size:10px;min-height:42px}.play{font-size:11px;padding:8px 10px}.rating{font-size:10px}.settingsCard{padding:17px;border-radius:19px}.settingsHead h2{font-size:21px}.settingRow strong{font-size:13px}.settingRow select{max-width:135px}.dpad{grid-template-columns:50px 50px 50px;grid-template-rows:50px 50px}.actionButtons button{min-width:79px;min-height:48px;font-size:12px}footer{height:66px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -65,7 +121,7 @@ footer{background:#111d30ee;backdrop-filter:blur(15px);border-color:#293d59}
 <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 8V3m0 0h5M4 3l4 4a8 8 0 1 1-2 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="app">
-<header><div class="brand">BLOCK<span>WORLD</span></div><input id="search" class="search" placeholder="Поиск игр и миров"><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
+<header><div class="brand">BLOCK<span>WORLD</span></div><input id="search" class="search" placeholder="Поиск игр и миров"><button id="settingsOpen" type="button" aria-label="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg><span>Настройки</span></button><div class="profile" id="profileButton" role="button" tabindex="0"><div class="avatarIcon"><svg class="controlSvg"><use href="#i-user"/></svg></div><div class="profileText"><span class="profileName" id="profileName">Гость</span><span id="profileBadge"></span></div></div></header>
 <div class="layout"><aside><button class="active" data-page="home"><span class="navIcon"><svg><use href="#i-home"/></svg></span>Главная</button><button data-page="discover"><span class="navIcon"><svg><use href="#i-game"/></svg></span>Игры</button><button data-page="studio"><span class="navIcon"><svg><use href="#i-tools"/></svg></span>Мастерская</button><button data-page="avatar"><span class="navIcon"><svg><use href="#i-user"/></svg></span>Аватар</button></aside>
 <main>
 <section class="panel active" id="home"><div class="welcome"><div><h1>Что будем играть?</h1><p>Выбирай мир и отправляйся в приключение.</p></div><button class="primary" onclick="showPage('discover')">Все игры →</button></div><div class="sectionHead"><h2>Популярное</h2></div><div class="games" id="featured"></div></section>
@@ -74,7 +130,17 @@ footer{background:#111d30ee;backdrop-filter:blur(15px);border-color:#293d59}
 <section class="panel" id="avatar"><div class="welcome"><div><h1>Мой аватар</h1><p>Настрой имя своего персонажа.</p></div></div><div class="studioBox"><label>Имя игрока</label><input id="nameInput" class="field" maxlength="18" placeholder="Игрок"><button class="primary" onclick="saveName()">Сохранить</button></div></section>
 </main></div>
 <footer><button class="active" data-page="home"><svg><use href="#i-home"/></svg>Главная</button><button data-page="discover"><svg><use href="#i-game"/></svg>Игры</button><button data-page="studio"><svg><use href="#i-tools"/></svg>Создать</button><button data-page="avatar"><svg><use href="#i-user"/></svg>Аватар</button></footer></div>
-<div id="gameScreen"><div id="gameCanvas"></div><div id="gameTop"><div class="gamePill" id="gameTitle">Остров приключений</div><div class="gamePill"><button class="iconBtn" id="rotateScreen"><svg class="controlSvg"><use href="#i-rotate"/></svg> Экран</button><button onclick="leaveGame()">Выйти</button></div></div><div class="gameHint" id="gameHint">Исследуй мир · Прыгай и гуляй</div><div class="mobileControls"><div class="dpad"><button class="up" data-move="forward"><svg class="controlSvg"><use href="#i-arrow-up"/></svg></button><button class="left" data-move="left"><svg class="controlSvg"><use href="#i-arrow-left"/></svg></button><button class="down" data-move="back"><svg class="controlSvg"><use href="#i-arrow-down"/></svg></button><button class="right" data-move="right"><svg class="controlSvg"><use href="#i-arrow-right"/></svg></button></div><div class="actionButtons"><button id="runButton">Бег</button><button id="jump">Прыжок</button></div></div><div class="desktopHelp">WASD / стрелки — движение · Пробел — прыжок · Shift — бег · Esc — выход</div></div><div id="toast"></div><div class="authOverlay" id="authOverlay"><div class="authCard"><div class="authBrand">BLOCK<span>WORLD</span></div><h2 id="authTitle">Добро пожаловать!</h2><p id="authSubtitle">Создай аккаунт, чтобы сохранить профиль.</p><form id="authForm"><label>Имя игрока</label><input class="field" id="authName" maxlength="18" autocomplete="username" placeholder="Например, Player123" required><label>Пароль</label><input class="field" id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов" required><div class="authError" id="authError"></div><div class="authActions"><button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button></div></form><button class="authSwitch" id="authSwitch">Уже есть аккаунт? Войти</button><p class="authNote">Тестовая локальная регистрация: аккаунт хранится только в этом браузере и пока не синхронизируется между устройствами.</p></div></div>
+<div id="gameScreen"><div id="gameCanvas"></div><div id="gameTop"><div class="gamePill" id="gameTitle">Остров приключений</div><div class="gamePill"><button class="iconBtn" id="rotateScreen"><svg class="controlSvg"><use href="#i-rotate"/></svg> Экран</button><button onclick="leaveGame()">Выйти</button></div></div><div class="gameHint" id="gameHint">Исследуй мир · Прыгай и гуляй</div><div class="mobileControls"><div class="dpad"><button class="up" data-move="forward"><svg class="controlSvg"><use href="#i-arrow-up"/></svg></button><button class="left" data-move="left"><svg class="controlSvg"><use href="#i-arrow-left"/></svg></button><button class="down" data-move="back"><svg class="controlSvg"><use href="#i-arrow-down"/></svg></button><button class="right" data-move="right"><svg class="controlSvg"><use href="#i-arrow-right"/></svg></button></div><div class="actionButtons"><button id="runButton">Бег</button><button id="jump">Прыжок</button></div></div><div class="desktopHelp">WASD / стрелки — движение · Пробел — прыжок · Shift — бег · Esc — выход</div></div>
+<div class="settingsOverlay" id="settingsOverlay"><div class="settingsCard"><div class="settingsHead"><div><div class="authBrand">BLOCK<span>WORLD</span></div><h2>Настройки</h2></div><button class="settingsClose" id="settingsClose">×</button></div>
+<div class="settingsGroup"><h3>Графика</h3><div class="settingRow"><div><strong>Качество графики</strong><small>Детализация и плавность игры</small></div><select id="qualitySelect"><option value="low">Низкое</option><option value="medium">Среднее</option><option value="high">Высокое</option><option value="ultra">Ультра</option><option value="auto">Авто</option></select></div>
+<div class="settingRow"><div><strong>Тени</strong><small>Реалистичные тени объектов</small></div><button class="toggle on" id="shadowsToggle" aria-label="Тени"></button></div>
+<div class="settingRow"><div><strong>Дальность прорисовки</strong><small>Дальность видимости мира</small></div><select id="viewSelect"><option value="45">Близко</option><option value="75">Средне</option><option value="110">Далеко</option><option value="160">Очень далеко</option></select></div></div>
+<div class="settingsGroup"><h3>Камера и управление</h3><div class="settingRow"><div><strong>Чувствительность камеры</strong><small>Скорость поворота камеры</small></div><input id="sensitivityRange" type="range" min="2" max="16" value="6"></div>
+<div class="settingRow"><div><strong>Поле зрения</strong><small>Угол обзора камеры</small></div><input id="fovRange" type="range" min="55" max="90" value="70"></div>
+<div class="settingRow"><div><strong>Автобег</strong><small>Переключатель бега в игре</small></div><button class="toggle" id="autoRunToggle" aria-label="Автобег"></button></div></div>
+<div class="settingsGroup"><h3>Интерфейс</h3><div class="settingRow"><div><strong>Уменьшить эффекты</strong><small>Для более слабых устройств</small></div><button class="toggle" id="reducedToggle" aria-label="Уменьшить эффекты"></button></div></div>
+<div class="settingsFoot"><button id="settingsReset">Сбросить</button><button class="primary" id="settingsDone">Готово</button></div></div></div>
+<div id="toast"></div><div class="authOverlay" id="authOverlay"><div class="authCard"><div class="authBrand">BLOCK<span>WORLD</span></div><h2 id="authTitle">Добро пожаловать!</h2><p id="authSubtitle">Создай аккаунт, чтобы сохранить профиль.</p><form id="authForm"><label>Имя игрока</label><input class="field" id="authName" maxlength="18" autocomplete="username" placeholder="Например, Player123" required><label>Пароль</label><input class="field" id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="Минимум 6 символов" required><div class="authError" id="authError"></div><div class="authActions"><button class="primary" id="authSubmit" type="submit">Зарегистрироваться</button></div></form><button class="authSwitch" id="authSwitch">Уже есть аккаунт? Войти</button><p class="authNote">Тестовая локальная регистрация: аккаунт хранится только в этом браузере и пока не синхронизируется между устройствами.</p></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const games=[
@@ -105,11 +171,29 @@ document.querySelector('#profileButton').onclick=()=>{if(localStorage.getItem('b
 document.querySelector('#profileButton').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('#profileButton').click()}};
 refreshProfile();if(!localStorage.getItem('bw_session'))showAuth('register');
 window.saveName=()=>toast('Имя аккаунта нельзя изменить в этой демо-версии.');
-let renderer,scene,camera,avatar,body,legs=[],arms=[],gameFrame=0,gameActive=false,moveState={forward:false,back:false,left:false,right:false},keys={},jumping=false,vertical=0,walkPhase=0,speedBoost=false,currentGame=null,interactables=[],colliders=[],cameraYaw=0,draggingCamera=false,lastPointerX=0,runTouch=false,orientationLandscape=false;
+let renderer,scene,camera,avatar,body,legs=[],arms=[],gameFrame=0,gameActive=false,moveState={forward:false,back:false,left:false,right:false},keys={},jumping=false,vertical=0,walkPhase=0,speedBoost=false,currentGame=null,interactables=[],colliders=[],cameraYaw=0,draggingCamera=false,lastPointerX=0,runTouch=false,orientationLandscape=false,grounded=true,settings={quality:'auto',shadows:true,view:110,sensitivity:6,fov:70,autoRun:false,reduced:false};
 const gameRoot=document.querySelector('#gameCanvas');
 function material(c){return new THREE.MeshStandardMaterial({color:c,roughness:.85})}
 function box(x,y,z,sx,sy,sz,c){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material(c));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);colliders.push(m);return m}
-function makePlayer(){avatar=new THREE.Group();body=box(0,1.25,0,.72,.9,.42,'#3bc7b5');colliders=colliders.filter(o=>o!==body);avatar.add(body);const head=new THREE.Mesh(new THREE.BoxGeometry(.62,.62,.62),material('#f0c6a2'));head.position.y=2.08;head.castShadow=true;avatar.add(head);const face=material('#172033');for(const x of [-.14,.14]){const eye=new THREE.Mesh(new THREE.BoxGeometry(.065,.07,.025),face);eye.position.set(x,2.13,-.315);avatar.add(eye)}legs=[];arms=[];for(const x of [-.2,.2]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.23,.7,.25),material('#34435f'));leg.position.set(x,.35,0);leg.castShadow=true;avatar.add(leg);legs.push(leg);const arm=new THREE.Mesh(new THREE.BoxGeometry(.2,.68,.22),material('#e6b995'));arm.position.set(x*.0+(x<0?-.49:.49),1.3,0);arm.castShadow=true;avatar.add(arm);arms.push(arm)}avatar.position.set(0,0,4);scene.add(avatar)}
+function makePlayer(){
+ avatar=new THREE.Group();
+ const torso=new THREE.Mesh(new THREE.BoxGeometry(.78,.92,.42),material('#328bd2'));torso.position.y=1.28;torso.castShadow=true;avatar.add(torso);
+ const neck=new THREE.Mesh(new THREE.BoxGeometry(.22,.16,.22),material('#d9a783'));neck.position.y=1.79;avatar.add(neck);
+ const head=new THREE.Group();const headMesh=new THREE.Mesh(new THREE.BoxGeometry(.62,.62,.62),material('#efc49f'));headMesh.castShadow=true;head.add(headMesh);head.position.set(0,2.17,0);avatar.add(head);
+ const hair=new THREE.Mesh(new THREE.BoxGeometry(.64,.16,.64),material('#49352e'));hair.position.set(0,.29,0);head.add(hair);
+ const faceMat=material('#182338');for(const x of [-.14,.14]){const eye=new THREE.Mesh(new THREE.BoxGeometry(.065,.075,.025),faceMat);eye.position.set(x,.03,-.315);head.add(eye)}
+ const smile=new THREE.Mesh(new THREE.BoxGeometry(.15,.025,.025),material('#9b554c'));smile.position.set(0,-.13,-.317);head.add(smile);
+ legs=[];arms=[];
+ for(const side of [-1,1]){
+  const shoulder=new THREE.Group();shoulder.position.set(side*.49,1.66,0);avatar.add(shoulder);
+  const upperArm=new THREE.Mesh(new THREE.BoxGeometry(.24,.55,.27),material('#328bd2'));upperArm.position.y=-.29;upperArm.castShadow=true;shoulder.add(upperArm);
+  const hand=new THREE.Mesh(new THREE.BoxGeometry(.23,.22,.25),material('#efc49f'));hand.position.y=-.66;hand.castShadow=true;shoulder.add(hand);arms.push(shoulder);
+  const hip=new THREE.Group();hip.position.set(side*.205,.82,0);avatar.add(hip);
+  const pants=new THREE.Mesh(new THREE.BoxGeometry(.29,.55,.32),material('#263d60'));pants.position.y=-.27;pants.castShadow=true;hip.add(pants);
+  const shoe=new THREE.Mesh(new THREE.BoxGeometry(.3,.18,.4),material('#17253b'));shoe.position.set(0,-.59,-.045);shoe.castShadow=true;hip.add(shoe);legs.push(hip);
+ }
+ avatar.position.set(0,0,4);scene.add(avatar);
+}
 function tree(x,z){const trunk=box(x,.8,z,.5,1.6,.5,'#79543b');const crown=box(x,2,z,2.1,2.1,2.1,'#268b59');}
 function buildWorld(id){colliders=[];scene=new THREE.Scene();let sky=id==='horror'?'#252c40':id==='city'?'#7c91bd':'#92cfee';scene.background=new THREE.Color(sky);scene.fog=new THREE.Fog(sky,35,90);scene.add(new THREE.HemisphereLight(0xffffff,0x65748a,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(8,18,10);sun.castShadow=true;scene.add(sun);interactables=[];
 if(id==='island'||id==='forest'){box(0,-.35,0,70,.7,70,id==='island'?'#d9c17d':'#4b9a58');if(id==='island'){box(0,-.8,0,80,1,80,'#287fa2');for(let i=0;i<15;i++)tree(Math.random()*36-18,Math.random()*36-18);for(let i=0;i<8;i++)box(Math.random()*26-13,.2,Math.random()*26-13,1,.4,1,'#f0df9a')}else{for(let i=0;i<38;i++)tree(Math.random()*42-21,Math.random()*42-21);for(let i=0;i<8;i++)box(Math.random()*22-11,.12,Math.random()*22-11,2,.25,2,'#b5a06b')}}
@@ -118,26 +202,52 @@ if(id==='obby'){box(0,-.4,0,50,.8,50,'#36445f');for(let i=0;i<17;i++){const x=(i
 if(id==='race'){box(0,-.4,0,70,.8,70,'#367c56');box(0,.05,0,12,.15,70,'#3b414b');for(let z=-32;z<35;z+=5)box(0,.14,z,1,.03,2,'#f8e8a2');for(let x of [-7,7])for(let z=-30;z<30;z+=10)box(x,.2,z,.3,.4,2,'#f3f4f6')}
 if(id==='horror'){box(0,-.4,0,45,.8,65,'#333747');for(let z=-25;z<30;z+=8){box(-8,3,z,1,6,8,'#202638');box(8,3,z,1,6,8,'#202638');box(0,6,z,17,1,8,'#252b3c');for(let x of [-7,7]){const lamp=new THREE.PointLight('#d6e2ff',.8,12);lamp.position.set(x,4,z);scene.add(lamp)}}}
 makePlayer()}
-function startRenderer(){if(!renderer){renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;gameRoot.appendChild(renderer.domElement)}resizeRenderer()}
+function applyGraphics(){if(!renderer)return;const q=settings.quality==='auto'?(devicePixelRatio>2?'medium':'high'):settings.quality;const scale={low:1,medium:1.25,high:1.6,ultra:2}[q];renderer.setPixelRatio(Math.min(devicePixelRatio,scale));renderer.shadowMap.enabled=!!settings.shadows&&q!=='low';renderer.shadowMap.type=THREE.PCFSoftShadowMap;if(scene){scene.fog.far=Number(settings.view)||110;scene.fog.near=scene.fog.far*.42;scene.traverse(o=>{if(o.isDirectionalLight)o.castShadow=renderer.shadowMap.enabled})}if(camera){camera.fov=Number(settings.fov)||70;camera.updateProjectionMatrix()}}
+function startRenderer(){if(!renderer){renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;gameRoot.appendChild(renderer.domElement)}applyGraphics();resizeRenderer()}
 function resizeRenderer(){if(!renderer)return;const w=gameRoot.clientWidth||innerWidth,h=gameRoot.clientHeight||innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
-window.playGame=id=>{currentGame=games.find(g=>g.id===id);cameraYaw=0;runTouch=false;document.querySelector('#runButton').classList.remove('active');document.querySelector('#gameTitle').textContent=currentGame.name;document.querySelector('#gameHint').textContent=currentGame.desc+' · Исследуй мир';document.querySelector('#gameScreen').style.display='block';document.body.style.overflow='hidden';camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,150);buildWorld(id);startRenderer();camera.position.set(0,7,10);camera.lookAt(0,1,0);gameActive=true;if(document.querySelector('#gameScreen').requestFullscreen)document.querySelector('#gameScreen').requestFullscreen().catch(()=>{});toast('Добро пожаловать в '+currentGame.name)};
+window.playGame=id=>{currentGame=games.find(g=>g.id===id);cameraYaw=0;runTouch=false;document.querySelector('#runButton').classList.remove('active');document.querySelector('#gameTitle').textContent=currentGame.name;document.querySelector('#gameHint').textContent=currentGame.desc+' · Исследуй мир';document.querySelector('#gameScreen').style.display='block';document.body.style.overflow='hidden';camera=new THREE.PerspectiveCamera(Number(settings.fov)||70,innerWidth/innerHeight,.1,220);buildWorld(id);startRenderer();camera.position.set(0,7,10);camera.lookAt(0,1,0);gameActive=true;if(document.querySelector('#gameScreen').requestFullscreen)document.querySelector('#gameScreen').requestFullscreen().catch(()=>{});toast('Добро пожаловать в '+currentGame.name)};
 window.leaveGame=()=>{gameActive=false;if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});document.querySelector('#gameScreen').style.display='none';document.body.style.overflow='';moveState={forward:false,back:false,left:false,right:false};keys={};runTouch=false;};
-function doJump(){if(!jumping){jumping=true;vertical=7.2}}
+function doJump(){if(grounded&&!jumping){jumping=true;grounded=false;vertical=8.1}}
 document.querySelector('#jump').onclick=doJump;document.querySelector('#runButton').onclick=()=>{runTouch=!runTouch;document.querySelector('#runButton').classList.toggle('active',runTouch)};document.querySelector('#rotateScreen').onclick=async()=>{try{if(screen.orientation?.lock){await screen.orientation.lock(orientationLandscape?'portrait':'landscape');orientationLandscape=!orientationLandscape;toast(orientationLandscape?'Альбомный экран':'Обычный экран')}else{toast('Поворот зависит от блокировки автоповорота телефона')}}catch{toast('Разреши автоповорот в настройках телефона')}};
 document.querySelectorAll('[data-move]').forEach(b=>{const d=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();moveState[d]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>moveState[d]=false))});
 addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.code==='Space'&&gameActive){e.preventDefault();doJump()}if(e.key==='Escape'&&gameActive)leaveGame()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function canOccupy(x,z,feetY){const radius=.36,bodyHeight=1.72;for(const o of colliders){const p=o.position,half=o.geometry.parameters;const hx=half.width/2,hz=half.depth/2,hy=half.height/2;if(p.y+hy<=feetY+.12||p.y-hy>=feetY+bodyHeight)continue;if(Math.abs(x-p.x)<hx+radius&&Math.abs(z-p.z)<hz+radius)return false;}return true}
-function tick(){requestAnimationFrame(tick);if(!renderer||!gameActive)return;
-const forward=moveState.forward||keys.w||keys.arrowup,back=moveState.back||keys.s||keys.arrowdown,left=moveState.left||keys.a||keys.arrowleft,right=moveState.right||keys.d||keys.arrowright;
-let ix=(right?1:0)-(left?1:0),iz=(back?1:0)-(forward?1:0);const moving=ix!==0||iz!==0;
-if(moving){const len=Math.hypot(ix,iz);ix/=len;iz/=len;const fx=-Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=-Math.sin(cameraYaw);const dx=rx*ix+fx*(-iz),dz=rz*ix+fz*(-iz);const running=keys.shift||runTouch,speed=running?.19:.115;const nx=avatar.position.x+dx*speed,nz=avatar.position.z+dz*speed;
-if(canOccupy(nx,avatar.position.z,avatar.position.y))avatar.position.x=nx;
-if(canOccupy(avatar.position.x,nz,avatar.position.y))avatar.position.z=nz;
-avatar.rotation.y=Math.atan2(dx,-dz);walkPhase+=running?.24:.16
-}else{walkPhase*=.8}
-legs.forEach((l,i)=>l.rotation.x=moving?Math.sin(walkPhase+(i*Math.PI))*.7:0);arms.forEach((a,i)=>a.rotation.x=moving?Math.sin(walkPhase+(i===0?0:Math.PI))*.55:0);
-if(jumping){avatar.position.y+=vertical*.016;vertical-=.34;if(avatar.position.y<=0){avatar.position.y=0;jumping=false;vertical=0}}
-const distance=10,height=5.2,target=new THREE.Vector3(avatar.position.x+Math.sin(cameraYaw)*distance,avatar.position.y+height,avatar.position.z+Math.cos(cameraYaw)*distance);camera.position.lerp(target,.12);camera.lookAt(avatar.position.x,avatar.position.y+1.05,avatar.position.z);renderer.render(scene,camera)}
-tick();addEventListener('resize',resizeRenderer);const canvasHolder=document.querySelector('#gameCanvas');canvasHolder.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.pointerType==='touch'){draggingCamera=true;lastPointerX=e.clientX;canvasHolder.setPointerCapture?.(e.pointerId)}});canvasHolder.addEventListener('pointermove',e=>{if(!draggingCamera)return;const delta=e.clientX-lastPointerX;lastPointerX=e.clientX;cameraYaw-=delta*.006});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvasHolder.addEventListener(ev,()=>draggingCamera=false));
+function canOccupy(x,z,feetY){const radius=.36,bodyHeight=1.78;for(const o of colliders){const p=o.position,g=o.geometry.parameters,hx=g.width/2,hz=g.depth/2,hy=g.height/2,top=p.y+hy,bottom=p.y-hy;if(top<=feetY+.08||bottom>=feetY+bodyHeight)continue;if(Math.abs(x-p.x)<hx+radius&&Math.abs(z-p.z)<hz+radius)return false;}return true}
+function findFloor(x,z,fromY,toY){let best=0;for(const o of colliders){const p=o.position,g=o.geometry.parameters,top=p.y+g.height/2;if(top>fromY+.08||top<toY-.08)continue;if(Math.abs(x-p.x)<g.width/2-.03&&Math.abs(z-p.z)<g.depth/2-.03&&top>best)best=top;}return best}
+function tick(){
+ requestAnimationFrame(tick);if(!renderer||!gameActive)return;
+ const forward=moveState.forward||keys.w||keys.arrowup,back=moveState.back||keys.s||keys.arrowdown,left=moveState.left||keys.a||keys.arrowleft,right=moveState.right||keys.d||keys.arrowright;
+ let ix=(right?1:0)-(left?1:0),iz=(back?1:0)-(forward?1:0);const moving=ix!==0||iz!==0;
+ if(moving){const len=Math.hypot(ix,iz);ix/=len;iz/=len;const fx=-Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=-Math.sin(cameraYaw),dx=rx*ix+fx*(-iz),dz=rz*ix+fz*(-iz),running=keys.shift||runTouch||settings.autoRun,speed=running?.18:.105,nx=avatar.position.x+dx*speed,nz=avatar.position.z+dz*speed;
+  if(canOccupy(nx,avatar.position.z,avatar.position.y))avatar.position.x=nx;
+  if(canOccupy(avatar.position.x,nz,avatar.position.y))avatar.position.z=nz;
+  avatar.rotation.y=Math.atan2(dx,-dz);walkPhase+=running?.23:.15;
+ }else walkPhase*=.82;
+ legs.forEach((l,i)=>{const swing=moving?Math.sin(walkPhase+(i*Math.PI))*(keys.shift||runTouch?.95:.62):0;l.rotation.x=swing});
+ arms.forEach((a,i)=>{a.rotation.x=moving?Math.sin(walkPhase+(i===0?Math.PI:0))*.58:0});
+ const oldY=avatar.position.y;
+ if(jumping||!grounded){vertical-=.34;const nextY=oldY+vertical*.016;if(vertical<=0){const floor=findFloor(avatar.position.x,avatar.position.z,oldY,nextY);if(floor>=nextY-.04&&floor<=oldY+.08){avatar.position.y=floor;vertical=0;jumping=false;grounded=true}else{avatar.position.y=nextY;grounded=false}}else{avatar.position.y=nextY;grounded=false}}
+ else {const floor=findFloor(avatar.position.x,avatar.position.z,oldY+.08,oldY-.12);if(floor<oldY-.08){grounded=false;vertical=0}else avatar.position.y=floor}
+ const distance=10,height=5.2,target=new THREE.Vector3(avatar.position.x+Math.sin(cameraYaw)*distance,avatar.position.y+height,avatar.position.z+Math.cos(cameraYaw)*distance);
+ camera.position.lerp(target,.13);camera.lookAt(avatar.position.x,avatar.position.y+1.15,avatar.position.z);renderer.render(scene,camera);
+}
+tick();addEventListener('resize',resizeRenderer);const canvasHolder=document.querySelector('#gameCanvas');canvasHolder.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.pointerType==='touch'){draggingCamera=true;lastPointerX=e.clientX;canvasHolder.setPointerCapture?.(e.pointerId)}});canvasHolder.addEventListener('pointermove',e=>{if(!draggingCamera)return;const delta=e.clientX-lastPointerX;lastPointerX=e.clientX;cameraYaw-=delta*(Number(settings.sensitivity)||6)*.001});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvasHolder.addEventListener(ev,()=>draggingCamera=false));
 function toast(s){const t=document.querySelector('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1700)}window.toast=toast;
+
+// Settings panel and persistence
+function loadSettings(){try{settings={...settings,...JSON.parse(localStorage.getItem('bw_settings')||'{}')}}catch{}}
+function syncSettings(){document.querySelector('#qualitySelect').value=settings.quality;document.querySelector('#shadowsToggle').classList.toggle('on',settings.shadows);document.querySelector('#viewSelect').value=String(settings.view);document.querySelector('#sensitivityRange').value=settings.sensitivity;document.querySelector('#fovRange').value=settings.fov;document.querySelector('#autoRunToggle').classList.toggle('on',settings.autoRun);document.querySelector('#reducedToggle').classList.toggle('on',settings.reduced)}
+function saveSettings(){localStorage.setItem('bw_settings',JSON.stringify(settings));applyGraphics();syncSettings()}
+loadSettings();syncSettings();
+document.querySelector('#settingsOpen').onclick=()=>document.querySelector('#settingsOverlay').classList.add('show');
+document.querySelector('#settingsClose').onclick=document.querySelector('#settingsDone').onclick=()=>document.querySelector('#settingsOverlay').classList.remove('show');
+document.querySelector('#settingsOverlay').addEventListener('click',e=>{if(e.target.id==='settingsOverlay')e.currentTarget.classList.remove('show')});
+document.querySelector('#qualitySelect').onchange=e=>{settings.quality=e.target.value;saveSettings()};
+document.querySelector('#shadowsToggle').onclick=()=>{settings.shadows=!settings.shadows;saveSettings()};
+document.querySelector('#viewSelect').onchange=e=>{settings.view=Number(e.target.value);saveSettings()};
+document.querySelector('#sensitivityRange').oninput=e=>{settings.sensitivity=Number(e.target.value);saveSettings()};
+document.querySelector('#fovRange').oninput=e=>{settings.fov=Number(e.target.value);saveSettings()};
+document.querySelector('#autoRunToggle').onclick=()=>{settings.autoRun=!settings.autoRun;saveSettings()};
+document.querySelector('#reducedToggle').onclick=()=>{settings.reduced=!settings.reduced;saveSettings();document.body.classList.toggle('reduced-effects',settings.reduced)};
+document.querySelector('#settingsReset').onclick=()=>{settings={quality:'auto',shadows:true,view:110,sensitivity:6,fov:70,autoRun:false,reduced:false};saveSettings();toast('Настройки сброшены')};
+if(settings.reduced)document.body.classList.add('reduced-effects');
 </script></body></html>
