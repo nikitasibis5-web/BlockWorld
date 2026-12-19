@@ -78,14 +78,14 @@ footer{background:#111d30ee;backdrop-filter:blur(15px);border-color:#293d59}
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const games=[
-{id:'island',name:'Остров приключений',category:'Приключения',desc:'Исследуй тропический остров',icon:'island',art:'island',rating:'⭐ 4.9'},
-{id:'city',name:'Неоновый город',category:'Ролевые',desc:'Гуляй по большому городу',icon:'city',art:'city',rating:'⭐ 4.8'},
+{id:'island',name:'Остров приключений',category:'Приключения',desc:'Исследуй тропический остров',icon:'island',art:'island',rating:'4.9'},
+{id:'city',name:'Неоновый город',category:'Ролевые',desc:'Гуляй по большому городу',icon:'city',art:'city',rating:'4.8'},
 {id:'obby',name:'Башня испытаний',category:'Обби',desc:'Прыгай по платформам к вершине',icon:'obby',art:'obby',rating:'⭐ 4.9'},
-{id:'forest',name:'Тайный лес',category:'Приключения',desc:'Найди секреты среди деревьев',icon:'forest',art:'forest',rating:'⭐ 4.7'},
-{id:'race',name:'Скоростная трасса',category:'Гонки',desc:'Беги по трассе и собирай звёзды',icon:'race',art:'race',rating:'⭐ 4.6'},
+{id:'forest',name:'Тайный лес',category:'Приключения',desc:'Найди секреты среди деревьев',icon:'forest',art:'forest',rating:'4.7'},
+{id:'race',name:'Скоростная трасса',category:'Гонки',desc:'Беги по трассе и собирай звёзды',icon:'race',art:'race',rating:'4.6'},
 {id:'horror',name:'Тёмный коридор',category:'Хоррор',desc:'Исследуй загадочное место',icon:'horror',art:'horror',rating:'⭐ 4.8'}
 ];
-const card=g=>`<article class="gameCard"><div class="cover ${g.art}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.icon}"/></svg></div><div class="cardBody"><h3>${g.name}</h3><div class="meta">${g.category} · ${g.desc}</div><div class="cardFoot"><span class="rating">${g.rating}</span><button class="play" onclick="playGame('${g.id}')">Играть</button></div></div></article>`;
+const card=g=>`<article class="gameCard"><div class="cover ${g.art}"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-${g.icon}"/></svg></div><div class="cardBody"><h3>${g.name}</h3><div class="meta">${g.category} · ${g.desc}</div><div class="cardFoot"><span class="rating"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="vertical-align:-2px;fill:#f7d47b"><path d="m12 2 3 6.1 6.7 1-4.9 4.8 1.2 6.7-6-3.2-6 3.2 1.2-6.7-4.9-4.8 6.7-1z"/></svg> ${g.rating}</span><button class="play" onclick="playGame('${g.id}')">Играть</button></div></div></article>`;
 document.querySelector('#featured').innerHTML=games.slice(0,3).map(card).join('');
 function renderGames(){const q=document.querySelector('#search').value.toLowerCase();const f=document.querySelector('#filters .active')?.dataset.filter||'Все';const list=games.filter(g=>(f==='Все'||g.category===f)&&(g.name+' '+g.desc+' '+g.category).toLowerCase().includes(q));document.querySelector('#allGames').innerHTML=list.map(card).join('');document.querySelector('#empty').style.display=list.length?'none':'block'}
 document.querySelector('#search').addEventListener('input',()=>{showPage('discover');renderGames()});
