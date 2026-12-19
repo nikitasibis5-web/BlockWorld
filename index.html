@@ -1239,7 +1239,7 @@ document.addEventListener('keydown',e=>{if(document.body.classList.contains('bwS
 document.addEventListener('keyup',e=>{bwTestKeys[e.code]=false});
 document.querySelector('#bwZombieFire')?.addEventListener('pointerdown',e=>{e.preventDefault();bwZombieShoot()});
 document.querySelector('#bwZombieReload')?.addEventListener('click',bwZombieReload);
-document.querySelector('#builderCanvas')?.addEventListener('pointerdown',e=>{if(builderTestMode&&bwZombieMode&&e.button===0)bwZombieShoot()});
+builderHost?.addEventListener('pointerdown',e=>{if(builderTestMode&&bwZombieMode&&e.button===0)bwZombieShoot()});
 document.querySelectorAll('[data-test-key]').forEach(b=>{const key=b.dataset.testKey==='Space'?'Space':b.dataset.testKey;b.addEventListener('pointerdown',e=>{e.preventDefault();bwTestKeys[key]=true;if(key==='Space'&&bwTestPlayer&&bwTestGrounded){bwTestVelocity=8;bwTestGrounded=false;}});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>bwTestKeys[key]=false))});
 window.addEventListener('resize',()=>{if(builderRenderer)builderResize()});window.addEventListener('orientationchange',()=>setTimeout(()=>{if(builderRenderer)builderResize()},250));document.addEventListener('fullscreenchange',()=>setTimeout(()=>{if(builderRenderer)builderResize()},100));
 function builderInit(){
