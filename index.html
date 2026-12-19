@@ -1024,7 +1024,7 @@ function bwScriptTabSwitch(key){
  if(bwActiveScript)bwSaveActiveScript();if(ref.legacy)bwOpenLegacyScript(ref.parentIndex);else bwOpenScript(ref.parentIndex,ref.scriptIndex);return true;
 }
 function bwScriptTabClose(key){
- const index=bwScriptOpenTabs.findIndex(t=>t.key===key);if(index<0)return false;const wasActive=key===bwScriptActiveTabKey;bwScriptOpenTabs.splice(index,1);
+ const index=bwScriptOpenTabs.findIndex(t=>t.key===key);if(index<0)return false;const wasActive=key===bwScriptActiveTabKey;if(wasActive&&bwActiveScript)bwSaveActiveScript();bwScriptOpenTabs.splice(index,1);
  if(wasActive){bwScriptActiveTabKey='';if(bwScriptOpenTabs.length){const next=bwScriptOpenTabs[Math.min(index,bwScriptOpenTabs.length-1)];if(next.legacy)bwOpenLegacyScript(next.parentIndex);else bwOpenScript(next.parentIndex,next.scriptIndex)}else{bwActiveScript=null;const area=document.querySelector('#studioLua');if(area)area.value='';const head=document.querySelector('.studioScriptSection h3');if(head)head.textContent='Lua Script Editor';const status=document.querySelector('#studioLuaStatus');if(status)status.textContent='Вкладки закрыты. Открой скрипт через Explorer.';bwScriptTabsRender()}}else bwScriptTabsRender();return true;
 }
 function bwScriptTabCloseOthers(){if(!bwScriptActiveTabKey)return;bwScriptOpenTabs=bwScriptOpenTabs.filter(t=>t.key===bwScriptActiveTabKey);bwScriptTabsRender()}
@@ -1853,8 +1853,8 @@ function bwProjectReplaceAll(){
  });
  if(total){builderSaveDraft();studioRenderExplorer();
   if(bwActiveScript){const p=builderObjects[bwActiveScript.parentIndex];const src=bwActiveScript.legacy?p?.userData?.script:p?.userData?.scripts?.[bwActiveScript.scriptIndex]?.source;if(typeof src==='string'){const a=document.querySelector('#studioLua');if(a){a.value=src;bwLuaSyncLineNumbers();bwLuaUpdateStats();bwLuaUpdateCursorStatus();bwLuaRenderBookmarks()}}}
-  if(status)status.textContent='Заменено '+total+' совпадений в '+files+' скриптах/объектах.';
   bwProjectSearchAll();
+  if(status)status.textContent='Заменено '+total+' совпадений в '+files+' скриптах/объектах.';
  }else if(status)status.textContent='Совпадений для замены нет.';
  return total;
 }
