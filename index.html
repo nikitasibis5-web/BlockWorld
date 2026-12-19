@@ -2016,7 +2016,7 @@ if(settings.reduced)document.body.classList.add('reduced-effects');
 bwRenderHomeFriends();
 
 /* Version marker and Studio keyboard workflow */
-document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.51.0 · кнопка стрельбы вынесена над управлением, здоровье показано тонкой полоской.'));
+document.querySelector('#bwVersionBadge')?.addEventListener('click',()=>toast('BlockWorld v0.57.0 · добавлена настраиваемая привязка угла вращения и масштаба в Studio.'));
 document.querySelector('#bwSnapToggle')?.addEventListener('click',e=>{bwGridSnap=bwGridSnap===1?.25:bwGridSnap===.25?0:1;const b=e.currentTarget;b.textContent=bwGridSnap===1?'Привязка: 1':bwGridSnap===.25?'Привязка: 0.25':'Привязка: выкл';b.setAttribute('aria-pressed',String(bwGridSnap>0));});
 document.querySelector('#bwRotateSnapToggle')?.addEventListener('click',e=>{bwRotationSnap=bwRotationSnap===15?45:bwRotationSnap===45?0:15;const b=e.currentTarget;b.textContent='Угол: '+(bwRotationSnap?bwRotationSnap+'°':'выкл');b.setAttribute('aria-pressed',String(bwRotationSnap>0));});
 document.querySelector('#bwScaleSnapToggle')?.addEventListener('click',e=>{bwScaleSnap=bwScaleSnap===.1?0:.1;const b=e.currentTarget;b.textContent='Масштаб: '+(bwScaleSnap||'выкл');b.setAttribute('aria-pressed',String(bwScaleSnap>0));});
