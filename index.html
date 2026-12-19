@@ -497,11 +497,11 @@ button{transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .2s,backgroun
  <div class="bwAiHead"><div><span class="bwAiEyebrow">BLOCKWORLD AI · STUDIO COPILOT</span><h2>✨ ИИ-помощник создателя</h2><p>Опиши мир обычными словами — помощник соберёт стартовую сцену и подскажет Lua-код.</p></div><span class="bwAiOrb">✦</span></div>
  <div class="bwAiInputRow"><textarea id="bwAiPrompt" rows="2" maxlength="500" placeholder="Например: создай лесной obby с башней, платформами и точкой спавна"></textarea><button class="primary" id="bwAiGenerate">✨ Создать с ИИ</button><button id="bwAiLua">⌘ ИИ-код Lua</button></div>
  <div class="bwAiQuick"><button data-ai-preset="obby">🏁 Obby</button><button data-ai-preset="forest">🌲 Лес</button><button data-ai-preset="city">🌆 Город</button><button data-ai-preset="horror">👻 Хоррор</button><button data-ai-preset="arena">⚔️ Арена</button></div>
- <div id="bwAiStatus" class="bwAiStatus">Готов помочь. Генератор работает прямо в браузере без ключа API; это локальный помощник, не облачная языковая модель.</div><div class="bwChat" id="bwAiChat">
+ <div id="bwAiStatus" class="bwAiStatus">☁️ Облачный ИИ BlockWorld подключён через защищённый сервер Cloudflare Workers AI.</div><div class="bwChat" id="bwAiChat">
  <div class="bwChatTop"><b>💬 Чат с помощником</b><span>BlockWorld Studio</span></div>
  <div class="bwChatMessages" id="bwAiMessages" aria-live="polite"><div class="bwChatMsg assistant"><b>Помощник</b><p>Привет! Я помогу создавать миры и редактировать выбранные объекты. Напиши, например: «создай лес», «добавь платформы», «поверни объект», «увеличь объект».</p></div></div>
  <div class="bwChatComposer"><textarea id="bwAiChatInput" rows="2" maxlength="700" placeholder="Напиши сообщение помощнику…"></textarea><button class="primary" id="bwAiChatSend">Отправить ➤</button></div>
- <div class="bwChatHint">Чат работает локально в этой версии. Для настоящей облачной ИИ-модели потребуется подключить защищённый сервер.</div>
+ <div class="bwChatHint">Облачный ИИ подключён. Команды редактора выполняются локально, а вопросы и сложные запросы отправляются на сервер.</div>
 </div>
 </section>
 <div class="builderLayout">
@@ -728,7 +728,25 @@ function bwChatReply(raw){const q=raw.toLowerCase(),selected=builderObjects[stud
  if(/lua|скрипт|код/.test(q)){if(studioSelected<0)return 'Выбери объект, которому нужен скрипт.';document.querySelector('#bwAiPrompt').value=raw;bwAiLua();return 'Подготовил Lua-шаблон. Он открыт в редакторе кода; запуск Lua пока не поддерживается.'}
  if(/сохрани/.test(q)){document.querySelector('#builderSave').click();return 'Сохранил текущий мир.'}
  return 'Я пока работаю как встроенный помощник BlockWorld и могу выполнять команды редактора. Попробуй «создай лес», «добавь платформу», «увеличь объект» или напиши «помощь», чтобы увидеть команды.'}
-function bwAiSendChat(){const input=document.querySelector('#bwAiChatInput'),raw=input.value.trim();if(!raw)return;input.value='';bwChatAppend('user',raw);try{const reply=bwChatReply(raw);bwChatAppend('assistant',reply)}catch(e){bwChatAppend('assistant','Не получилось выполнить команду: '+(e.message||'ошибка редактора'))}}
+const BW_AI_API='https://blockworld-ai.nikitasibis5.workers.dev/api/chat';
+let bwChatHistory=[];
+function bwIsLocalStudioCommand(raw){return /^(привет|здравствуй|хай|помощь|что уме|команды|создай.*(мир|карт|лес|город|obby|хорр|арен)|сгенерируй мир|сделай карту|добавь|поставь|создай объект|создай (блок|платформ|дерево|сфер|фонар)|удали|убери|дубли|копир|повер|вращ|увелич|больш|масштаб|уменьш|меньш|подним|выше|перемест|сдвин|цвет|красн|син|зелён|желт|lua|скрипт|код|сохрани)/i.test(raw.trim())}
+async function bwAiSendChat(){
+ const input=document.querySelector('#bwAiChatInput'),button=document.querySelector('#bwAiChatSend'),raw=input.value.trim();if(!raw||button.disabled)return;
+ input.value='';bwChatAppend('user',raw);
+ if(bwIsLocalStudioCommand(raw)){try{bwChatAppend('assistant',bwChatReply(raw))}catch(e){bwChatAppend('assistant','Не получилось выполнить команду: '+(e.message||'ошибка редактора'))}return}
+ const status=document.querySelector('#bwAiStatus'),previous=status.textContent;button.disabled=true;button.textContent='Думаю…';status.textContent='☁️ BlockWorld AI отвечает…';
+ const selected=builderObjects[studioSelected],world=document.querySelector('#builderName')?.value||'Мир без названия';
+ const sceneContext='Контекст редактора: мир «'+world+'», объектов: '+builderObjects.length+', выбранный объект: '+(selected?.userData?.name||'нет')+'. Ты можешь объяснять действия и писать Lua, но не заявляй, что изменил сцену.';
+ const userContent=sceneContext+'\n\nСообщение пользователя: '+raw;
+ bwChatHistory.push({role:'user',content:userContent});bwChatHistory=bwChatHistory.slice(-14);
+ try{
+  const response=await fetch(BW_AI_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:bwChatHistory})});
+  const data=await response.json();if(!response.ok||!data.reply)throw new Error(data.detail||data.error||('HTTP '+response.status));
+  bwChatHistory.push({role:'assistant',content:data.reply});bwChatHistory=bwChatHistory.slice(-14);bwChatAppend('assistant',data.reply);status.textContent='☁️ Облачный ИИ подключён · Cloudflare Workers AI';
+ }catch(e){bwChatHistory.pop();bwChatAppend('assistant','Не удалось связаться с облачным ИИ. Проверь интернет или попробуй позже. ('+(e.message||'ошибка сети')+')');status.textContent='⚠️ Сервер ИИ временно недоступен. Локальные инструменты редактора продолжают работать.'}
+ finally{button.disabled=false;button.textContent='Отправить ➤';if(status.textContent===previous)status.textContent='☁️ Облачный ИИ подключён · Cloudflare Workers AI'}
+}
 document.querySelector('#bwAiChatSend').onclick=bwAiSendChat;
 document.querySelector('#bwAiChatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();bwAiSendChat()}});
 
